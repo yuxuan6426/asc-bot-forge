@@ -135,6 +135,18 @@ function getAnchors(appRoot) {
     {
       id: 'settings-desktops-not-advanced',
       file: join(appRoot, 'src', 'components', 'settings', 'settings-index.ts'),
+      match: 'export const ADVANCED_PAGES: readonly SettingsPageId[] = ["bots", "desktops", "data", "general"];',
+      replaceWith: 'export const ADVANCED_PAGES: readonly SettingsPageId[] = BOT_PRODUCT_MODE ? ["bots", "data", "general"] : ["bots", "desktops", "data", "general"];'
+    },
+    {
+      id: 'settings-desktops-when',
+      file: join(appRoot, 'src', 'components', 'settings', 'settings-index.ts'),
+      match: 'id: "desktops", owner: "place", labelKey: "settings.page.desktops", icon: Monitor, when: advancedOnly(adminPage),',
+      replaceWith: 'id: "desktops", owner: "place", labelKey: "settings.page.desktops", icon: Monitor, when: BOT_PRODUCT_MODE ? adminPage : advancedOnly(adminPage),'
+    },
+    {
+      id: 'settings-desktops-needs-advanced',
+      file: join(appRoot, 'src', 'components', 'settings', 'settings-index.ts'),
       match: 'export function needsAdvanced(target: SettingsTarget, ctx: SettingsContext): boolean {',
       insertAfter: '  if (BOT_PRODUCT_MODE && target.page === "desktops") return false;'
     },

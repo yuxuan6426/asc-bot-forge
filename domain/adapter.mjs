@@ -297,6 +297,8 @@ export async function test({ rules }) {
       join(wireMock, 'src', 'components', 'settings', 'settings-index.ts'),
       [
         'import { isSettingsPage } from "./settings-pages";',
+        'export const ADVANCED_PAGES: readonly SettingsPageId[] = ["bots", "desktops", "data", "general"];',
+        'const P = [{ id: "desktops", owner: "place", labelKey: "settings.page.desktops", icon: Monitor, when: advancedOnly(adminPage), }];',
         'export function visiblePages(ctx) {',
         '  return SETTINGS_PAGES.filter((page) => page.when(ctx));',
         '}',
@@ -331,7 +333,7 @@ export async function test({ rules }) {
     );
     const w1 = wireOpenMausBot(wireMock);
     assert.equal(w1.ok, true, 'First wire pass failed: ' + w1.errors.join('; '));
-    assert.equal(w1.totalAnchors, 22, 'Expected 22 anchors across 10 files');
+    assert.equal(w1.totalAnchors, 24, 'Expected 24 anchors across 10 files');
     const w2 = wireOpenMausBot(wireMock);
     assert.equal(w2.ok, true);
     assert.ok(w2.results.every(r => r.status === 'already-wired'), 'Second wire pass must be 100% idempotent');
