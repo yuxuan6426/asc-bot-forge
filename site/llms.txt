@@ -1,42 +1,52 @@
 # asc-bot-forge
 
-> Standalone zero-dependency ASC 2.0 suite (Apache-2.0) for forging clean, Chinese-localized Web Bots (local / LAN / multi-session online) and standalone Windows Desktop Bots from upstream OpenMausBot (Apache-2.0, pinned baseline commit `7227e1367a03a0d195e2a06ae027f0f9d688cdca`).
+> ASC 2.0 suite (Apache-2.0, Node.js >= 24, zero npm dependencies) for building localized Web and Windows Desktop multi-agent bots from upstream `milind-soni/OpenMausBot` (pinned baseline `7227e1367a03a0d195e2a06ae027f0f9d688cdca`).
 
-## Canonical Links
+## Machine Context Files
+- Full single-fetch spec (schema + 5-anchor wiring + CLI + rules): https://yuxuan6426.github.io/asc-bot-forge/llms-full.txt
 - Repository: https://github.com/yuxuan6426/asc-bot-forge
-- Live Product Site: https://yuxuan6426.github.io/asc-bot-forge/
-- License: Apache-2.0 (`LICENSE` and upstream `NOTICE`)
-- Production Best-Practice Reference (LiangRong Nexus): https://github.com/yuxuan6426/liangrong-nexus
-- Reference Product Site: https://yuxuan6426.github.io/liangrong-nexus/
-- Reference Engineering Teardown (Agent Letters): https://yuxuan6426.github.io/agent-letters/posts/web-desktop-unified-mcp-toolchain/
+- Human docs: https://yuxuan6426.github.io/asc-bot-forge/
+- Reference production implementation (LiangRong Nexus): https://github.com/yuxuan6426/liangrong-nexus
 
-## Prerequisites
-- Node.js >= 24 (zero external npm packages required)
-- Git
+## Requirements
+- `node >= 24`
+- `git`
+- Permanent install root (do NOT install in `/tmp` or ephemeral directories):
+  - Windows: `D:\ASC\suites\asc-bot-forge`
+  - macOS / Linux: `~/asc-bot-forge`
 
-## Recommended Permanent Install Path
-- Windows: `D:\ASC\suites\asc-bot-forge`
-- macOS / Linux: `~/asc-bot-forge`
-- Never install inside `/tmp` or ephemeral temp directories.
+## Execution Protocol
+```bash
+# 1. Clone to permanent root
+git clone https://github.com/yuxuan6426/asc-bot-forge.git <SUITE_DIR>
 
-## Deterministic Quickstart Commands
-1. Clone:
-   `git clone https://github.com/yuxuan6426/asc-bot-forge.git D:\ASC\suites\asc-bot-forge`
-2. Initialize runtime & run all 6 built-in acceptance checks (including live stdio MCP JSON-RPC subprocess & multi-tenant sandbox tests):
-   `node D:\ASC\suites\asc-bot-forge\asc.mjs pulse`
-   `node D:\ASC\suites\asc-bot-forge\asc.mjs audit`
-3. Initialize declarative bot specification (`hybrid`, `local-desktop`, or `online-web`):
-   `node D:\ASC\suites\asc-bot-forge\domain\init-spec.mjs --out bot-spec.json --slug my-bot --name "MyBot" --mode hybrid`
-4. Apply OpenMausBot overlay modules & dual-mode ASC suite embedding (`vendor` cleanroom SHA-256 copy or `link` local mount):
-   `node D:\ASC\suites\asc-bot-forge\domain\apply-overlay.mjs --spec bot-spec.json --target <target-repo>`
-5. Run mandatory 5-gate release & zero-leak audit:
-   `node D:\ASC\suites\asc-bot-forge\domain\audit-bot.mjs --target <target-repo> --spec bot-spec.json`
+# 2. Initialize runtime state and verify suite self-tests (must exit 0, JSON ok:true)
+node <SUITE_DIR>/asc.mjs pulse
+node <SUITE_DIR>/asc.mjs audit
 
-## Key Documentation Paths Inside Repository
-- `SKILL.md` & `GUIDE.md`: Standard ASC 2.0 cell entrypoint and checkpoint workflow (`plan`, `run`, `status`, `resume`).
-- `domain/guide.md`: Operator guide and extensible `rules.json` policy keys.
-- `domain/references/bot-spec-schema.md`: Complete declarative `bot-spec.json` schema (`brand`, `upstream`, `deployment`, `providers`, `ascSuites[]`, `connectors[]`, `team`, `toolchain`).
-- `domain/references/openmausbot-overlay-guide.md`: Minimal 5-anchor wiring guide for upstream OpenMausBot.
-- `domain/references/online-web-and-windows-release.md`: Online multi-session reverse-proxy deployment (`BOT_ONLINE_SANDBOX=1`, `BOT_TENANT_ID`) and Windows NSIS zero-leak installer checklist.
-- `domain/references/best-practice-liangrong-nexus.md`: 1-to-1 engineering mapping to the LiangRong Nexus reference implementation.
-- `domain/fixtures/liangrong-nexus-reference-spec.json`: Validated reference `bot-spec.json` modeling LiangRong Nexus (4 roles, 1+12 LLM presets, Tianyan + Tushare Pro native API connectors, 5 skills).
+# 3. Generate declarative bot spec (mode: hybrid | local-desktop | online-web)
+node <SUITE_DIR>/domain/init-spec.mjs --out bot-spec.json --slug <slug> --name "<displayName>" --mode <mode>
+
+# 4. Synthesize overlay modules and embed declared ASC suites into target OpenMausBot repo
+node <SUITE_DIR>/domain/apply-overlay.mjs --spec bot-spec.json --target <TARGET_REPO>
+
+# 5. Wire the 5 minimal OpenMausBot anchors (see llms-full.txt or domain/references/openmausbot-overlay-guide.md)
+
+# 6. Run mandatory 5-check release audit (must exit 0, errors: [])
+node <SUITE_DIR>/domain/audit-bot.mjs --target <TARGET_REPO> --spec bot-spec.json
+```
+
+## Optional: Bind as Native Host Skill
+```bash
+node <SUITE_DIR>/asc.mjs bind --target <host-skills-root>
+node <SUITE_DIR>/asc.mjs check-host --target <host-skills-root>
+```
+
+## Repository Docs
+- [SKILL.md](https://raw.githubusercontent.com/yuxuan6426/asc-bot-forge/main/SKILL.md): ASC 2.0 cell entrypoint
+- [GUIDE.md](https://raw.githubusercontent.com/yuxuan6426/asc-bot-forge/main/GUIDE.md): Checkpoint workflow (`plan`, `run`, `status`, `resume`)
+- [domain/guide.md](https://raw.githubusercontent.com/yuxuan6426/asc-bot-forge/main/domain/guide.md): CLI commands and `rules.json` keys
+- [domain/references/bot-spec-schema.md](https://raw.githubusercontent.com/yuxuan6426/asc-bot-forge/main/domain/references/bot-spec-schema.md): `bot-spec.json` v1 contract
+- [domain/references/openmausbot-overlay-guide.md](https://raw.githubusercontent.com/yuxuan6426/asc-bot-forge/main/domain/references/openmausbot-overlay-guide.md): 5-anchor upstream wiring guide
+- [domain/references/online-web-and-windows-release.md](https://raw.githubusercontent.com/yuxuan6426/asc-bot-forge/main/domain/references/online-web-and-windows-release.md): Online sandbox & Windows NSIS checklist
+- [domain/fixtures/liangrong-nexus-reference-spec.json](https://raw.githubusercontent.com/yuxuan6426/asc-bot-forge/main/domain/fixtures/liangrong-nexus-reference-spec.json): Reference production `bot-spec.json`

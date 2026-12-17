@@ -9,11 +9,11 @@
 | `brand` | object | `slug`（kebab-case）、`displayName`、`version`、`tagline`、`envPrefix`（如 `MY_BOT`）、`theme`（默认 `linen` 蓝白）、`allowedSettingsPages`（默认 `["ai","appearance","app"]`） |
 | `upstream` | object | 锁定上游 `repository`（默认 `https://github.com/milind-soni/OpenMausBot`）与实测通过的 `commit`（默认 `7227e1367a03a0d195e2a06ae027f0f9d688cdca`） |
 | `deployment` | object | `mode`: `"local-desktop"` / `"online-web"` / `"hybrid"`；`port`（默认 `8799`）；`windowsInstaller`（默认 `true`）；`online.sessionSandbox`（默认 `true`）、`online.tenantHeader`（默认 `X-Bot-Tenant-Id`）、`online.publicUrl` |
-| `providers` | object | `presets`: 启用哪些内置预设（默认全 13 家：本地路由 + 阿里云百炼 / 硅基流动 / DeepSeek / 智谱 / 月之暗面 / 火山方舟 / 腾讯混元 / 百度千帆 / MiniMax / 阶跃星辰 / 讯飞星火 / 百川）；`custom[]`: 追加私有网关预设 |
+| `providers` | object | `presets`: 启用哪些内置预设（默认 1+12：1 个本地模型/路由 + 阿里云百炼 / 硅基流动 / DeepSeek / 智谱 / 月之暗面 / 火山方舟 / 腾讯混元 / 百度千帆 / MiniMax / 阶跃星辰 / 讯飞星火 / 百川）；`custom[]`: 追加私有网关预设 |
 | `ascSuites[]` | array | 待封装的 ASC 2.0 技能套件数组：`name`、`mode`（`"vendor"` 分发自包含拷贝 / `"link"` 开发期直挂）、`sourcePath`、`entrypoint`（默认 `asc.mjs`）、`summary` |
 | `connectors[]` | array | 独立第三方能力清单，支持 `"native-api"`（自动生成设置页脱敏凭据卡 + 测试连通 + 零依赖 HTTPS 工具）与 `"external-mcp"`（挂载独立 `stdio` / `http` MCP 服务） |
 | `team` | object | `roomName`（协同频道名）与 `roles[]`（各角色 `id` / `name` / `summary` / `primary` / `skills[]`） |
-| `toolchain` | object | `panelTitle`、`collapsedPrefix`、`forbidCopyPatterns[]`（禁止外显词表）、`toolLabels{}`（工具名到专业中文环节名映射） |
+| `toolchain` | object | `panelTitle`、`collapsedPrefix`、`forbidCopyPatterns[]`（禁用词表）、`toolLabels{}`（工具名到中文步骤名映射） |
 
 ## 第三方连接器双模式示例
 

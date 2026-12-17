@@ -18,7 +18,7 @@
 ## 三、Windows 独立桌面安装包发行（NSIS `.exe`）
 1. 打包前先将需要随安装包分发的 ASC 套件设为 `mode: "vendor"`，运行 `embed-asc.mjs` 确保剥离 `.git` / `.local` 并生成 SHA-256 清单；
 2. 执行 `.\scripts\build-win-installer.ps1` 完成 `pnpm run typecheck` 与 `pnpm run package:win`；
-3. **强制发布前零泄露取证门禁**：
+3. **发布前敏感信息检查**：
    - 核验 `app/dist`、`app/dist-server`、`app/release/win-unpacked`（含解包 `app.asar`）及最终 `setup.exe`；
    - 确认 0 真实密钥命中、0 `.env` / 凭据文件混入、0 本机个人用户目录绝对路径残留；
    - 计算并公布安装包 SHA-256 校验值；

@@ -1,0 +1,118 @@
+# asc-bot-forge — Full Machine Context (`llms-full.txt`)
+
+- Suite: `asc-bot-forge` (ASC 2.0, `Apache-2.0`)
+- Runtime: `Node.js >= 24`, zero external npm dependencies
+- Upstream baseline: `https://github.com/milind-soni/OpenMausBot` @ `7227e1367a03a0d195e2a06ae027f0f9d688cdca`
+- Repo: `https://github.com/yuxuan6426/asc-bot-forge`
+- Compact index: `https://yuxuan6426.github.io/asc-bot-forge/llms.txt`
+- Reference production product: `https://github.com/yuxuan6426/liangrong-nexus`
+
+---
+
+## 1. Install, Verify & Bind (Deterministic Steps)
+
+Install into a permanent directory (Windows: `D:\ASC\suites\asc-bot-forge`; macOS/Linux: `~/asc-bot-forge`). Do NOT use `/tmp`.
+
+```bash
+git clone https://github.com/yuxuan6426/asc-bot-forge.git <SUITE_DIR>
+node <SUITE_DIR>/asc.mjs pulse
+node <SUITE_DIR>/asc.mjs audit
+```
+
+Expected exit condition:
+- `asc.mjs pulse` exits `0` and initializes `.local/runtime/installed.json`.
+- `asc.mjs audit` exits `0` with `"ok": true` and all 6 built-in tests passed (`spec-validation-and-rules`, `vendor-cleanroom-strips-state`, `live-mcp-confinement-and-scrub`, `live-online-tenant-sandbox`, `five-gate-negative-audit`, `checkpoint-pipeline-verify`).
+
+---
+
+## 2. CLI Reference
+
+| Command | Purpose |
+| :--- | :--- |
+| `node <SUITE_DIR>/domain/init-spec.mjs --out <file> --slug <kebab> --name "<title>" --mode <hybrid\|local-desktop\|online-web>` | Create starter `bot-spec.json`. |
+| `node <SUITE_DIR>/domain/apply-overlay.mjs --spec <file> --target <repo>` | Validate spec, write 16 overlay/script files, and embed declared `ascSuites[]`. |
+| `node <SUITE_DIR>/domain/embed-asc.mjs --spec <file> --target <repo>` | Re-sync `ascSuites[]` (`link` or `vendor` + SHA-256 manifest) without regenerating overlays. |
+| `node <SUITE_DIR>/domain/audit-bot.mjs --target <repo> --spec <file>` | Run 5 release checks. Must exit `0` (`errors: []`) before shipping. |
+| `node <SUITE_DIR>/asc.mjs plan\|run\|status\|resume --project . --task <name> --goal "<goal>" --input bot-spec.json --output .asc/report.json` | Standard ASC checkpoint pipeline with SHA-256 verification. |
+
+---
+
+## 3. `bot-spec.json` Schema (v1)
+
+Top-level keys:
+- `brand`: `{ slug, displayName, version, tagline, envPrefix, theme ("linen"), allowedSettingsPages (["ai","appearance","app"]) }`
+- `upstream`: `{ repository, commit }` (default `7227e1367a03a0d195e2a06ae027f0f9d688cdca`)
+- `deployment`: `{ mode ("hybrid"|"local-desktop"|"online-web"), port (8799), windowsInstaller (true), online: { sessionSandbox (true), tenantHeader ("X-Bot-Tenant-Id"), publicUrl } }`
+- `providers`: `{ presets: string[], allowCustomOpenAiCompat: boolean, custom?: [] }`
+  - Built-in `1+12` preset IDs: `local`, `bailian`, `siliconflow`, `deepseek`, `zhipu`, `moonshot`, `ark`, `hunyuan`, `qianfan`, `minimax`, `stepfun`, `spark`, `baichuan`.
+- `ascSuites[]`: `{ name, mode ("vendor"|"link"), sourcePath, entrypoint ("asc.mjs"), summary }`
+  - `link`: dev-time mount to local ASC directory.
+  - `vendor`: copies suite into `embedded-skills/<name>/`, strips `.git`, `.local`, `.env*`, `node_modules`, `*.log`, writes per-file SHA-256 to `config/asc-suites-manifest.json`.
+- `connectors[]`:
+  - `kind: "native-api"`: `{ id, title, sectionTitle, docsHint, baseUrl, allowCustomGateway, credential: { envKey, label, authType ("bearer"|"header"|"body-token"), headerName?, bodyField? }, probe: { method, path, body?, successLabel }, mcpToolName, mcpToolDescription }`
+  - `kind: "external-mcp"`: `{ id, title, transport ("stdio"|"http"), command, args, envKeys, timeoutSec, autoApprove }`
+- `team`: `{ roomName, roles: [{ id, name, summary, primary, skills }] }`
+- `toolchain`: `{ panelTitle, collapsedPrefix, forbidCopyPatterns: string[], toolLabels: Record<string, string> }`
+
+---
+
+## 4. Generated Overlay Files (`apply-overlay.mjs`)
+
+- `app/src/lib/bot-product.ts`: brand config, allowed settings pages, forbidden upstream copy list.
+- `app/src/lib/bot-providers.ts`: `1+12` local/Chinese OpenAI-compatible provider matrix.
+- `app/src/lib/bot-tool-labels.ts`: domain tool display labels.
+- `app/src/components/BotConnectorsPanel.tsx`: masked settings key cards (`tail xxxx`) + connectivity test UI.
+- `app/src/components/BotToolchainRun.tsx`: auto-expanding live tool execution trace, collapses on completion.
+- `app/server/bot-connectors.ts`: credential store (`OMB_DATA_DIR/bot-connector-credentials.json`, mode `0600`) + zero-dep HTTPS probe.
+- `app/server/bot-workspace-mcp.ts`: confined `stdio` JSON-RPC 2.0 MCP server (`workspace_info`, `list_files`, `read_file`, `write_file`, `run_asc_skill`, `connector_*`).
+- `scripts/start-bot-web.ps1` & `.sh`, `scripts/build-win-installer.ps1`, `deploy/nginx-bot.conf`, `teams/bot-team.yaml`, `config/wiring-manifest.json`, `.env.example`, `NOTICE`.
+
+---
+
+## 5. Minimal 5-Anchor Upstream OpenMausBot Wiring
+
+1. **Sync MCP Mount** (`app/server/drivers/chat-mcp-tools.ts`, `app/server/index.ts`):
+   - Register `app/server/bot-workspace-mcp.ts` as built-in `stdio` MCP (`ask: false`).
+   - `await waited(index)` before starting the first LLM turn so Web sessions see all tools on message 1.
+   - Mount entries from `config/external-mcp-servers.json` if non-empty.
+2. **Provider & Connector Routes** (`app/server/index.ts`):
+   - `GET /api/bot/connectors` (return masked status only, never plaintext secrets)
+   - `PUT /api/bot/connectors/:id` (save/clear in `bot-connector-credentials.json`)
+   - `POST /api/bot/connectors/:id/test` (call `probeNativeConnector()`)
+   - `POST /api/bot/probe-models` & `POST /api/bot/apply-default-model`
+3. **Bundle MCP in Server Build** (`app/scripts/bundle-server.mjs`):
+   - Add `server/bot-workspace-mcp.ts` -> `dist-server/bot-workspace-mcp.js` to esbuild entrypoints.
+4. **Settings Pruning & Connector Panel** (`SettingsNav.tsx`, `PlacePages.tsx`):
+   - Filter settings tabs via `BOT_ALLOWED_SETTINGS_PAGES`.
+   - Render `<BotConnectorsPanel />` and `BOT_PROVIDER_PRESETS` on the AI/Models page; filter selectors via `isBotAllowedInstance()`.
+5. **Toolchain UI & Locale Cleanup** (`NowCard.tsx`, `TurnPresence.tsx`, `app/src/locales/zh.json`):
+   - Replace default progress copy with `<BotToolchainRun />`.
+   - Remove upstream labels (`OpenMausBot`, `MausBot`, `Skill Burger`, `烹饪中`, `正在琢磨`).
+
+---
+
+## 6. Runtime Confinement & 5-Check Release Audit
+
+### Confined MCP Modes (`app/server/bot-workspace-mcp.ts`)
+- `BOT_ONLINE_SANDBOX=0` (`local-desktop`): locks to project root, or `Documents/<displayName>工作区` when packaged without source.
+- `BOT_ONLINE_SANDBOX=1` (`online-web` / `hybrid`): requires `BOT_TENANT_ID` matching `^[a-zA-Z0-9_-]{1,64}$`; isolates all I/O to `sessions/<tenantId>/workspace/`.
+- Always active in both modes:
+  1. `resolveConfinedPath()` using `fs.realpathSync` (blocks `../` and symlink escape).
+  2. `isForbiddenPath()` blocking `.env*`, `*.key`, `*.pem`, `.git`, `bot-connector-credentials.json`.
+  3. `scrubSecrets()` redacting env values for `*_KEY`, `*_TOKEN`, `*_SECRET` to `[REDACTED:<NAME>]`.
+  4. Allowlist-only execution for `run_asc_skill` and declared connectors.
+
+### Mandatory 5 Checks (`domain/audit-bot.mjs`)
+1. Zero forbidden upstream brand/slang leaks in UI & team configs.
+2. Zero `.env` files, real API keys, or personal home directory paths in target tree or packaged output.
+3. Confined MCP guards present (`resolveConfinedPath`, `isForbiddenPath`, `scrubSecrets`, plus `BOT_ONLINE_SANDBOX` when `mode !== "local-desktop"`).
+4. `embedded-skills/` matches `config/asc-suites-manifest.json` SHA-256 digests and contains no `.git` / `.local`.
+5. Root `NOTICE` retains upstream OpenMausBot Apache-2.0 attribution.
+
+### Configurable Policy Keys (`rules.json`)
+- `requireOnlineSessionSandbox` (`boolean`, default `true`)
+- `requireZeroLeakAudit` (`boolean`, default `true`)
+- `requireUpstreamNotice` (`boolean`, default `true`)
+- `forbidUpstreamBrandLeaks` (`boolean`, default `true`)
+- `requireDomesticProviders` (`boolean`, default `true`)
+- `maxVendorSuiteFiles` (`integer`, `10..50000`, default `2500`)

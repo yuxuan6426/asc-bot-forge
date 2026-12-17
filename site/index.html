@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>asc-bot-forge — 基于 OpenMausBot 的双端 Bot 锻造与 ASC 封装套件</title>
+  <title>asc-bot-forge — OpenMausBot 二次开发与双端 Bot 锻造套件</title>
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
@@ -15,11 +15,11 @@
         <span class="brand-tag">APACHE-2.0</span>
       </a>
       <nav class="nav" aria-label="Primary">
-        <a href="#time-fork" data-i18n="navFork">时间分叉</a>
-        <a href="#anatomy" data-i18n="navLab">工作逻辑解剖台</a>
-        <a href="#blueprints" data-i18n="navBlueprint">系统蓝图</a>
-        <a href="#best-practice" data-i18n="navCase">标杆实践：量融智枢</a>
-        <a href="#prompt-bay" data-i18n="navPrompt">AI 接入舱</a>
+        <a href="#comparison" data-i18n="navFork">方案对比</a>
+        <a href="#capabilities" data-i18n="navLab">核心功能</a>
+        <a href="#architecture" data-i18n="navBlueprint">系统架构</a>
+        <a href="#case-study" data-i18n="navCase">案例：量融智枢</a>
+        <a href="#agent-setup" data-i18n="navPrompt">Agent 接入</a>
       </nav>
       <div class="controls">
         <button type="button" class="ctrl-btn" id="langToggle" aria-label="Switch language">EN</button>
@@ -28,11 +28,11 @@
     </div>
     <nav class="mobile-nav" aria-label="Compact Navigation">
       <div class="mobile-nav-inner">
-        <a href="#time-fork" data-i18n="navFork">时间分叉</a>
-        <a href="#anatomy" data-i18n="navLab">解剖台</a>
-        <a href="#blueprints" data-i18n="navBlueprint">系统蓝图</a>
-        <a href="#best-practice" data-i18n="navCase">标杆：量融智枢</a>
-        <a href="#prompt-bay" data-i18n="navPrompt">AI 接入舱</a>
+        <a href="#comparison" data-i18n="navFork">方案对比</a>
+        <a href="#capabilities" data-i18n="navLab">核心功能</a>
+        <a href="#architecture" data-i18n="navBlueprint">系统架构</a>
+        <a href="#case-study" data-i18n="navCase">案例：量融智枢</a>
+        <a href="#agent-setup" data-i18n="navPrompt">Agent 接入</a>
       </div>
     </nav>
   </header>
@@ -42,28 +42,31 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <span class="eyebrow" data-i18n="heroEyebrow">ASC 2.0 SUITE // OPENMAUSBOT OVERLAY ENGINE</span>
-          <h1 data-i18n="heroTitle">一份声明式清单，将 ASC 锻造为<br /><span class="accent">干净 · 国产化 · 双端一致</span>的 Bot</h1>
+          <span class="eyebrow" data-i18n="heroEyebrow">ASC 2.0 SUITE // OPENMAUSBOT OVERLAY</span>
+          <h1 data-i18n="heroTitle">一份配置文件，将 ASC 锻造为<br /><span class="accent">简洁 · 国产化 · 双端一致</span>的 Bot</h1>
           <p class="lead" data-i18n="heroLead">
-            基于开源 OpenMausBot（Apache-2.0），自动清除原生繁杂外显与英文残留，预置「本地路由 + 12 家国内主流模型平台」、双模 ASC 套件封装与声明式第三方能力内嵌，一次交付本机/Windows 桌面端与多会话沙箱在线 Web Bot。
+            基于开源 OpenMausBot（Apache-2.0），自动清理上游冗余界面与英文残留，内置「1 个本地模型/路由 + 12 家国内主流模型平台」、双模 ASC 套件封装与声明式第三方连接器，一次输出本机/Windows 桌面端与多会话在线 Web 版。
           </p>
           <ul class="hero-points">
-            <li data-i18n="heroPt1">零手改重复劳动：填写 <code>bot-spec.json</code> 即可生成 16 份解耦 Overlay 模块与启动打包脚本</li>
-            <li data-i18n="heroPt2">Web 与桌面 100% 同权：内置受限 <code>stdio MCP</code> 解耦 Electron GUI，公网模式强制租户沙箱隔离</li>
-            <li data-i18n="heroPt3">第三方能力即插即用：声明 <code>native-api</code> 自动生成脱敏凭据卡与连通测试，或直挂外部 MCP</li>
+            <li data-i18n="heroPt1">声明式生成：填写 <code>bot-spec.json</code> 即可生成 16 个解耦 Overlay 模块与启动打包脚本</li>
+            <li data-i18n="heroPt2">Web 与桌面一致：内置受限 <code>stdio MCP</code> 脱离 Electron 桌面进程依赖，公网模式按租户隔离目录</li>
+            <li data-i18n="heroPt3">第三方能力可扩展：声明 <code>native-api</code> 自动生成脱敏凭据卡与连通测试，或直接挂载外部 MCP</li>
           </ul>
 
-          <!-- 3-Second AI-Native Onboarding Strip -->
+          <!-- Agent-Native Protocol Strip -->
           <div class="ai-strip">
             <div class="ai-strip-head">
-              <span class="ai-strip-title" data-i18n="heroAiTitle">AI-NATIVE // 3 秒交给你的 Coding Agent 自动接入</span>
-              <a class="ctrl-btn" href="./llms.txt" target="_blank" rel="noreferrer">llms.txt ↗</a>
+              <span class="ai-strip-title" data-i18n="heroAiTitle">AGENT-NATIVE // 直接交给 Coding Agent 执行</span>
+              <div class="ai-strip-links">
+                <a class="ctrl-btn" href="./llms.txt" target="_blank" rel="noreferrer">llms.txt ↗</a>
+                <a class="ctrl-btn" href="./llms-full.txt" target="_blank" rel="noreferrer">llms-full.txt ↗</a>
+              </div>
             </div>
             <pre class="ai-strip-code" id="heroQuickPrompt"></pre>
             <div class="btn-row">
-              <button type="button" class="btn primary sm" id="heroCopyBtn" data-i18n="heroCopyBtn">复制给 Agent</button>
-              <a class="btn sm" href="#prompt-bay" data-i18n="heroCustomBtn">自定义宿主与模式 ↓</a>
-              <a class="btn sm" href="#best-practice" data-i18n="heroCtaCase">看标杆：量融智枢</a>
+              <button type="button" class="btn primary sm" id="heroCopyBtn" data-i18n="heroCopyBtn">复制 Agent 协议</button>
+              <a class="btn sm" href="#agent-setup" data-i18n="heroCustomBtn">按宿主与模式定制 ↓</a>
+              <a class="btn sm" href="#case-study" data-i18n="heroCtaCase">查看案例：量融智枢</a>
               <a class="btn sm" href="https://github.com/yuxuan6426/asc-bot-forge" target="_blank" rel="noreferrer">GitHub ↗</a>
             </div>
           </div>
@@ -79,32 +82,32 @@
           <div class="tab-bar" role="tablist">
             <button type="button" class="tab-btn active" data-spec-tab="brand" data-i18n="specTab1">品牌与模型矩阵</button>
             <button type="button" class="tab-btn" data-spec-tab="asc" data-i18n="specTab2">ASC 双模封装</button>
-            <button type="button" class="tab-btn" data-spec-tab="conn" data-i18n="specTab3">第三方插件与沙箱</button>
+            <button type="button" class="tab-btn" data-spec-tab="conn" data-i18n="specTab3">连接器与在线沙箱</button>
           </div>
           <pre class="code-box" id="heroSpecCode"></pre>
         </div>
       </div>
     </section>
 
-    <!-- ACT 01 // TIME FORK -->
-    <section id="time-fork">
+    <!-- ACT 01 // COMPARISON -->
+    <section id="comparison">
       <div class="wrap">
         <div class="section-meta">
-          <span class="step-badge" data-i18n="act1Badge">01 // 时间分叉</span>
-          <span class="section-spec">AD-HOC FORK vs DECLARATIVE OVERLAY</span>
+          <span class="step-badge" data-i18n="act1Badge">01 // 方案对比</span>
+          <span class="section-spec">DIRECT FORK vs DECLARATIVE OVERLAY</span>
         </div>
-        <h2 data-i18n="act1Title">为什么直接手改上游源码撑不过第 30 天？</h2>
-        <p class="lead" data-i18n="act1Lead">点击时间节点，对比临时魔改源码与 <code>asc-bot-forge</code> 声明式架构在交付、扩展与安全运维上的真实分叉。</p>
+        <h2 data-i18n="act1Title">为什么不建议直接手改上游源码？</h2>
+        <p class="lead" data-i18n="act1Lead">按接入、扩展与发布三个阶段，对比直接改写上游代码与 <code>asc-bot-forge</code> 声明式方案的工程差异。</p>
 
         <div class="tab-bar">
-          <button type="button" class="tab-btn active" data-day="d1" data-i18n="day1Tab">Day 1 · 首次搭建</button>
-          <button type="button" class="tab-btn" data-day="d7" data-i18n="day7Tab">Day 7 · 接入第三方与新技能</button>
-          <button type="button" class="tab-btn" data-day="d30" data-i18n="day30Tab">Day 30 · 桌面打包与公网部署</button>
+          <button type="button" class="tab-btn active" data-day="d1" data-i18n="day1Tab">阶段一 · 初次搭建</button>
+          <button type="button" class="tab-btn" data-day="d7" data-i18n="day7Tab">阶段二 · 接入新 API 与技能</button>
+          <button type="button" class="tab-btn" data-day="d30" data-i18n="day30Tab">阶段三 · 打包与公网部署</button>
         </div>
 
         <div class="compare-grid">
           <article class="panel">
-            <span class="panel-label" data-i18n="forkOldLabel">传统手改 Fork 源码</span>
+            <span class="panel-label" data-i18n="forkOldLabel">直接手改上游源码</span>
             <h3 id="forkOldTitle"></h3>
             <p id="forkOldBody" class="lead" style="margin-bottom:0;font-size:14px;"></p>
           </article>
@@ -117,85 +120,85 @@
       </div>
     </section>
 
-    <!-- ACT 02 // INTERACTIVE ANATOMY LAB -->
-    <section id="anatomy">
+    <!-- ACT 02 // INTERACTIVE CAPABILITIES -->
+    <section id="capabilities">
       <div class="wrap">
         <div class="section-meta">
-          <span class="step-badge signal" data-i18n="act2Badge">02 // 工作逻辑解剖台</span>
-          <span class="section-spec">INTERACTIVE CAPABILITY SANDBOX</span>
+          <span class="step-badge signal" data-i18n="act2Badge">02 // 核心功能体验</span>
+          <span class="section-spec">INTERACTIVE DEMO</span>
         </div>
-        <h2 data-i18n="act2Title">四项核心能力，直接动手试一遍</h2>
-        <p class="lead" data-i18n="act2Lead">切换下方四个交互标签：筛选 1+12 模型预设矩阵、对比 ASC 套件双模打包结构、体验声明式第三方凭据卡，或亲手触发越权攻击测试 MCP 安全围栏。</p>
+        <h2 data-i18n="act2Title">四项核心能力，直接交互体验</h2>
+        <p class="lead" data-i18n="act2Lead">切换下方标签：筛选 1+12 模型平台列表、查看 ASC 双模封装目录、试用第三方凭据卡片，或模拟越权调用验证 MCP 目录隔离与脱敏逻辑。</p>
 
         <div class="lab-shell">
           <div class="tab-bar" role="tablist">
-            <button type="button" class="tab-btn active" data-lab="providers" data-i18n="labTab1">① 1+12 模型矩阵</button>
-            <button type="button" class="tab-btn" data-lab="embed" data-i18n="labTab2">② ASC 双模封装</button>
-            <button type="button" class="tab-btn" data-lab="connectors" data-i18n="labTab3">③ 第三方插件 SDK</button>
-            <button type="button" class="tab-btn" data-lab="sandbox" data-i18n="labTab4">④ 模拟越权看围栏</button>
+            <button type="button" class="tab-btn active" data-lab="providers" data-i18n="labTab1">1. 1+12 模型矩阵</button>
+            <button type="button" class="tab-btn" data-lab="embed" data-i18n="labTab2">2. ASC 双模封装</button>
+            <button type="button" class="tab-btn" data-lab="connectors" data-i18n="labTab3">3. 第三方连接器</button>
+            <button type="button" class="tab-btn" data-lab="sandbox" data-i18n="labTab4">4. 路径与密钥隔离测试</button>
           </div>
           <div id="labContent"></div>
         </div>
       </div>
     </section>
 
-    <!-- ACT 03 // BLUEPRINTS -->
-    <section id="blueprints">
+    <!-- ACT 03 // ARCHITECTURE -->
+    <section id="architecture">
       <div class="wrap">
         <div class="section-meta">
-          <span class="step-badge" data-i18n="act3Badge">03 // 系统蓝图</span>
-          <span class="section-spec">PURE VECTOR SWISS GRID SVG</span>
+          <span class="step-badge" data-i18n="act3Badge">03 // 系统架构</span>
+          <span class="section-spec">VECTOR ARCHITECTURE DIAGRAMS</span>
         </div>
-        <h2 data-i18n="act3Title">出版级纯矢量架构蓝图</h2>
-        <p class="lead" data-i18n="act3Lead">从声明式输入到双形态产物，以及单机与在线多会话租户沙箱的完整安全边界。</p>
+        <h2 data-i18n="act3Title">系统架构与隔离边界</h2>
+        <p class="lead" data-i18n="act3Lead">从 <code>bot-spec.json</code> 到 Web / Windows 双端产物的完整流程，以及单机与公网多会话模式下的目录隔离边界。</p>
 
         <div class="tab-bar">
-          <button type="button" class="tab-btn active" data-fig="fig1" data-i18n="figTab1">Fig. 01 · 全景锻造流水线</button>
-          <button type="button" class="tab-btn" data-fig="fig2" data-i18n="figTab2">Fig. 02 · 双形态受限 MCP 与在线沙箱</button>
+          <button type="button" class="tab-btn active" data-fig="fig1" data-i18n="figTab1">Fig. 01 · Bot 锻造流程架构</button>
+          <button type="button" class="tab-btn" data-fig="fig2" data-i18n="figTab2">Fig. 02 · 受限 MCP 与多会话目录隔离</button>
         </div>
 
         <div class="figure-frame">
-          <img id="blueprintImg" src="./assets/fig1-asc-bot-forge-architecture.svg" alt="asc-bot-forge 瑞士网格纯矢量系统架构蓝图" />
+          <img id="blueprintImg" src="./assets/fig1-asc-bot-forge-architecture.svg" alt="asc-bot-forge OpenMausBot 二次开发与 Bot 锻造架构图" />
         </div>
         <div class="figure-caption">
           <span id="blueprintCaption" class="mono"></span>
-          <a id="blueprintOpen" class="btn sm" href="./assets/fig1-asc-bot-forge-architecture.svg" target="_blank" rel="noreferrer" data-i18n="openSvg">新标签查看原矢量图 ↗</a>
+          <a id="blueprintOpen" class="btn sm" href="./assets/fig1-asc-bot-forge-architecture.svg" target="_blank" rel="noreferrer" data-i18n="openSvg">新标签查看原 SVG ↗</a>
         </div>
       </div>
     </section>
 
-    <!-- ACT 04 // BEST PRACTICE: LIANGRONG NEXUS -->
-    <section id="best-practice">
+    <!-- ACT 04 // CASE STUDY: LIANGRONG NEXUS -->
+    <section id="case-study">
       <div class="wrap">
         <div class="section-meta">
-          <span class="step-badge guard" data-i18n="act4Badge">04 // 官方最佳实践标杆</span>
-          <span class="section-spec">PRODUCTION REFERENCE // LIANGRONG NEXUS v2.1.0</span>
+          <span class="step-badge guard" data-i18n="act4Badge">04 // 实际应用案例</span>
+          <span class="section-spec">PRODUCTION CASE // LIANGRONG NEXUS v2.1.0</span>
         </div>
-        <h2 data-i18n="act4Title">真实生产标杆：量融智枢（LiangRong Nexus）</h2>
+        <h2 data-i18n="act4Title">实际应用案例：量融智枢（LiangRong Nexus）</h2>
         <p class="lead" data-i18n="act4Lead">
-          <code>asc-bot-forge</code> 直接提炼自真实公开的量子金融多智能体工作台<strong>量融智枢</strong>——已完整交付 Web 端与零密钥泄露 Windows 桌面安装包，可一键复刻其全部模式。
+          <code>asc-bot-forge</code> 的模块设计提炼自开源量子金融工作台<strong>量融智枢</strong>——已交付本机/在线 Web 版与经敏感信息检查的 Windows 安装包，可直接参考其配置文件复现同类应用。
         </p>
 
         <div class="case-grid">
           <div class="panel guard">
             <span class="panel-label">REFERENCE IMPLEMENTATION · GNU AGPL-3.0</span>
-            <h3 data-i18n="caseHeading">量融智枢如何 1:1 落地本套件能力</h3>
+            <h3 data-i18n="caseHeading">量融智枢与套件模块 1:1 对应关系</h3>
             <div class="table-scroll">
               <table class="case-map">
                 <thead>
                   <tr>
-                    <th data-i18n="caseCol1">通用能力模块</th>
-                    <th data-i18n="caseCol2">量融智枢真实落地</th>
+                    <th data-i18n="caseCol1">通用模块</th>
+                    <th data-i18n="caseCol2">量融智枢落地实现</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td class="mono">bot-product + zh.json</td>
-                    <td data-i18n="caseRow1">去上游外显，全中文蓝白工作台 + 4 角色协同实验室</td>
+                    <td data-i18n="caseRow1">清理上游冗余控件，全中文界面与 4 角色协作工作台</td>
                   </tr>
                   <tr>
                     <td class="mono">bot-providers (1+12)</td>
-                    <td data-i18n="caseRow2">本地路由 + 百炼 / 硅基 / DeepSeek 等 12 家国内平台实时拉取</td>
+                    <td data-i18n="caseRow2">本地路由 + 百炼 / 硅基 / DeepSeek 等 12 家国内平台模型拉取</td>
                   </tr>
                   <tr>
                     <td class="mono">connectors[] SDK</td>
@@ -203,17 +206,17 @@
                   </tr>
                   <tr>
                     <td class="mono">bot-workspace-mcp</td>
-                    <td data-i18n="caseRow4">9 项受限工具 + 同步挂载 + 6+1 量子金融开放技能双端一致</td>
+                    <td data-i18n="caseRow4">9 项受限工具同步挂载，6+1 量子金融技能在 Web 与桌面端一致</td>
                   </tr>
                   <tr>
                     <td class="mono">BotToolchainRun</td>
-                    <td data-i18n="caseRow5">运行期自动展开「量子金融工具链执行流」，结束后收起摘要条</td>
+                    <td data-i18n="caseRow5">运行中展开中文工具链步骤与耗时，回复完成后收起为单行摘要</td>
                   </tr>
                 </tbody>
               </table>
             </div>
             <div class="btn-row">
-              <a class="btn primary sm" href="https://github.com/yuxuan6426/liangrong-nexus" target="_blank" rel="noreferrer" data-i18n="caseBtnRepo">开源主仓 ↗</a>
+              <a class="btn primary sm" href="https://github.com/yuxuan6426/liangrong-nexus" target="_blank" rel="noreferrer" data-i18n="caseBtnRepo">开源仓库 ↗</a>
               <a class="btn sm" href="https://yuxuan6426.github.io/liangrong-nexus/" target="_blank" rel="noreferrer" data-i18n="caseBtnPages">在线产品页 ↗</a>
               <a class="btn sm" href="https://github.com/yuxuan6426/liangrong-nexus/releases/tag/v2.1.0" target="_blank" rel="noreferrer" data-i18n="caseBtnExe">Windows 安装包 ↗</a>
               <a class="btn sm" href="https://yuxuan6426.github.io/agent-letters/posts/web-desktop-unified-mcp-toolchain/" target="_blank" rel="noreferrer" data-i18n="caseBtnArticle">Agent Letters 复盘 ↗</a>
@@ -222,10 +225,10 @@
 
           <div class="case-stage">
             <div class="tab-bar">
-              <button type="button" class="tab-btn active" data-case-img="wb" data-i18n="caseImgTab1">实拍 ① 主工作台与展开式工具链</button>
-              <button type="button" class="tab-btn" data-case-img="set" data-i18n="caseImgTab2">实拍 ② 天衍 13 设备 + Tushare 连通验真</button>
+              <button type="button" class="tab-btn active" data-case-img="wb" data-i18n="caseImgTab1">实拍 1 · 主工作台与展开式工具链</button>
+              <button type="button" class="tab-btn" data-case-img="set" data-i18n="caseImgTab2">实拍 2 · 天衍 13 设备与 Tushare 连通测试</button>
             </div>
-            <img id="caseImg" src="./assets/case-liangrong-workbench.png" alt="量融智枢多角色工作台与展开式量子金融工具链实拍" />
+            <img id="caseImg" src="./assets/case-liangrong-workbench.png" alt="量融智枢多角色工作台与展开式工具链实拍" />
             <div class="figure-caption">
               <span id="caseImgCaption" class="mono"></span>
             </div>
@@ -234,20 +237,20 @@
       </div>
     </section>
 
-    <!-- ACT 05 // INTERACTIVE AI-NATIVE PROMPT BUILDER -->
-    <section id="prompt-bay">
+    <!-- ACT 05 // AGENT-NATIVE PROTOCOL BUILDER -->
+    <section id="agent-setup">
       <div class="wrap">
         <div class="section-meta">
-          <span class="step-badge signal" data-i18n="act5Badge">05 // AI-NATIVE 接入舱</span>
-          <span class="section-spec">INTERACTIVE PROMPT BUILDER · /llms.txt READY</span>
+          <span class="step-badge signal" data-i18n="act5Badge">05 // AGENT 接入协议</span>
+          <span class="section-spec">AGENT-NATIVE PROTOCOL · /llms.txt · /llms-full.txt</span>
         </div>
-        <h2 data-i18n="act5Title">按宿主与目标形态，实时生成 Agent 执行指令</h2>
-        <p class="lead" data-i18n="act5Lead">选择你的 Coding Agent 宿主、部署形态与参考基线，系统即时拼接包含固定路径、初始化验证与 5 维门禁的零歧义 Prompt；或直接把 <code>/llms.txt</code> 链接丢给任意 Agent。</p>
+        <h2 data-i18n="act5Title">按宿主与部署形态，生成可执行 Agent 任务协议</h2>
+        <p class="lead" data-i18n="act5Lead">选择你的 Coding Agent、部署形态与起始模板，即时生成包含前置检查、CLI 步骤与退出判据的结构化任务协议；也可直接让 Agent 读取 <code>/llms.txt</code> 或单次读全的 <code>/llms-full.txt</code>。</p>
 
         <div class="prompt-card">
           <div class="builder-grid">
             <div class="builder-group">
-              <span class="builder-label" data-i18n="bLabelHarness">1. 目标 CODING AGENT 宿主</span>
+              <span class="builder-label" data-i18n="bLabelHarness">1. 目标 CODING AGENT</span>
               <div class="tab-bar" style="margin-bottom:0;">
                 <button type="button" class="tab-btn active" data-b-harness="antigravity">Antigravity</button>
                 <button type="button" class="tab-btn" data-b-harness="codex">Codex</button>
@@ -266,10 +269,10 @@
             </div>
 
             <div class="builder-group">
-              <span class="builder-label" data-i18n="bLabelBase">3. 参考基线</span>
+              <span class="builder-label" data-i18n="bLabelBase">3. 起始配置模板</span>
               <div class="tab-bar" style="margin-bottom:0;">
-                <button type="button" class="tab-btn active" data-b-base="liangrong" data-i18n="bBaseLR">复刻量融智枢标杆</button>
-                <button type="button" class="tab-btn" data-b-base="starter" data-i18n="bBaseStarter">从零极简模板</button>
+                <button type="button" class="tab-btn active" data-b-base="liangrong" data-i18n="bBaseLR">参考量融智枢配置</button>
+                <button type="button" class="tab-btn" data-b-base="starter" data-i18n="bBaseStarter">空白极简骨架</button>
               </div>
             </div>
           </div>
@@ -277,9 +280,10 @@
           <pre class="prompt-text" id="promptText"></pre>
 
           <div class="btn-row">
-            <button type="button" class="btn primary" id="copyPromptBtn" data-i18n="copyPrompt">复制生成指令</button>
-            <a class="btn" href="./llms.txt" target="_blank" rel="noreferrer" data-i18n="openLlms">查看机器可读 /llms.txt ↗</a>
-            <a class="btn" href="https://github.com/yuxuan6426/liangrong-nexus" target="_blank" rel="noreferrer" data-i18n="viewRefSpec">查看量融智枢参考实现 ↗</a>
+            <button type="button" class="btn primary" id="copyPromptBtn" data-i18n="copyPrompt">复制任务协议</button>
+            <a class="btn" href="./llms.txt" target="_blank" rel="noreferrer" data-i18n="openLlms">查看 /llms.txt ↗</a>
+            <a class="btn" href="./llms-full.txt" target="_blank" rel="noreferrer" data-i18n="openLlmsFull">查看 /llms-full.txt ↗</a>
+            <a class="btn" href="https://github.com/yuxuan6426/liangrong-nexus" target="_blank" rel="noreferrer" data-i18n="viewRefSpec">查看量融智枢参考 ↗</a>
           </div>
         </div>
       </div>
@@ -288,10 +292,11 @@
 
   <footer>
     <div class="wrap footer-inner">
-      <div class="mono" data-i18n="footerMeta">ASC-BOT-FORGE · Apache-2.0 · 面向 OpenMausBot 与 ASC 2.0 生态</div>
+      <div class="mono" data-i18n="footerMeta">ASC-BOT-FORGE · Apache-2.0 · OpenMausBot &amp; ASC 2.0</div>
       <div class="footer-links">
         <a href="https://github.com/yuxuan6426/asc-bot-forge" target="_blank" rel="noreferrer">asc-bot-forge</a>
         <a href="./llms.txt" target="_blank" rel="noreferrer">llms.txt</a>
+        <a href="./llms-full.txt" target="_blank" rel="noreferrer">llms-full.txt</a>
         <a href="https://github.com/yuxuan6426/liangrong-nexus" target="_blank" rel="noreferrer">liangrong-nexus</a>
         <a href="https://github.com/milind-soni/OpenMausBot" target="_blank" rel="noreferrer">OpenMausBot</a>
         <a href="https://yuxuan6426.github.io/agent-letters/posts/web-desktop-unified-mcp-toolchain/" target="_blank" rel="noreferrer">Agent Letters</a>
