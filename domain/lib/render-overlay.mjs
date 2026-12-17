@@ -1936,7 +1936,10 @@ if ($Status) {
 
 $bundledServer = Join-Path $AppDir "dist-server\\index.js"
 $tsServer = Join-Path $AppDir "server\\index.ts"
-$nodeArgs = if (Test-Path $bundledServer) { @($bundledServer) } else { @("--experimental-strip-types", $tsServer) }
+# OpenMausBot v0.1.209 honors OMB_DEV_TRUST_LOCAL_BROWSER=1 only when started from server/index.ts;
+# LAN / Public / Online production runs use the self-contained dist-server/index.js bundle.
+$preferSource = ($env:OMB_DEV_TRUST_LOCAL_BROWSER -eq "1") -and (Test-Path $tsServer)
+$nodeArgs = if ($preferSource -or -not (Test-Path $bundledServer)) { @("--experimental-strip-types", $tsServer) } else { @($bundledServer) }
 $proc = Start-Process -FilePath "node" -ArgumentList $nodeArgs -WorkingDirectory $AppDir -PassThru -WindowStyle Hidden
 Set-Content -Path $PidFile -Value "$($proc.Id)" -Encoding UTF8
 Write-Output "Started ${spec.brand.displayName} Web server (PID=$($proc.Id)) at $BaseUrl"
@@ -1971,7 +1974,9 @@ export BOT_ONLINE_SANDBOX="\${BOT_ONLINE_SANDBOX:-${spec.deployment.mode === 'on
 
 mkdir -p "\${OMB_DATA_DIR}"
 cd "\${APP_DIR}"
-if [ -f "\${APP_DIR}/dist-server/index.js" ]; then
+if [ "\${OMB_DEV_TRUST_LOCAL_BROWSER:-0}" = "1" ] && [ -f "\${APP_DIR}/server/index.ts" ]; then
+  exec node --experimental-strip-types server/index.ts
+elif [ -f "\${APP_DIR}/dist-server/index.js" ]; then
   exec node "\${APP_DIR}/dist-server/index.js"
 else
   exec node --experimental-strip-types server/index.ts

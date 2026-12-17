@@ -130,7 +130,7 @@ function getAnchors(appRoot) {
       id: 'settings-visible-pages-filter',
       file: join(appRoot, 'src', 'components', 'settings', 'settings-index.ts'),
       match: 'return SETTINGS_PAGES.filter((page) => page.when(ctx));',
-      replaceWith: 'return SETTINGS_PAGES.filter((page) => page.when(ctx) && (!BOT_PRODUCT_MODE || BOT_ALLOWED_SETTINGS_PAGES.has(page.id)));'
+      replaceWith: 'return SETTINGS_PAGES.filter((page) => (page.when(ctx) || (BOT_PRODUCT_MODE && page.id === "desktops" && !ctx.client && !(ctx.team && !ctx.admin))) && (!BOT_PRODUCT_MODE || BOT_ALLOWED_SETTINGS_PAGES.has(page.id)));'
     },
     {
       id: 'aipage-imports',
