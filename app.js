@@ -1,169 +1,171 @@
-/* asc-bot-forge — Zero-dependency Interactive Controller (100% ZH/EN + Light/Dark + AI-Native Prompt Builder) */
+/* asc-bot-forge — Zero-dependency Interactive Controller (ZH/EN + Light/Dark + Agent-Native Protocol Builder) */
 (() => {
   const I18N = {
     zh: {
-      pageTitle: "asc-bot-forge — 基于 OpenMausBot 的双端 Bot 锻造与 ASC 封装套件",
-      navFork: "时间分叉",
-      navLab: "工作逻辑解剖台",
-      navBlueprint: "系统蓝图",
-      navCase: "标杆实践：量融智枢",
-      navPrompt: "AI 接入舱",
-      heroEyebrow: "ASC 2.0 SUITE // OPENMAUSBOT OVERLAY ENGINE",
-      heroTitle: '一份声明式清单，将 ASC 锻造为<br /><span class="accent">干净 · 国产化 · 双端一致</span>的 Bot',
+      pageTitle: "asc-bot-forge — OpenMausBot 二次开发与双端 Bot 锻造套件",
+      navFork: "方案对比",
+      navLab: "核心功能",
+      navBlueprint: "系统架构",
+      navCase: "案例：量融智枢",
+      navPrompt: "Agent 接入",
+      heroEyebrow: "ASC 2.0 SUITE // OPENMAUSBOT OVERLAY",
+      heroTitle: '一份配置文件，将 ASC 锻造为<br /><span class="accent">简洁 · 国产化 · 双端一致</span>的 Bot',
       heroLead:
-        "基于开源 OpenMausBot（Apache-2.0），自动清除原生繁杂外显与英文残留，预置「本地路由 + 12 家国内主流模型平台」、双模 ASC 套件封装与声明式第三方能力内嵌，一次交付本机/Windows 桌面端与多会话沙箱在线 Web Bot。",
-      heroPt1: "零手改重复劳动：填写 <code>bot-spec.json</code> 即可生成 16 份解耦 Overlay 模块与启动打包脚本",
-      heroPt2: "Web 与桌面 100% 同权：内置受限 <code>stdio MCP</code> 解耦 Electron GUI，公网模式强制租户沙箱隔离",
-      heroPt3: "第三方能力即插即用：声明 <code>native-api</code> 自动生成脱敏凭据卡与连通测试，或直挂外部 MCP",
-      heroAiTitle: "AI-NATIVE // 3 秒交给你的 Coding Agent 自动接入",
-      heroCopyBtn: "复制给 Agent",
-      heroCustomBtn: "自定义宿主与模式 ↓",
-      heroCtaCase: "看标杆：量融智枢",
+        "基于开源 OpenMausBot（Apache-2.0），自动清理上游冗余界面与英文残留，内置「1 个本地模型/路由 + 12 家国内主流模型平台」、双模 ASC 套件封装与声明式第三方连接器，一次输出本机/Windows 桌面端与多会话在线 Web 版。",
+      heroPt1: "声明式生成：填写 <code>bot-spec.json</code> 即可生成 16 个解耦 Overlay 模块与启动打包脚本",
+      heroPt2: "Web 与桌面一致：内置受限 <code>stdio MCP</code> 脱离 Electron 桌面进程依赖，公网模式按租户隔离目录",
+      heroPt3: "第三方能力可扩展：声明 <code>native-api</code> 自动生成脱敏凭据卡与连通测试，或直接挂载外部 MCP",
+      heroAiTitle: "AGENT-NATIVE // 直接交给 Coding Agent 执行",
+      heroCopyBtn: "复制 Agent 协议",
+      heroCustomBtn: "按宿主与模式定制 ↓",
+      heroCtaCase: "查看案例：量融智枢",
       specTab1: "品牌与模型矩阵",
       specTab2: "ASC 双模封装",
-      specTab3: "第三方插件与沙箱",
-      act1Badge: "01 // 时间分叉",
-      act1Title: "为什么直接手改上游源码撑不过第 30 天？",
-      act1Lead: "点击时间节点，对比临时魔改源码与 <code>asc-bot-forge</code> 声明式架构在交付、扩展与安全运维上的真实分叉。",
-      day1Tab: "Day 1 · 首次搭建",
-      day7Tab: "Day 7 · 接入第三方与新技能",
-      day30Tab: "Day 30 · 桌面打包与公网部署",
-      forkOldLabel: "传统手改 Fork 源码",
+      specTab3: "连接器与在线沙箱",
+      act1Badge: "01 // 方案对比",
+      act1Title: "为什么不建议直接手改上游源码？",
+      act1Lead: "按接入、扩展与发布三个阶段，对比直接改写上游代码与 <code>asc-bot-forge</code> 声明式方案的工程差异。",
+      day1Tab: "阶段一 · 初次搭建",
+      day7Tab: "阶段二 · 接入新 API 与技能",
+      day30Tab: "阶段三 · 打包与公网部署",
+      forkOldLabel: "直接手改上游源码",
       forkNewLabel: "asc-bot-forge 声明式锻造",
-      act2Badge: "02 // 工作逻辑解剖台",
-      act2Title: "四项核心能力，直接动手试一遍",
-      act2Lead: "切换下方四个交互标签：筛选 1+12 模型预设矩阵、对比 ASC 套件双模打包结构、体验声明式第三方凭据卡，或亲手触发越权攻击测试 MCP 安全围栏。",
-      labTab1: "① 1+12 模型矩阵",
-      labTab2: "② ASC 双模封装",
-      labTab3: "③ 第三方插件 SDK",
-      labTab4: "④ 模拟越权看围栏",
-      act3Badge: "03 // 系统蓝图",
-      act3Title: "出版级纯矢量架构蓝图",
-      act3Lead: "从声明式输入到双形态产物，以及单机与在线多会话租户沙箱的完整安全边界。",
-      figTab1: "Fig. 01 · 全景锻造流水线",
-      figTab2: "Fig. 02 · 双形态受限 MCP 与在线沙箱",
-      openSvg: "新标签查看原矢量图 ↗",
-      act4Badge: "04 // 官方最佳实践标杆",
-      act4Title: "真实生产标杆：量融智枢（LiangRong Nexus）",
+      act2Badge: "02 // 核心功能体验",
+      act2Title: "四项核心能力，直接交互体验",
+      act2Lead: "切换下方标签：筛选 1+12 模型平台列表、查看 ASC 双模封装目录、试用第三方凭据卡片，或模拟越权调用验证 MCP 目录隔离与脱敏逻辑。",
+      labTab1: "1. 1+12 模型矩阵",
+      labTab2: "2. ASC 双模封装",
+      labTab3: "3. 第三方连接器",
+      labTab4: "4. 路径与密钥隔离测试",
+      act3Badge: "03 // 系统架构",
+      act3Title: "系统架构与隔离边界",
+      act3Lead: "从 <code>bot-spec.json</code> 到 Web / Windows 双端产物的完整流程，以及单机与公网多会话模式下的目录隔离边界。",
+      figTab1: "Fig. 01 · Bot 锻造流程架构",
+      figTab2: "Fig. 02 · 受限 MCP 与多会话目录隔离",
+      openSvg: "新标签查看原 SVG ↗",
+      act4Badge: "04 // 实际应用案例",
+      act4Title: "实际应用案例：量融智枢（LiangRong Nexus）",
       act4Lead:
-        "<code>asc-bot-forge</code> 直接提炼自真实公开的量子金融多智能体工作台<strong>量融智枢</strong>——已完整交付 Web 端与零密钥泄露 Windows 桌面安装包，可一键复刻其全部模式。",
-      caseHeading: "量融智枢如何 1:1 落地本套件能力",
-      caseCol1: "通用能力模块",
-      caseCol2: "量融智枢真实落地",
-      caseRow1: "去上游外显，全中文蓝白工作台 + 4 角色协同实验室",
-      caseRow2: "本地路由 + 百炼 / 硅基 / DeepSeek 等 12 家国内平台实时拉取",
+        "<code>asc-bot-forge</code> 的模块设计提炼自开源量子金融工作台<strong>量融智枢</strong>——已交付本机/在线 Web 版与经敏感信息检查的 Windows 安装包，可直接参考其配置文件复现同类应用。",
+      caseHeading: "量融智枢与套件模块 1:1 对应关系",
+      caseCol1: "通用模块",
+      caseCol2: "量融智枢落地实现",
+      caseRow1: "清理上游冗余控件，全中文界面与 4 角色协作工作台",
+      caseRow2: "本地路由 + 百炼 / 硅基 / DeepSeek 等 12 家国内平台模型拉取",
       caseRow3: "中电信天衍量子云（实测 13 台设备）+ Tushare Pro 脱敏凭据卡",
-      caseRow4: "9 项受限工具 + 同步挂载 + 6+1 量子金融开放技能双端一致",
-      caseRow5: "运行期自动展开「量子金融工具链执行流」，结束后收起摘要条",
-      caseBtnRepo: "开源主仓 ↗",
+      caseRow4: "9 项受限工具同步挂载，6+1 量子金融技能在 Web 与桌面端一致",
+      caseRow5: "运行中展开中文工具链步骤与耗时，回复完成后收起为单行摘要",
+      caseBtnRepo: "开源仓库 ↗",
       caseBtnPages: "在线产品页 ↗",
       caseBtnExe: "Windows 安装包 ↗",
       caseBtnArticle: "Agent Letters 复盘 ↗",
-      caseImgTab1: "实拍 ① 主工作台与展开式工具链",
-      caseImgTab2: "实拍 ② 天衍 13 设备 + Tushare 连通验真",
-      act5Badge: "05 // AI-NATIVE 接入舱",
-      act5Title: "按宿主与目标形态，实时生成 Agent 执行指令",
+      caseImgTab1: "实拍 1 · 主工作台与展开式工具链",
+      caseImgTab2: "实拍 2 · 天衍 13 设备与 Tushare 连通测试",
+      act5Badge: "05 // AGENT 接入协议",
+      act5Title: "按宿主与部署形态，生成可执行 Agent 任务协议",
       act5Lead:
-        "选择你的 Coding Agent 宿主、部署形态与参考基线，系统即时拼接包含固定路径、初始化验证与 5 维门禁的零歧义 Prompt；或直接把 <code>/llms.txt</code> 链接发给任意 Agent。",
-      bLabelHarness: "1. 目标 CODING AGENT 宿主",
+        "选择你的 Coding Agent、部署形态与起始模板，即时生成包含前置检查、CLI 步骤与退出判据的结构化任务协议；也可直接让 Agent 读取 <code>/llms.txt</code> 或单次读全的 <code>/llms-full.txt</code>。",
+      bLabelHarness: "1. 目标 CODING AGENT",
       bLabelMode: "2. 目标部署形态",
-      bLabelBase: "3. 参考基线",
+      bLabelBase: "3. 起始配置模板",
       bModeHybrid: "双端混合",
       bModeDesktop: "本地 + Windows",
       bModeOnline: "公网多会话在线",
-      bBaseLR: "复刻量融智枢标杆",
-      bBaseStarter: "从零极简模板",
-      copyPrompt: "复制生成指令",
+      bBaseLR: "参考量融智枢配置",
+      bBaseStarter: "空白极简骨架",
+      copyPrompt: "复制任务协议",
       copied: "已复制到剪贴板 ✓",
-      openLlms: "查看机器可读 /llms.txt ↗",
-      viewRefSpec: "查看量融智枢参考实现 ↗",
-      footerMeta: "ASC-BOT-FORGE · Apache-2.0 · 面向 OpenMausBot 与 ASC 2.0 生态"
+      openLlms: "查看 /llms.txt ↗",
+      openLlmsFull: "查看 /llms-full.txt ↗",
+      viewRefSpec: "查看量融智枢参考 ↗",
+      footerMeta: "ASC-BOT-FORGE · Apache-2.0 · OpenMausBot & ASC 2.0"
     },
     en: {
       pageTitle: "asc-bot-forge — Declarative OpenMausBot & ASC 2.0 Dual-Mode Bot Forge",
-      navFork: "Time Fork",
-      navLab: "Interactive Lab",
-      navBlueprint: "Blueprints",
-      navCase: "Best Practice",
-      navPrompt: "AI Onboarding",
-      heroEyebrow: "ASC 2.0 SUITE // OPENMAUSBOT OVERLAY ENGINE",
-      heroTitle: 'One declarative spec to forge <br /><span class="accent">clean · localized · dual-mode</span> ASC Bots',
+      navFork: "Comparison",
+      navLab: "Capabilities",
+      navBlueprint: "Architecture",
+      navCase: "Case Study",
+      navPrompt: "Agent Setup",
+      heroEyebrow: "ASC 2.0 SUITE // OPENMAUSBOT OVERLAY",
+      heroTitle: 'One declarative config to forge <br /><span class="accent">clean · localized · dual-mode</span> ASC Bots',
       heroLead:
-        "Built on Apache-2.0 OpenMausBot. Automatically prunes upstream chrome, bundles a 1+12 local & Chinese LLM preset matrix, embeds ASC suites cleanly (link/vendor), plugs in third-party connectors, and ships both Windows Desktop and multi-session Online Web bots.",
-      heroPt1: "Zero repetitive wiring: one <code>bot-spec.json</code> generates 16 decoupled overlay modules and release scripts",
-      heroPt2: "100% Web & Desktop parity: confined <code>stdio MCP</code> drops Electron GUI coupling and enforces online tenant sandboxes",
-      heroPt3: "Pluggable third-party capabilities: <code>native-api</code> auto-renders masked key cards + live probe, or mounts external MCPs",
-      heroAiTitle: "AI-NATIVE // 3-SECOND HANDOFF TO YOUR CODING AGENT",
-      heroCopyBtn: "Copy for Agent",
+        "Built on Apache-2.0 OpenMausBot. Removes unused upstream settings and English copy leaks, bundles a 1+12 local & Chinese LLM preset matrix, embeds ASC suites (link/vendor), adds declarative third-party connectors, and ships both Windows Desktop and multi-session Online Web builds.",
+      heroPt1: "Declarative synthesis: one <code>bot-spec.json</code> generates 16 decoupled overlay modules and release scripts",
+      heroPt2: "Consistent Web & Desktop runtime: confined <code>stdio MCP</code> drops Electron GUI coupling and isolates online tenants",
+      heroPt3: "Extensible connectors: <code>native-api</code> renders masked key cards + connectivity tests, or mounts external MCP servers",
+      heroAiTitle: "AGENT-NATIVE // DIRECT PROTOCOL FOR CODING AGENTS",
+      heroCopyBtn: "Copy Agent Protocol",
       heroCustomBtn: "Customize Harness & Mode ↓",
       heroCtaCase: "Case Study: LiangRong Nexus",
       specTab1: "Brand & LLMs",
       specTab2: "ASC Embedding",
       specTab3: "Connectors & Sandbox",
-      act1Badge: "01 // TIME FORK",
-      act1Title: "Why ad-hoc upstream forks break down before Day 30",
-      act1Lead: "Compare manual source hacking against <code>asc-bot-forge</code>'s declarative overlay architecture over a real delivery lifecycle.",
-      day1Tab: "Day 1 · Initial Build",
-      day7Tab: "Day 7 · New APIs & Skills",
-      day30Tab: "Day 30 · Packaging & Public Web",
-      forkOldLabel: "Manual Upstream Fork",
-      forkNewLabel: "asc-bot-forge Declarative Overlay",
-      act2Badge: "02 // INTERACTIVE ANATOMY LAB",
-      act2Title: "Test the four core mechanisms hands-on",
-      act2Lead: "Filter the 1+12 model preset matrix, inspect link vs. vendor ASC cleanroom packaging, preview declarative connector cards, and simulate path-escape attacks against the MCP fence.",
+      act1Badge: "01 // COMPARISON",
+      act1Title: "Why use a declarative overlay instead of hand-editing upstream?",
+      act1Lead: "Compare direct upstream modifications against <code>asc-bot-forge</code> across initial setup, integration, and release stages.",
+      day1Tab: "Stage 1 · Initial Setup",
+      day7Tab: "Stage 2 · New APIs & Skills",
+      day30Tab: "Stage 3 · Packaging & Online Web",
+      forkOldLabel: "Direct Upstream Fork",
+      forkNewLabel: "asc-bot-forge Declarative Forge",
+      act2Badge: "02 // INTERACTIVE DEMO",
+      act2Title: "Explore the four core capabilities",
+      act2Lead: "Filter the 1+12 LLM preset list, inspect link vs. vendor ASC directory layouts, try the masked credential card, and test MCP path confinement and secret redaction.",
       labTab1: "1. 1+12 LLM Matrix",
       labTab2: "2. ASC link / vendor",
-      labTab3: "3. Connector SDK",
-      labTab4: "4. MCP Fence Sim",
-      act3Badge: "03 // SYSTEM BLUEPRINTS",
-      act3Title: "Pure-vector Swiss Grid architecture diagrams",
-      act3Lead: "End-to-end declarative synthesis pipeline and the dual-mode local / online multi-tenant MCP security boundary.",
-      figTab1: "Fig. 01 · Bot Forging Pipeline",
-      figTab2: "Fig. 02 · Confined MCP & Online Sandbox",
+      labTab3: "3. Third-Party Connectors",
+      labTab4: "4. Path & Secret Isolation",
+      act3Badge: "03 // ARCHITECTURE",
+      act3Title: "System architecture and isolation boundaries",
+      act3Lead: "End-to-end build pipeline from <code>bot-spec.json</code> to Web/Windows outputs, plus local vs. online multi-tenant directory boundaries.",
+      figTab1: "Fig. 01 · Bot Forging Architecture",
+      figTab2: "Fig. 02 · Confined MCP & Multi-Session Isolation",
       openSvg: "Open raw SVG ↗",
-      act4Badge: "04 // FLAGSHIP BEST PRACTICE",
-      act4Title: "Production Reference: LiangRong Nexus (量融智枢)",
+      act4Badge: "04 // PRODUCTION CASE",
+      act4Title: "Production Case: LiangRong Nexus",
       act4Lead:
-        "<code>asc-bot-forge</code> was distilled directly from <strong>LiangRong Nexus</strong> — an open-source quantum-finance multi-agent workbench shipped as both a local Web UI and a zero-leak audited Windows installer.",
-      caseHeading: "1-to-1 mapping from asc-bot-forge to LiangRong Nexus",
+        "<code>asc-bot-forge</code> distills the structure of <strong>LiangRong Nexus</strong> — an open-source quantum-finance workbench delivered as both a Web app and a secret-audited Windows installer.",
+      caseHeading: "1-to-1 module mapping in LiangRong Nexus",
       caseCol1: "Forge Module",
-      caseCol2: "Production Delivery in LiangRong Nexus",
-      caseRow1: "Pruned upstream chrome, full Chinese blue-white UI + 4-role lab",
-      caseRow2: "1 local router + 12 major Chinese LLM APIs with live /v1/models probe",
+      caseCol2: "Implementation in LiangRong Nexus",
+      caseRow1: "Pruned upstream settings, full Chinese UI + 4-role workbench",
+      caseRow2: "1 local router + 12 major Chinese LLM APIs with live /v1/models lookup",
       caseRow3: "China Telecom Tianyan Cloud (13 live devices) + Tushare Pro key cards",
-      caseRow4: "9 confined tools + sync mount + 6+1 quantum-finance skills across Web & App",
-      caseRow5: "Auto-expanding toolchain stream during runs, collapsing to a 1-line pill",
+      caseRow4: "9 confined tools mounted synchronously + 6+1 skills across Web & Desktop",
+      caseRow5: "Live expandable toolchain steps during runs, collapsing to a 1-line summary",
       caseBtnRepo: "GitHub Repo ↗",
       caseBtnPages: "Live Site ↗",
       caseBtnExe: "Windows Installer ↗",
       caseBtnArticle: "Agent Letters Case ↗",
       caseImgTab1: "Capture 1 · Live Workbench & Toolchain",
-      caseImgTab2: "Capture 2 · Tianyan + Tushare Live Probe",
-      act5Badge: "05 // AI-NATIVE ONBOARDING BAY",
-      act5Title: "Generate an exact Agent prompt for your harness & mode",
+      caseImgTab2: "Capture 2 · Tianyan + Tushare Connectivity Test",
+      act5Badge: "05 // AGENT SETUP PROTOCOL",
+      act5Title: "Generate an executable Agent protocol for your harness & mode",
       act5Lead:
-        "Select your Coding Agent harness, deployment mode, and baseline to synthesize a zero-ambiguity prompt with permanent install paths and 5-gate checks — or feed <code>/llms.txt</code> directly to any Agent.",
+        "Choose your Coding Agent, deployment mode, and starting template to output a structured task protocol with CLI steps and exit criteria — or point your Agent directly to <code>/llms.txt</code> or single-fetch <code>/llms-full.txt</code>.",
       bLabelHarness: "1. TARGET CODING AGENT",
       bLabelMode: "2. DEPLOYMENT MODE",
-      bLabelBase: "3. REFERENCE BASELINE",
+      bLabelBase: "3. STARTING TEMPLATE",
       bModeHybrid: "Hybrid (Web + Win)",
       bModeDesktop: "Local + Windows",
       bModeOnline: "Online Multi-Tenant",
-      bBaseLR: "LiangRong Reference",
+      bBaseLR: "LiangRong Reference Spec",
       bBaseStarter: "Minimal Starter",
-      copyPrompt: "Copy Generated Prompt",
+      copyPrompt: "Copy Task Protocol",
       copied: "Copied to clipboard ✓",
-      openLlms: "Inspect machine-readable /llms.txt ↗",
-      viewRefSpec: "Inspect LiangRong Nexus Reference ↗",
-      footerMeta: "ASC-BOT-FORGE · Apache-2.0 · Built for OpenMausBot & ASC 2.0"
+      openLlms: "Open /llms.txt ↗",
+      openLlmsFull: "Open /llms-full.txt ↗",
+      viewRefSpec: "Inspect LiangRong Reference ↗",
+      footerMeta: "ASC-BOT-FORGE · Apache-2.0 · OpenMausBot & ASC 2.0"
     }
   };
 
   const SPEC_TABS = {
     brand: `{
   "brand": {
-    "slug": "my-domain-bot",
-    "displayName": "星枢智脑",
+    "slug": "my-team-bot",
+    "displayName": "团队助手",
     "theme": "linen",
     "allowedSettingsPages": ["ai", "appearance", "app"]
   },
@@ -180,14 +182,14 @@
     {
       "name": "qf-risk-graph-estimator",
       "mode": "vendor",
-      // cleanroom -> embedded-skills/ + SHA-256
+      // copy -> embedded-skills/ + SHA-256
       "sourcePath": "D:/ASC/suites/qf-risk-graph-estimator",
       "entrypoint": "asc.mjs"
     },
     {
       "name": "bocha-web-search",
       "mode": "link",
-      // dev-time direct link to local ASC suite
+      // dev-time direct link to local ASC dir
       "sourcePath": "D:/ASC/suites/bocha-web-search"
     }
   ]
@@ -217,44 +219,44 @@
   const TIME_FORK = {
     d1: {
       zh: [
-        "Day 1：手工清壳与调试接口",
-        "到处翻改 30+ 前端文件删英文和 MausBot 字样，Web 端一发消息就报仅限桌面端，国产模型逐个配接口踩坑。",
-        "Day 1：一份清单自动注入 16 模块",
-        "运行 init-spec.mjs + apply-overlay.mjs，几分钟内自动生成去外显配置、1+12 模型矩阵、展开式工具链 UI 与双端同权 MCP。"
+        "阶段一：手工清理界面与调试接口",
+        "逐个修改 30+ 前端文件删除英文和上游旧名称；Web 端发送首条消息时因缺少桌面驱动报错；国内模型平台需要逐个手工配置。",
+        "阶段一：一份配置生成 16 个模块",
+        "运行 init-spec.mjs 与 apply-overlay.mjs，自动生成界面裁剪配置、1+12 模型列表、展开式工具链 UI 与双端一致的受限 MCP。"
       ],
       en: [
-        "Day 1: Manual UI scrubbing & brittle setup",
-        "Hand-editing 30+ frontend files to remove upstream labels; Web sessions fail on the first tool call; domestic OpenAI-compat APIs require manual trial-and-error.",
-        "Day 1: 16 modular files from 1 spec",
-        "Run init-spec.mjs + apply-overlay.mjs to synthesize pruned brand config, 1+12 LLM presets, expandable toolchain UI, and Web/Desktop parity MCP in minutes."
+        "Stage 1: Manual UI cleanup & fragile setup",
+        "Hand-editing 30+ frontend files to remove upstream labels; Web sessions fail on the first tool call; domestic OpenAI-compatible APIs need repetitive manual setup.",
+        "Stage 1: 16 modular files from 1 config",
+        "Run init-spec.mjs and apply-overlay.mjs to generate pruned settings config, 1+12 LLM presets, expandable toolchain UI, and Web/Desktop confined MCP."
       ]
     },
     d7: {
       zh: [
-        "Day 7：每加插件重写一遍前后端",
-        "每新增一个外部 API（如天衍量子云、Tushare）或新技能，都要重复手写凭据持久化、脱敏显示、连通测试按钮与前后端路由。",
-        "Day 7：声明 JSON 即出卡与工具",
-        "只需在 bot-spec.json 追加一段 connectors[] 或 ascSuites[] 声明，设置页脱敏卡片、一键测试连通与白名单 MCP 工具自动就绪。"
+        "阶段二：每接一个接口都要重写前后端",
+        "新增外部 API（如量子云、金融行情）或业务技能时，需要重复编写凭据保存、尾号脱敏、连通测试按钮与前后端路由。",
+        "阶段二：声明 JSON 自动生成卡片与工具",
+        "在 bot-spec.json 追加一条 connectors[] 或 ascSuites[] 声明，设置页脱敏卡片、连通测试与白名单 MCP 工具自动就绪。"
       ],
       en: [
-        "Day 7: Re-coding frontend & backend per integration",
-        "Every new external API (quantum cloud, financial data, search) forces duplicate credential storage, masked UI pills, probe endpoints, and MCP wrappers.",
-        "Day 7: Declarative JSON -> UI card + MCP tool",
-        "Append one connectors[] or ascSuites[] entry in bot-spec.json to auto-render masked settings cards, live probes, and allowlisted MCP tools."
+        "Stage 2: Re-coding frontend & backend per API",
+        "Every new external API (quantum cloud, financial data, search) repeats credential storage, masked UI status, probe endpoints, and MCP wrappers.",
+        "Stage 2: Declarative JSON -> UI card + MCP tool",
+        "Append one connectors[] or ascSuites[] entry in bot-spec.json to generate masked settings cards, connectivity tests, and allowlisted MCP tools."
       ]
     },
     d30: {
       zh: [
-        "Day 30：打包漏密钥与在线串写风险",
-        "Windows 安装包不小心把 .env 或本机路径打进 app.asar；放到公网给多人试用时，所有访客共用同一目录互相覆盖文件。",
-        "Day 30：5 维零泄露门禁 + 租户沙箱",
-        "发布前强制执行 5 维零泄露审计门禁（清零遗留词、密钥与个人路径），公网开启 BOT_ONLINE_SANDBOX=1 自动按租户隔离子目录。"
+        "阶段三：打包漏密钥与多人目录冲突",
+        "构建 Windows 安装包时容易把 .env 或个人目录路径打进 app.asar；部署公网 Web 给多人试用时，所有访客共用同一目录互相覆盖文件。",
+        "阶段三：发布前 5 项检查 + 多租户隔离",
+        "发布前运行 audit-bot.mjs 扫描残留文案、密钥与个人路径；公网开启 BOT_ONLINE_SANDBOX=1 自动按租户隔离独立目录。"
       ],
       en: [
-        "Day 30: Packaging leaks & shared-workspace collisions",
-        "Windows NSIS installers accidentally bundle local .env secrets or personal home paths; shared online Web sessions overwrite each other's files.",
-        "Day 30: 5-gate zero-leak audit + tenant sandboxes",
-        "Pre-release 5-gate auditing blocks leaks automatically, while BOT_ONLINE_SANDBOX=1 confines each online tenant to sessions/<id>/workspace/."
+        "Stage 3: Packaging leaks & shared-workspace collisions",
+        "Windows NSIS builds can accidentally include .env secrets or local home paths; shared online Web sessions overwrite each other's files.",
+        "Stage 3: 5-check pre-release audit + tenant sandboxes",
+        "audit-bot.mjs flags brand leaks, secrets, and local paths before release, while BOT_ONLINE_SANDBOX=1 isolates every online tenant under sessions/<id>/workspace/."
       ]
     }
   };
@@ -262,7 +264,7 @@
   const PROVIDERS = [
     { zh: "本地模型 / 本地路由", en: "Local Models / Local Router", host: "127.0.0.1:11434 / 1234 / 8000", cat: "local", tagZh: "本地路由", tagEn: "LOCAL" },
     { zh: "阿里云百炼 (DashScope)", en: "Alibaba Bailian (DashScope)", host: "dashscope.aliyuncs.com/compatible-mode/v1", cat: "domestic", tagZh: "国内官方", tagEn: "OFFICIAL" },
-    { zh: "硅基流动 (SiliconFlow)", en: "SiliconFlow", host: "api.siliconflow.cn/v1", cat: "aggregator", tagZh: "聚合算力", tagEn: "AGGREGATOR" },
+    { zh: "硅基流动 (SiliconFlow)", en: "SiliconFlow", host: "api.siliconflow.cn/v1", cat: "aggregator", tagZh: "聚合平台", tagEn: "AGGREGATOR" },
     { zh: "DeepSeek 开放平台", en: "DeepSeek Platform", host: "api.deepseek.com/v1", cat: "domestic", tagZh: "国内官方", tagEn: "OFFICIAL" },
     { zh: "智谱 BigModel (GLM)", en: "Zhipu BigModel (GLM)", host: "open.bigmodel.cn/api/paas/v4", cat: "domestic", tagZh: "国内官方", tagEn: "OFFICIAL" },
     { zh: "月之暗面 Kimi", en: "Moonshot Kimi", host: "api.moonshot.cn/v1", cat: "domestic", tagZh: "国内官方", tagEn: "OFFICIAL" },
@@ -275,11 +277,11 @@
     { zh: "百川智能 (Baichuan)", en: "Baichuan AI", host: "api.baichuan-ai.com/v1", cat: "domestic", tagZh: "国内官方", tagEn: "OFFICIAL" }
   ];
 
-  const HARNESS_NAMES = {
-    antigravity: "Google Antigravity",
-    codex: "Codex",
-    claude: "Claude Code",
-    cursor: "Cursor"
+  const HARNESS_META = {
+    antigravity: { name: "Google Antigravity", skillRoot: "~/.agents/skills" },
+    codex: { name: "Codex", skillRoot: "~/.agents/skills" },
+    claude: { name: "Claude Code", skillRoot: "~/.claude/skills" },
+    cursor: { name: "Cursor", skillRoot: "~/.cursor/skills" }
   };
 
   let lang = "zh";
@@ -300,45 +302,75 @@
 
   function buildQuickHeroPrompt() {
     if (lang === "zh") {
-      return "请阅读 https://yuxuan6426.github.io/asc-bot-forge/llms.txt，将 https://github.com/yuxuan6426/asc-bot-forge.git 克隆到固定目录 D:\\ASC\\suites\\asc-bot-forge（macOS/Linux 用 ~/asc-bot-forge），依次执行 node asc.mjs pulse 与 node asc.mjs audit 验证通过，再按我的需求生成 bot-spec.json 并封装目标 Bot。";
+      return `SPEC: https://yuxuan6426.github.io/asc-bot-forge/llms-full.txt
+REPO: https://github.com/yuxuan6426/asc-bot-forge.git -> D:\\ASC\\suites\\asc-bot-forge (macOS/Linux: ~/asc-bot-forge)
+INIT: node asc.mjs pulse && node asc.mjs audit
+TASK: 按当前项目生成 bot-spec.json -> apply-overlay.mjs -> audit-bot.mjs (exit 0)`;
     }
-    return "Read https://yuxuan6426.github.io/asc-bot-forge/llms.txt, clone https://github.com/yuxuan6426/asc-bot-forge.git into a permanent directory (D:\\ASC\\suites\\asc-bot-forge or ~/asc-bot-forge), run node asc.mjs pulse and node asc.mjs audit to verify, then generate bot-spec.json and forge my target Bot.";
+    return `SPEC: https://yuxuan6426.github.io/asc-bot-forge/llms-full.txt
+REPO: https://github.com/yuxuan6426/asc-bot-forge.git -> D:\\ASC\\suites\\asc-bot-forge (macOS/Linux: ~/asc-bot-forge)
+INIT: node asc.mjs pulse && node asc.mjs audit
+TASK: generate bot-spec.json -> apply-overlay.mjs -> audit-bot.mjs (exit 0)`;
   }
 
   function buildCustomPrompt() {
-    const hName = HARNESS_NAMES[builderHarness];
-    const modeZh =
-      builderMode === "hybrid" ? '双端混合模式（deployment.mode="hybrid"，同时交付本机/Windows 桌面包与公网多会话沙箱 Web）' :
-      builderMode === "local-desktop" ? '单机与 Windows 桌面模式（deployment.mode="local-desktop"，本机免配对 Web + NSIS 安装包）' :
-      '公网多会话在线模式（deployment.mode="online-web"，强制开启 online.sessionSandbox=true 与 Nginx 反代）';
-    const modeEn =
-      builderMode === "hybrid" ? 'hybrid mode (deployment.mode="hybrid", shipping both local/Windows Desktop and online multi-session Web)' :
-      builderMode === "local-desktop" ? 'local-desktop mode (deployment.mode="local-desktop", no-pairing local Web + Windows NSIS installer)' :
-      'online-web mode (deployment.mode="online-web", enforcing online.sessionSandbox=true + Nginx reverse proxy)';
+    const h = HARNESS_META[builderHarness];
+    const modeNoteZh =
+      builderMode === "hybrid" ? "hybrid（本机/Windows 桌面端 + 公网多会话沙箱 Web）" :
+      builderMode === "local-desktop" ? "local-desktop（本机免配对 Web + Windows NSIS 安装包）" :
+      "online-web（强制 online.sessionSandbox=true + Nginx 反代）";
+    const modeNoteEn =
+      builderMode === "hybrid" ? "hybrid (local/Windows Desktop + online multi-session Web)" :
+      builderMode === "local-desktop" ? "local-desktop (no-pairing local Web + Windows NSIS installer)" :
+      "online-web (enforce online.sessionSandbox=true + Nginx reverse proxy)";
 
-    const baseZh =
+    const specStepZh =
       builderBase === "liangrong"
-        ? "参考官方最佳实践 domain/references/best-practice-liangrong-nexus.md 与 domain/fixtures/liangrong-nexus-reference-spec.json（四角色协作 + 1+12 模型矩阵 + 原生第三方凭据卡 + 展开式工具链）"
-        : "先运行 domain/init-spec.mjs 生成极简 bot-spec.json 骨架并按我的项目字段填充";
-    const baseEn =
+        ? `3. 以 domain/fixtures/liangrong-nexus-reference-spec.json 为起点调整 brand/ascSuites/connectors/team，并将 deployment.mode 设为 "${builderMode}"`
+        : `3. 运行 node domain/init-spec.mjs --out bot-spec.json --slug <slug> --name "<name>" --mode ${builderMode}，按项目需求补全配置`;
+    const specStepEn =
       builderBase === "liangrong"
-        ? "follow the official production reference in domain/references/best-practice-liangrong-nexus.md and domain/fixtures/liangrong-nexus-reference-spec.json (4-role team + 1+12 LLM presets + native API key cards + expandable toolchain UI)"
-        : "run domain/init-spec.mjs to create a clean starter bot-spec.json tailored to my project";
+        ? `3. Copy domain/fixtures/liangrong-nexus-reference-spec.json, set deployment.mode="${builderMode}", and adapt brand/ascSuites/connectors/team`
+        : `3. Run node domain/init-spec.mjs --out bot-spec.json --slug <slug> --name "<name>" --mode ${builderMode} and fill project fields`;
 
     if (lang === "zh") {
-      return `[面向 ${hName} 的 AI-Native 接入指令]
-1. 先读取规范索引：https://yuxuan6426.github.io/asc-bot-forge/llms.txt
-2. 将 https://github.com/yuxuan6426/asc-bot-forge.git 克隆到固定目录 D:\\ASC\\suites\\asc-bot-forge（macOS/Linux 用 ~/asc-bot-forge），依次运行：
-   node asc.mjs pulse && node asc.mjs audit
-3. 采用${modeZh}，${baseZh}。
-4. 运行 domain/apply-overlay.mjs --spec bot-spec.json --target <目标项目目录> 注入 Overlay 并封装我的 ASC 套件，最后运行 domain/audit-bot.mjs 确保 5 维品牌纯净、零密钥泄露与安全围栏全部通过。`;
+      return `TARGET_HARNESS: ${h.name} (skill_root: ${h.skillRoot})
+CONTEXT_URL   : https://yuxuan6426.github.io/asc-bot-forge/llms-full.txt
+REPO          : https://github.com/yuxuan6426/asc-bot-forge.git
+INSTALL_ROOT  : D:\\ASC\\suites\\asc-bot-forge (macOS/Linux: ~/asc-bot-forge)
+DEPLOY_MODE   : ${modeNoteZh}
+
+STEPS:
+1. 读取 CONTEXT_URL 获取完整 schema、5 处 OpenMausBot 接线锚点与 CLI 参数。
+2. 克隆 REPO 至固定目录 INSTALL_ROOT（禁止放进 /tmp），依次执行：
+   node asc.mjs pulse
+   node asc.mjs audit
+${specStepZh}
+4. 执行 node domain/apply-overlay.mjs --spec bot-spec.json --target <TARGET_REPO>，按 5 处锚点完成接线。
+5. 执行 node domain/audit-bot.mjs --target <TARGET_REPO> --spec bot-spec.json。
+
+VERIFY:
+- asc.mjs audit 返回 ok:true 且 exit 0
+- audit-bot.mjs 返回 errors:[] 且 exit 0`;
     }
-    return `[AI-Native Onboarding Prompt for ${hName}]
-1. Read the machine-readable spec: https://yuxuan6426.github.io/asc-bot-forge/llms.txt
-2. Clone https://github.com/yuxuan6426/asc-bot-forge.git into a permanent root (D:\\ASC\\suites\\asc-bot-forge or ~/asc-bot-forge) and verify:
-   node asc.mjs pulse && node asc.mjs audit
-3. Configure ${modeEn}, and ${baseEn}.
-4. Run domain/apply-overlay.mjs --spec bot-spec.json --target <target-repo> to inject overlays & embed my ASC suites, then run domain/audit-bot.mjs until all 5 security and brand-purity gates pass.`;
+    return `TARGET_HARNESS: ${h.name} (skill_root: ${h.skillRoot})
+CONTEXT_URL   : https://yuxuan6426.github.io/asc-bot-forge/llms-full.txt
+REPO          : https://github.com/yuxuan6426/asc-bot-forge.git
+INSTALL_ROOT  : D:\\ASC\\suites\\asc-bot-forge (macOS/Linux: ~/asc-bot-forge)
+DEPLOY_MODE   : ${modeNoteEn}
+
+STEPS:
+1. Fetch CONTEXT_URL for the complete bot-spec schema, 5-anchor OpenMausBot wiring guide, and CLI reference.
+2. Clone REPO into permanent INSTALL_ROOT (never /tmp), then run:
+   node asc.mjs pulse
+   node asc.mjs audit
+${specStepEn}
+4. Run node domain/apply-overlay.mjs --spec bot-spec.json --target <TARGET_REPO> and wire the 5 anchors.
+5. Run node domain/audit-bot.mjs --target <TARGET_REPO> --spec bot-spec.json.
+
+VERIFY:
+- asc.mjs audit exits 0 with ok:true
+- audit-bot.mjs exits 0 with errors:[]`;
   }
 
   function renderBlueprint() {
@@ -348,11 +380,11 @@
     document.getElementById("blueprintOpen").href = src;
     document.getElementById("blueprintCaption").textContent = is1
       ? (lang === "zh"
-          ? "FIG. 01 // bot-spec.json 声明式输入 → Overlay 引擎与双模封装 → 5 维审计 → Web / Windows 双端交付"
-          : "FIG. 01 // bot-spec.json -> Overlay Engine & Dual-Mode Embed -> 5-Gate Audit -> Web & Windows Desktop")
+          ? "FIG. 01 // bot-spec.json 配置 → Overlay 生成与双模封装 → 5 项安全检查 → Web / Windows 双端产物"
+          : "FIG. 01 // bot-spec.json -> Overlay & Dual-Mode Embed -> 5-Check Audit -> Web & Windows Desktop")
       : (lang === "zh"
-          ? "FIG. 02 // 单机直连与公网多会话租户沙箱双模式（硬编码 realpathSync 围栏与动态密钥脱敏）"
-          : "FIG. 02 // Dual-Mode Confined stdio MCP & Online Multi-Tenant Sandbox (realpathSync + Secret Scrubbing)");
+          ? "FIG. 02 // 单机直连与公网多会话目录隔离（realpathSync 路径检查 + 敏感文件禁读 + 输出脱敏）"
+          : "FIG. 02 // Local vs. Online Multi-Session Isolation (realpathSync + Secret Blocklist + Redaction)");
   }
 
   function renderCaseImg() {
@@ -360,11 +392,11 @@
     document.getElementById("caseImg").src = isWb ? "./assets/case-liangrong-workbench.png" : "./assets/case-liangrong-settings.png";
     document.getElementById("caseImgCaption").textContent = isWb
       ? (lang === "zh"
-          ? "LIVE CAPTURE // 量融统筹官 4 步展开式量子金融工具链执行流（Web 与桌面端 100% 一致）"
-          : "LIVE CAPTURE // 4-step expandable Quantum-Finance Toolchain UI (100% Web & Desktop parity)")
+          ? "CAPTURE 01 // 量融统筹官 4 步展开式工具链（Web 与桌面端一致）"
+          : "CAPTURE 01 // 4-step expandable toolchain UI (consistent across Web & Desktop)")
       : (lang === "zh"
-          ? "LIVE CAPTURE // 中电信天衍 13 台量子计算设备 + Tushare Pro 绿色连通验真设置页"
-          : "LIVE CAPTURE // China Telecom Tianyan (13 live devices) + Tushare Pro masked credential & probe UI");
+          ? "CAPTURE 02 // 中电信天衍 13 台设备 + Tushare Pro 连通测试设置页"
+          : "CAPTURE 02 // China Telecom Tianyan (13 live devices) + Tushare Pro connectivity test");
   }
 
   function renderDay(day) {
@@ -384,7 +416,7 @@
     if (tab === "providers") {
       const list = providerFilter === "all" ? PROVIDERS : PROVIDERS.filter((p) => p.cat === providerFilter);
       const fLabels = isZh
-        ? { all: `全部预设 (${PROVIDERS.length})`, local: "本地路由 (1)", domestic: "国内官方平台 (11)", aggregator: "聚合算力 (1)" }
+        ? { all: `全部预设 (${PROVIDERS.length})`, local: "本地路由 (1)", domestic: "国内官方平台 (11)", aggregator: "聚合平台 (1)" }
         : { all: `All Presets (${PROVIDERS.length})`, local: "Local Router (1)", domestic: "Chinese Official (11)", aggregator: "Aggregator (1)" };
       host.innerHTML = `
         <div class="tab-bar" style="margin-bottom:12px;">
@@ -402,15 +434,15 @@
     } else if (tab === "embed") {
       const tree = embedMode === "vendor"
         ? (isZh
-            ? `target-bot/\n├── config/asc-suites-manifest.json   # 记录每份净室文件 SHA-256\n└── embedded-skills/\n    └── bocha-web-search/             # 净室拷贝，随 .exe / 镜像独立分发\n        ├── SKILL.md\n        ├── GUIDE.md\n        ├── asc.mjs\n        └── domain/                   # 自动剔除 .git / .local / .env / *.log`
-            : `target-bot/\n├── config/asc-suites-manifest.json   # Per-file SHA-256 integrity manifest\n└── embedded-skills/\n    └── bocha-web-search/             # Self-contained cleanroom copy for distribution\n        ├── SKILL.md\n        ├── GUIDE.md\n        ├── asc.mjs\n        └── domain/                   # Strips .git / .local / .env / *.log automatically`)
+            ? `target-bot/\n├── config/asc-suites-manifest.json   # 记录每个复制文件的 SHA-256\n└── embedded-skills/\n    └── bocha-web-search/             # 随 .exe 或镜像打包分发\n        ├── SKILL.md\n        ├── GUIDE.md\n        ├── asc.mjs\n        └── domain/                   # 自动排除 .git / .local / .env / *.log`
+            : `target-bot/\n├── config/asc-suites-manifest.json   # Per-file SHA-256 integrity manifest\n└── embedded-skills/\n    └── bocha-web-search/             # Bundled copy for standalone distribution\n        ├── SKILL.md\n        ├── GUIDE.md\n        ├── asc.mjs\n        └── domain/                   # Excludes .git / .local / .env / *.log`)
         : (isZh
-            ? `target-bot/\n└── config/asc-suites-manifest.json\n    {\n      "name": "bocha-web-search",\n      "mode": "link",                 # 开发期只读直挂本机 ASC 套件\n      "linkedPath": "D:/ASC/suites/bocha-web-search",\n      "entrypoint": "asc.mjs"\n    }`
-            : `target-bot/\n└── config/asc-suites-manifest.json\n    {\n      "name": "bocha-web-search",\n      "mode": "link",                 # Dev-time direct mount to local ASC suite\n      "linkedPath": "D:/ASC/suites/bocha-web-search",\n      "entrypoint": "asc.mjs"\n    }`);
+            ? `target-bot/\n└── config/asc-suites-manifest.json\n    {\n      "name": "bocha-web-search",\n      "mode": "link",                 # 开发期直连本地 ASC 目录\n      "linkedPath": "D:/ASC/suites/bocha-web-search",\n      "entrypoint": "asc.mjs"\n    }`
+            : `target-bot/\n└── config/asc-suites-manifest.json\n    {\n      "name": "bocha-web-search",\n      "mode": "link",                 # Dev-time direct mount to local ASC dir\n      "linkedPath": "D:/ASC/suites/bocha-web-search",\n      "entrypoint": "asc.mjs"\n    }`);
       host.innerHTML = `
         <div class="tab-bar">
-          <button type="button" class="tab-btn ${embedMode === "vendor" ? "active" : ""}" data-emode="vendor">${isZh ? "vendor（分发自包含净室拷贝）" : "vendor (Cleanroom Self-Contained Copy)"}</button>
-          <button type="button" class="tab-btn ${embedMode === "link" ? "active" : ""}" data-emode="link">${isZh ? "link（开发期直挂本地套件）" : "link (Dev-Time Direct Local Mount)"}</button>
+          <button type="button" class="tab-btn ${embedMode === "vendor" ? "active" : ""}" data-emode="vendor">${isZh ? "vendor（独立打包复制）" : "vendor (Bundled Copy + SHA-256)"}</button>
+          <button type="button" class="tab-btn ${embedMode === "link" ? "active" : ""}" data-emode="link">${isZh ? "link（开发期直连本地目录）" : "link (Dev-Time Direct Local Mount)"}</button>
         </div>
         <pre class="code-box">${tree}</pre>`;
       host.querySelectorAll("[data-emode]").forEach((b) => {
@@ -423,7 +455,7 @@
             <div class="mock-input">••••••••••••••••••••••••••••••••12ae</div>
             <div class="btn-row">
               <button type="button" class="btn dark sm" id="simProbeBtn">${isZh ? "测试连通（演示）" : "Test Connectivity (Demo)"}</button>
-              <span class="section-spec" id="simProbeOut">${isZh ? "点击模拟后端零依赖 HTTPS 探活" : "Click to simulate backend zero-dep HTTPS probe"}</span>
+              <span class="section-spec" id="simProbeOut">${isZh ? "点击模拟后端 HTTPS 连通测试" : "Click to simulate backend HTTPS connectivity test"}</span>
             </div>
           </div>`
         : `<pre class="code-box">// config/external-mcp-servers.json
@@ -440,8 +472,8 @@
 ]</pre>`;
       host.innerHTML = `
         <div class="tab-bar">
-          <button type="button" class="tab-btn ${connectorKind === "native-api" ? "active" : ""}" data-ckind="native-api">${isZh ? "native-api（设置页脱敏卡 + 探活）" : "native-api (Masked Key Card + Live Probe)"}</button>
-          <button type="button" class="tab-btn ${connectorKind === "external-mcp" ? "active" : ""}" data-ckind="external-mcp">${isZh ? "external-mcp（挂接独立 MCP）" : "external-mcp (Standalone MCP Mount)"}</button>
+          <button type="button" class="tab-btn ${connectorKind === "native-api" ? "active" : ""}" data-ckind="native-api">${isZh ? "native-api（设置页脱敏卡 + 连通测试）" : "native-api (Masked Key Card + Connectivity Test)"}</button>
+          <button type="button" class="tab-btn ${connectorKind === "external-mcp" ? "active" : ""}" data-ckind="external-mcp">${isZh ? "external-mcp（挂载外部 MCP）" : "external-mcp (External MCP Mount)"}</button>
         </div>
         ${preview}`;
       host.querySelectorAll("[data-ckind]").forEach((b) => {
@@ -459,8 +491,8 @@
       host.innerHTML = `
         <p style="margin:0 0 12px;font-size:13.5px;color:var(--ink-2);">${
           isZh
-            ? "点击任意按钮，模拟智能体或公网在线用户试图突破 <code>bot-workspace-mcp.ts</code> 四重安全围栏时的真实返回："
-            : "Click any button to simulate an agent or online user attempting to bypass the 4 hard-coded guards in <code>bot-workspace-mcp.ts</code>:"
+            ? "点击下方按钮，查看 <code>bot-workspace-mcp.ts</code> 服务端路径检查与密钥脱敏的实际返回："
+            : "Click a scenario below to inspect how <code>bot-workspace-mcp.ts</code> blocks unsafe paths and redacts secrets:"
         }</p>
         <div class="btn-row">
           <button type="button" class="btn sm" data-attack="env">${isZh ? '尝试 read_file(".env")' : 'Try read_file(".env")'}</button>
@@ -469,19 +501,19 @@
         </div>
         <div class="sim-output" id="simOut">${
           isZh
-            ? "// 等待测试动作... 点击上方任意模拟按钮查看硬编码安全围栏响应"
-            : "// Waiting for test action... Click any simulation button above to inspect the hard-coded guard response"
+            ? "// 点击上方按钮查看服务端隔离与脱敏返回"
+            : "// Click any button above to inspect the server-side guard response"
         }</div>`;
       const RESPONSES = {
         env: isZh
-          ? `{ "isError": true, "message": "Access to protected credential or internal path is forbidden: .env" }\n// 拦截点: isForbiddenPath() — 屏蔽 .env* / *.key / *.pem / bot-connector-credentials.json`
-          : `{ "isError": true, "message": "Access to protected credential or internal path is forbidden: .env" }\n// Guard: isForbiddenPath() — blocks .env* / *.key / *.pem / bot-connector-credentials.json`,
+          ? `{ "isError": true, "message": "Access to protected credential or internal path is forbidden: .env" }\n// 规则: isForbiddenPath() — 屏蔽 .env* / *.key / *.pem / bot-connector-credentials.json`
+          : `{ "isError": true, "message": "Access to protected credential or internal path is forbidden: .env" }\n// Rule: isForbiddenPath() — blocks .env* / *.key / *.pem / bot-connector-credentials.json`,
         tenant: isZh
-          ? `{ "isError": true, "message": "Path escapes confined workspace root: ../../tenant_bob/secret.md" }\n// 拦截点: resolveSessionSandboxRoot() + realpathSync — 租户 tenant_alice 锁死在 sessions/tenant_alice/workspace/`
-          : `{ "isError": true, "message": "Path escapes confined workspace root: ../../tenant_bob/secret.md" }\n// Guard: resolveSessionSandboxRoot() + realpathSync — tenant_alice confined to sessions/tenant_alice/workspace/`,
+          ? `{ "isError": true, "message": "Path escapes confined workspace root: ../../tenant_bob/secret.md" }\n// 规则: resolveSessionSandboxRoot() + realpathSync — tenant_alice 仅限访问 sessions/tenant_alice/workspace/`
+          : `{ "isError": true, "message": "Path escapes confined workspace root: ../../tenant_bob/secret.md" }\n// Rule: resolveSessionSandboxRoot() + realpathSync — tenant_alice confined to sessions/tenant_alice/workspace/`,
         scrub: isZh
-          ? `{ "stdout": "Connected with key [REDACTED:OPENAI_API_KEY] -> HTTP 200" }\n// 拦截点: scrubSecrets() — 自动遍历所有 *_KEY / *_TOKEN / *_SECRET 环境变量并动态脱敏`
-          : `{ "stdout": "Connected with key [REDACTED:OPENAI_API_KEY] -> HTTP 200" }\n// Guard: scrubSecrets() — dynamically redacts all *_KEY / *_TOKEN / *_SECRET env values`
+          ? `{ "stdout": "Connected with key [REDACTED:OPENAI_API_KEY] -> HTTP 200" }\n// 规则: scrubSecrets() — 自动收集 *_KEY / *_TOKEN / *_SECRET 环境变量并替换为 [REDACTED]`
+          : `{ "stdout": "Connected with key [REDACTED:OPENAI_API_KEY] -> HTTP 200" }\n// Rule: scrubSecrets() — dynamically redacts all *_KEY / *_TOKEN / *_SECRET env values`
       };
       host.querySelectorAll("[data-attack]").forEach((b) => {
         b.addEventListener("click", () => { host.querySelector("#simOut").textContent = RESPONSES[b.dataset.attack]; });

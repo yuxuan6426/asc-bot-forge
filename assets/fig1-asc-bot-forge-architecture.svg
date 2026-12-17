@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 720" width="1120" height="720" role="img" aria-label="asc-bot-forge 声明式 OpenMausBot 二次开发与 ASC 封装架构蓝图">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 720" width="1120" height="720" role="img" aria-label="asc-bot-forge OpenMausBot 二次开发与 Bot 锻造架构图">
   <defs>
     <pattern id="swiss-grid" width="24" height="24" patternUnits="userSpaceOnUse">
       <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#F1F5F9" stroke-width="0.9"/>
@@ -18,9 +18,9 @@
   <rect x="16" y="16" width="1088" height="688" fill="url(#swiss-grid)" stroke="#0F172A" stroke-width="1.5"/>
 
   <!-- Header -->
-  <text x="48" y="48" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="700" fill="#C2410C" letter-spacing="0.8">FIG. 01 // ASC-BOT-FORGE DECLARATIVE BOT FORGING PIPELINE (SWISS BLUEPRINT)</text>
-  <text x="48" y="80" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#0F172A">asc-bot-forge · OpenMausBot 二次开发与 ASC 能力封装全景架构</text>
-  <text x="48" y="102" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#475569">声明式 bot-spec.json 驱动 → 参数化 Overlay 注入 + 双模 ASC 封装 → 5 维零泄露审计 → Web / Windows 双端发行</text>
+  <text x="48" y="48" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="700" fill="#C2410C" letter-spacing="0.8">FIG. 01 // ASC-BOT-FORGE DECLARATIVE PIPELINE</text>
+  <text x="48" y="80" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#0F172A">asc-bot-forge · OpenMausBot 二次开发与 Bot 锻造架构</text>
+  <text x="48" y="102" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#475569">声明式 bot-spec.json 驱动 → 生成 Overlay 模块 + 封装 ASC 套件 → 发布前 5 项安全检查 → Web / Windows 双端交付</text>
 
   <rect x="880" y="28" width="192" height="68" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
   <text x="892" y="44" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#475569">BASE  : OpenMausBot@7227e</text>
@@ -31,31 +31,31 @@
 
   <!-- COL 1 // DECLARATIVE INPUTS -->
   <rect x="48" y="140" width="268" height="488" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.4"/>
-  <rect x="48" y="140" width="178" height="24" fill="#0F172A"/>
-  <text x="60" y="156" font-family="'JetBrains Mono', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">01 // 声明式输入源</text>
+  <rect x="48" y="140" width="166" height="24" fill="#0F172A"/>
+  <text x="60" y="156" font-family="'JetBrains Mono', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">01 // 配置与输入</text>
 
   <rect x="66" y="180" width="232" height="96" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
-  <text x="80" y="202" font-family="'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">bot-spec.json 蓝图清单</text>
-  <text x="80" y="222" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">品牌裁剪 · 主题 · 设置白名单</text>
-  <text x="80" y="240" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">13 家本地/国产算力 · 角色团队</text>
+  <text x="80" y="202" font-family="'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">bot-spec.json 配置文件</text>
+  <text x="80" y="222" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">品牌文案 · 主题 · 设置项白名单</text>
+  <text x="80" y="240" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">1+12 模型平台 · 多角色配置</text>
   <text x="80" y="262" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#1E3A5F">domain/init-spec.mjs</text>
 
   <rect x="66" y="290" width="232" height="98" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
   <text x="80" y="312" font-family="'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">本地 ASC 2.0 技能套件</text>
-  <text x="80" y="332" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">link 模式：开发期直挂本地套件</text>
-  <text x="80" y="350" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">vendor 模式：净室拷贝+SHA-256</text>
-  <text x="80" y="372" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#1E3A5F">自动剥离 .git / .local / .env</text>
+  <text x="80" y="332" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">link 模式：开发期直连本地目录</text>
+  <text x="80" y="350" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">vendor 模式：独立复制 + SHA-256</text>
+  <text x="80" y="372" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#1E3A5F">自动排除 .git / .local / .env</text>
 
   <rect x="66" y="402" width="232" height="100" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.2"/>
-  <text x="80" y="424" font-family="'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#C2410C">独立第三方插件连接器</text>
-  <text x="80" y="444" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">native-api：脱敏凭据卡 + 探活</text>
-  <text x="80" y="462" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">external-mcp：stdio / HTTP 挂接</text>
-  <text x="80" y="484" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#0F172A">零改动核心前端/服务端代码</text>
+  <text x="80" y="424" font-family="'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#C2410C">第三方能力连接器</text>
+  <text x="80" y="444" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">native-api：脱敏凭据卡 + 连通测试</text>
+  <text x="80" y="462" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">external-mcp：stdio / HTTP 挂载</text>
+  <text x="80" y="484" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#0F172A">不改动核心前后端业务代码</text>
 
   <rect x="66" y="516" width="232" height="94" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
-  <text x="80" y="538" font-family="'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">上游 OpenMausBot 基座</text>
-  <text x="80" y="558" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">Apache-2.0 开源版 · 零企业专有项</text>
-  <text x="80" y="576" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">最小 5 处锚点接线，升级低冲突</text>
+  <text x="80" y="538" font-family="'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">上游 OpenMausBot 代码</text>
+  <text x="80" y="558" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">Apache-2.0 开源版基线</text>
+  <text x="80" y="576" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">仅 5 处最小接线点，便于跟进上游</text>
   <text x="80" y="596" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#1E3A5F">milind-soni/OpenMausBot</text>
 
   <!-- COL 2 // HERO FORGE ENGINE (Corner Brackets) -->
@@ -65,76 +65,74 @@
   <path d="M 366 610 L 366 634 L 390 634" fill="none" stroke="#C2410C" stroke-width="2.6"/>
   <path d="M 730 634 L 754 634 L 754 610" fill="none" stroke="#C2410C" stroke-width="2.6"/>
 
-  <rect x="372" y="140" width="278" height="26" fill="#C2410C"/>
-  <text x="384" y="157" font-family="'JetBrains Mono', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">02 // asc-bot-forge 确定性锻造内核</text>
+  <rect x="372" y="140" width="262" height="26" fill="#C2410C"/>
+  <text x="384" y="157" font-family="'JetBrains Mono', 'Microsoft YaHei', sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">02 // asc-bot-forge 构建引擎</text>
 
   <rect x="392" y="182" width="336" height="82" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1.4"/>
-  <text x="408" y="204" font-family="'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">① 规范校验与策略规则（spec.mjs）</text>
-  <text x="408" y="224" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">校验品牌/算力/连接器/在线沙箱强制策略</text>
-  <text x="408" y="246" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#C2410C">rules.json 可演化可撤回 · schema v1</text>
+  <text x="408" y="204" font-family="'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">1. 配置与策略校验（spec.mjs）</text>
+  <text x="408" y="224" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">校验品牌、模型、连接器与在线沙箱策略</text>
+  <text x="408" y="246" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#C2410C">rules.json 可配置 · schema v1</text>
 
   <rect x="392" y="278" width="336" height="106" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1.4"/>
-  <text x="408" y="300" font-family="'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">② 参数化 Overlay 渲染（render-overlay.mjs）</text>
-  <text x="408" y="320" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.2" fill="#334155">bot-product.ts · bot-providers.ts (13 平台)</text>
+  <text x="408" y="300" font-family="'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">2. 生成 Overlay 模块（render-overlay.mjs）</text>
+  <text x="408" y="320" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.2" fill="#334155">bot-product.ts · bot-providers.ts (1+12)</text>
   <text x="408" y="338" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.2" fill="#334155">bot-connectors.ts · BotConnectorsPanel.tsx</text>
   <text x="408" y="356" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.2" fill="#334155">bot-workspace-mcp.ts · BotToolchainRun.tsx</text>
   <text x="408" y="374" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#1E3A5F">apply-overlay.mjs --spec ... --target ...</text>
 
   <rect x="392" y="398" width="336" height="90" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
-  <text x="408" y="420" font-family="'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">③ 双模 ASC 套件封装（embed-asc.mjs）</text>
-  <text x="408" y="440" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">自动生成 config/asc-suites-manifest.json</text>
-  <text x="408" y="458" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">向受限 MCP 暴露白名单 run_asc_skill 工具</text>
-  <text x="408" y="478" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#1E3A5F">embedded-skills/&lt;suite&gt;/ (SHA-256 locked)</text>
+  <text x="408" y="420" font-family="'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">3. 封装 ASC 技能套件（embed-asc.mjs）</text>
+  <text x="408" y="440" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">生成 config/asc-suites-manifest.json</text>
+  <text x="408" y="458" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">通过白名单工具 run_asc_skill 统一调用</text>
+  <text x="408" y="478" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#1E3A5F">embedded-skills/&lt;suite&gt;/ (SHA-256)</text>
 
   <rect x="392" y="502" width="336" height="108" fill="#1E3A5F"/>
-  <text x="408" y="524" font-family="'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">④ 五维发布门禁审计（audit-bot.mjs）</text>
-  <text x="408" y="544" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#E2E8F0">1. 去上游外显词（清零 MausBot/烹饪中）</text>
-  <text x="408" y="562" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#E2E8F0">2. 零明文密钥/.env/个人路径取证扫描</text>
-  <text x="408" y="580" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#E2E8F0">3. MCP 路径围栏 + 在线沙箱 + NOTICE 核验</text>
-  <text x="408" y="599" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#FDBA74">6/6 自动化验收含实时 MCP 子进程烟测</text>
+  <text x="408" y="524" font-family="'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#FFFFFF">4. 发布前 5 项安全检查（audit-bot.mjs）</text>
+  <text x="408" y="544" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#E2E8F0">1. 检查上游旧名称与未汉化残留文案</text>
+  <text x="408" y="562" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#E2E8F0">2. 扫描明文密钥、.env 与本机个人路径</text>
+  <text x="408" y="580" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#E2E8F0">3. 核验路径隔离、在线沙箱与 NOTICE</text>
+  <text x="408" y="599" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#FDBA74">node asc.mjs audit (live MCP subprocess)</text>
 
   <!-- COL 3 // DUAL-FORM DELIVERABLES -->
   <rect x="804" y="140" width="268" height="488" fill="#F8FAFC" stroke="#1E3A5F" stroke-width="1.5"/>
-  <rect x="804" y="140" width="190" height="24" fill="#1E3A5F"/>
-  <text x="816" y="156" font-family="'JetBrains Mono', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">03 // 双形态可分发产物</text>
+  <rect x="804" y="140" width="174" height="24" fill="#1E3A5F"/>
+  <text x="816" y="156" font-family="'JetBrains Mono', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">03 // 双端交付形态</text>
 
   <rect x="822" y="182" width="232" height="126" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
-  <text x="836" y="204" font-family="'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">本机 / 局域网 Web Bot</text>
-  <text x="836" y="224" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">免配对直开 127.0.0.1:8799</text>
-  <text x="836" y="242" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">-Lan 局域网配对演示协作</text>
-  <text x="836" y="260" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">与桌面端 100% 同等工具能力</text>
+  <text x="836" y="204" font-family="'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">本机 / 局域网 Web 版</text>
+  <text x="836" y="224" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">本机免配对直开 127.0.0.1:8799</text>
+  <text x="836" y="242" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">-Lan 参数开启局域网协作演示</text>
+  <text x="836" y="260" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">与桌面端共享完整工具与技能</text>
   <text x="836" y="286" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#1E3A5F">scripts/start-bot-web.ps1</text>
 
   <rect x="822" y="324" width="232" height="132" fill="#FFF7ED" stroke="#FDBA74" stroke-width="1.3"/>
-  <text x="836" y="346" font-family="'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#C2410C">在线多会话公网 Web Bot</text>
+  <text x="836" y="346" font-family="'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#C2410C">公网多会话在线 Web 版</text>
   <text x="836" y="366" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">Nginx / 宝塔 / cloudflared 反代</text>
-  <text x="836" y="384" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">按 BOT_TENANT_ID 隔离工作区</text>
-  <text x="836" y="402" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">跨租户 ../ 与 .env 访问硬阻断</text>
+  <text x="836" y="384" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">按 BOT_TENANT_ID 隔离用户目录</text>
+  <text x="836" y="402" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">阻断跨目录 ../ 与 .env 读取</text>
   <text x="836" y="428" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#0F172A">deploy/nginx-bot.conf</text>
   <text x="836" y="444" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#C2410C">BOT_ONLINE_SANDBOX=1</text>
 
   <rect x="822" y="472" width="232" height="138" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
   <text x="836" y="494" font-family="'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">Windows 独立桌面客户端</text>
-  <text x="836" y="514" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">Electron + NSIS 一键安装 .exe</text>
+  <text x="836" y="514" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">Electron + NSIS 独立安装包 .exe</text>
   <text x="836" y="532" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">内置打包 bot-workspace-mcp.js</text>
   <text x="836" y="550" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">无源码机自动建「文档/工作区」</text>
   <text x="836" y="574" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#1E3A5F">scripts/build-win-installer.ps1</text>
-  <text x="836" y="592" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#475569">零密钥泄露取证门禁护航</text>
+  <text x="836" y="592" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#475569">打包前扫描密钥、.env 与个人路径</text>
 
   <!-- Footer -->
   <line x1="48" y1="654" x2="1072" y2="654" stroke="#CBD5E1" stroke-width="1"/>
-  <text x="48" y="678" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#475569">SUITE: asc-bot-forge  |  REFERENCE PRODUCT: yuxuan6426/liangrong-nexus  |  LICENSE: Apache-2.0</text>
-  <text x="1072" y="678" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#475569">PURE VECTOR · SWISS GRID</text>
+  <text x="48" y="678" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#475569">SUITE: asc-bot-forge  |  REFERENCE: yuxuan6426/liangrong-nexus  |  LICENSE: Apache-2.0</text>
+  <text x="1072" y="678" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#475569">SVG VECTOR DIAGRAM</text>
 
   <!-- HIGHEST Z-ORDER ROUTING -->
   <g id="routing" stroke-linejoin="miter" stroke-linecap="square">
-    <!-- Inputs -> Forge Engine -->
     <path d="M 316 228 L 369 228" fill="none" stroke="#0F172A" stroke-width="2" marker-end="url(#arr-ink)"/>
     <path d="M 316 339 L 369 339" fill="none" stroke="#1E3A5F" stroke-width="2" marker-end="url(#arr-guard)"/>
     <path d="M 316 452 L 369 452" fill="none" stroke="#C2410C" stroke-width="2" marker-end="url(#arr-signal)"/>
     <path d="M 316 562 L 369 562" fill="none" stroke="#0F172A" stroke-width="2" marker-end="url(#arr-ink)"/>
 
-    <!-- Forge Engine -> Deliverables -->
     <path d="M 748 245 L 801 245" fill="none" stroke="#0F172A" stroke-width="2" marker-end="url(#arr-ink)"/>
     <path d="M 748 390 L 801 390" fill="none" stroke="#C2410C" stroke-width="2" marker-end="url(#arr-signal)"/>
     <path d="M 748 541 L 801 541" fill="none" stroke="#1E3A5F" stroke-width="2" marker-end="url(#arr-guard)"/>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 580" width="1120" height="580" role="img" aria-label="双形态受限 MCP 与在线多会话租户沙箱隔离架构蓝图">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 580" width="1120" height="580" role="img" aria-label="受限 stdio MCP 与在线多会话目录隔离架构图">
   <defs>
     <pattern id="swiss-grid" width="24" height="24" patternUnits="userSpaceOnUse">
       <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#F1F5F9" stroke-width="0.9"/>
@@ -18,9 +18,9 @@
   <rect x="16" y="16" width="1088" height="548" fill="url(#swiss-grid)" stroke="#0F172A" stroke-width="1.5"/>
 
   <!-- Header -->
-  <text x="48" y="48" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="700" fill="#C2410C" letter-spacing="0.8">FIG. 02 // DUAL-MODE CONFINED MCP &amp; ONLINE MULTI-TENANT SANDBOX</text>
-  <text x="48" y="80" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#0F172A">受限 stdio MCP 安全边界：单机直连与在线多会话沙箱双模式切换</text>
-  <text x="48" y="102" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#475569">同一份 bot-workspace-mcp.ts 根据 BOT_ONLINE_SANDBOX 自动切换工作目录围栏，全程强约束路径安全与密钥脱敏</text>
+  <text x="48" y="48" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="700" fill="#C2410C" letter-spacing="0.8">FIG. 02 // CONFINED STDIO MCP &amp; ONLINE MULTI-TENANT SANDBOX</text>
+  <text x="48" y="80" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#0F172A">受限 stdio MCP 隔离边界：单机直连与公网多会话模式</text>
+  <text x="48" y="102" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#475569">同一份 bot-workspace-mcp.ts 按 BOT_ONLINE_SANDBOX 自动切换工作目录边界，服务端统一执行路径检查与密钥脱敏</text>
   <line x1="48" y1="116" x2="1072" y2="116" stroke="#0F172A" stroke-width="1.2"/>
 
   <!-- TOP MODE A: LOCAL / WINDOWS DESKTOP -->
@@ -29,10 +29,10 @@
   <text x="60" y="154" font-family="'JetBrains Mono', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">MODE A // local-desktop（单机与桌面）</text>
   <text x="66" y="186" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="700" fill="#1E3A5F">BOT_ONLINE_SANDBOX = 0</text>
   <rect x="66" y="198" width="448" height="48" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.1"/>
-  <text x="80" y="218" font-family="'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#0F172A">有源码仓库：锁定项目根目录 workspaceRoot</text>
-  <text x="80" y="236" font-family="'Microsoft YaHei', sans-serif" font-size="11.5" fill="#475569">无源码独立安装包：自动创建并锁定「文档/&lt;品牌名&gt;工作区」</text>
-  <text x="66" y="272" font-family="'Microsoft YaHei', sans-serif" font-size="11.5" fill="#334155">· 本机 127.0.0.1 免配对直开，Windows .exe 开箱即用</text>
-  <text x="66" y="294" font-family="'Microsoft YaHei', sans-serif" font-size="11.5" fill="#334155">· 同步 waited(index) 挂载，首条消息 100% 识别全部工具</text>
+  <text x="80" y="218" font-family="'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#0F172A">有源码目录：限制在项目根目录 workspaceRoot 内</text>
+  <text x="80" y="236" font-family="'Microsoft YaHei', sans-serif" font-size="11.5" fill="#475569">无源码独立安装包：自动创建并使用「文档/&lt;品牌名&gt;工作区」</text>
+  <text x="66" y="272" font-family="'Microsoft YaHei', sans-serif" font-size="11.5" fill="#334155">· 本机 127.0.0.1 免配对启动，Windows 安装包可直接运行</text>
+  <text x="66" y="294" font-family="'Microsoft YaHei', sans-serif" font-size="11.5" fill="#334155">· 同步 waited(index) 挂载，首轮对话即可正常调用全部工具</text>
 
   <!-- TOP MODE B: ONLINE MULTI-SESSION WEB (Corner Brackets) -->
   <rect x="588" y="138" width="484" height="184" fill="#FFF7ED" stroke="#0F172A" stroke-width="2.2"/>
@@ -45,43 +45,43 @@
   <text x="606" y="186" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="700" fill="#C2410C">BOT_ONLINE_SANDBOX = 1  +  BOT_TENANT_ID</text>
   <rect x="606" y="198" width="448" height="48" fill="#FFFFFF" stroke="#FDBA74" stroke-width="1.2"/>
   <text x="620" y="218" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="700" fill="#0F172A">sessions/&lt;tenantId&gt;/workspace/  (^[a-zA-Z0-9_-]{1,64}$)</text>
-  <text x="620" y="236" font-family="'Microsoft YaHei', sans-serif" font-size="11.5" fill="#475569">按用户/会话强制隔离文件目录，拒绝任意 ../ 或非法租户名</text>
-  <text x="606" y="272" font-family="'Microsoft YaHei', sans-serif" font-size="11.5" fill="#334155">· 配合 Nginx / 宝塔 / cloudflared 反代 + 令牌鉴权安全对外</text>
-  <text x="606" y="294" font-family="'Microsoft YaHei', sans-serif" font-size="11.5" fill="#334155">· 多用户并发执行内嵌 ASC 套件互不干扰、零跨租户串读</text>
+  <text x="620" y="236" font-family="'Microsoft YaHei', sans-serif" font-size="11.5" fill="#475569">按用户或会话隔离独立目录，拒绝 ../ 越界与非法租户名</text>
+  <text x="606" y="272" font-family="'Microsoft YaHei', sans-serif" font-size="11.5" fill="#334155">· 配合 Nginx / 宝塔 / cloudflared 反代与令牌鉴权对外提供</text>
+  <text x="606" y="294" font-family="'Microsoft YaHei', sans-serif" font-size="11.5" fill="#334155">· 多人并发调用内置 ASC 套件时文件互不覆盖、不可跨目录读取</text>
 
   <!-- SHARED HARDENED SECURITY FLOOR -->
   <rect x="48" y="362" width="1024" height="148" fill="#F8FAFC" stroke="#1E3A5F" stroke-width="1.6"/>
-  <rect x="48" y="362" width="356" height="24" fill="#1E3A5F"/>
-  <text x="60" y="378" font-family="'JetBrains Mono', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">SHARED // 硬编码四重安全围栏（不可绕过）</text>
+  <rect x="48" y="362" width="388" height="24" fill="#1E3A5F"/>
+  <text x="60" y="378" font-family="'JetBrains Mono', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">SHARED // 服务端四层路径隔离与密钥脱敏（默认生效）</text>
 
   <rect x="68" y="402" width="228" height="90" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
-  <text x="82" y="424" font-family="'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#0F172A">1. realpathSync 路径围栏</text>
+  <text x="82" y="424" font-family="'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#0F172A">1. realpathSync 路径限制</text>
   <text x="82" y="445" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">解析真实物理路径与符号链接</text>
-  <text x="82" y="463" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">越界访问与 ../ 逃逸一律拒绝</text>
+  <text x="82" y="463" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">工作区外的 ../ 逃逸一律拒绝</text>
   <text x="82" y="482" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.8" fill="#1E3A5F">resolveConfinedPath()</text>
 
   <rect x="314" y="402" width="228" height="90" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
-  <text x="328" y="424" font-family="'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#0F172A">2. 敏感文件绝对禁读</text>
+  <text x="328" y="424" font-family="'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#0F172A">2. 敏感文件禁止读取</text>
   <text x="328" y="445" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">屏蔽 .env*、*.key、*.pem、.git</text>
   <text x="328" y="463" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">及 bot-connector-credentials</text>
   <text x="328" y="482" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.8" fill="#1E3A5F">isForbiddenPath()</text>
 
   <rect x="560" y="402" width="228" height="90" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
-  <text x="574" y="424" font-family="'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#0F172A">3. 输出动态密钥脱敏</text>
-  <text x="574" y="445" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">自动收集 *_KEY/*_TOKEN 环境变量</text>
-  <text x="574" y="463" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">文件/命令输出实时替换为 [REDACTED]</text>
+  <text x="574" y="424" font-family="'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#0F172A">3. 输出内容密钥脱敏</text>
+  <text x="574" y="445" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">收集 *_KEY / *_TOKEN 环境变量</text>
+  <text x="574" y="463" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">命令与文件返回统一替为 [REDACTED]</text>
   <text x="574" y="482" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.8" fill="#C2410C">scrubSecrets()</text>
 
   <rect x="806" y="402" width="246" height="90" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
-  <text x="820" y="424" font-family="'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#0F172A">4. 白名单技能与连接器调度</text>
-  <text x="820" y="445" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">仅放行 manifest 已登记的 ASC 套件</text>
-  <text x="820" y="463" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">第三方 API 凭据后端注入、永不暴露前端</text>
+  <text x="820" y="424" font-family="'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#0F172A">4. 技能与连接器白名单</text>
+  <text x="820" y="445" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">仅允许调用 manifest 已登记套件</text>
+  <text x="820" y="463" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">第三方凭据仅在服务端注入，不回传前端</text>
   <text x="820" y="482" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.8" fill="#1E3A5F">run_asc_skill · connector_*</text>
 
   <!-- Footer -->
   <line x1="48" y1="528" x2="1072" y2="528" stroke="#CBD5E1" stroke-width="1"/>
-  <text x="48" y="548" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#475569">VERIFIED BY LIVE SUBPROCESS JSON-RPC 2.0 SMOKE TESTS IN adapter.mjs (6/6 ACCEPTANCE GATES)</text>
-  <text x="1072" y="548" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#475569">ASC-BOT-FORGE · v1.0.0</text>
+  <text x="48" y="548" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#475569">VERIFIED BY LIVE JSON-RPC 2.0 SUBPROCESS TESTS IN domain/adapter.mjs</text>
+  <text x="1072" y="548" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#475569">ASC-BOT-FORGE · Apache-2.0</text>
 
   <!-- HIGHEST Z-ORDER ROUTING -->
   <g id="routing" stroke-linejoin="miter" stroke-linecap="square">
