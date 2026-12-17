@@ -184,7 +184,7 @@ export const DEFAULT_DOMESTIC_PROVIDERS = [
 
 export const DEFAULT_BROWSER_CONFIG = {
   enabled: true,
-  engine: 'agent-browser',
+  engine: 'chrome',
   surface: 'pane',
   allowMyChrome: false,
   personControl: true,

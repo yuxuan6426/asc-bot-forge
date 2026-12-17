@@ -15,8 +15,9 @@
   },
   "browser": {
     "enabled": true,
-    "engine": "agent-browser",
-    "interactivePane": true,
+    "engine": "chrome",
+    "surface": "stream",
+    "interactivePane": false,
     "personControl": true,
     "allowMyChrome": false,
     "egressPolicy": "open"

@@ -15,7 +15,7 @@
 - **模型与第三方接口重复接入**：每接入一家国内模型平台或业务 API（如量子云、金融行情、检索服务），都要重复写凭据保存、脱敏显示与连通测试；
 - **打包泄露与公网目录冲突**：构建 Windows `.exe` 或打包本地技能时容易混入 `.env` / `.local` 文件；多人共用公网 Web 实例时容易互相覆盖工作区文件。
 
-`asc-bot-forge`（`v1.1.0`）使用纯 Node.js 24+ 标准库（零外部 npm 依赖），将上述工程步骤整理为 **声明式 `bot-spec.json` + 22 个完整 Overlay 模块 + 自动幂等接线器 `wire-openmausbot.mjs` + 发布前 6 项安全与打包扫描**：
+`asc-bot-forge`（`v1.1.1`）使用纯 Node.js 24+ 标准库（零外部 npm 依赖），将上述工程步骤整理为 **声明式 `bot-spec.json` + 22 个完整 Overlay 模块 + 自动幂等接线器 `wire-openmausbot.mjs` + 发布前 6 项安全与打包扫描**：
 
 ![asc-bot-forge OpenMausBot 二次开发与 Bot 锻造架构图](assets/fig1-asc-bot-forge-architecture.svg)
 
@@ -28,7 +28,7 @@
 - **界面精简与 1+12 模型平台矩阵** · `bot-product.ts` · `BotModelProviders.tsx` · `bot-model-providers.ts`
   自动写入原生 `brand.json` 白标名称，内置 1 套本地模型/路由配置（Ollama / LM Studio / vLLM）+ 12 家国内主流 OpenAI 兼容平台及自定义接口，完整生成前后端 `/api/bot/probe-models` 实时拉取与全角色默认模型同步。
 - **双模 ASC 2.0 套件封装与自动接线** · `domain/embed-asc.mjs` · `domain/wire-openmausbot.mjs`
-  `mode: "link"` 开发期直连本地 ASC 目录，`mode: "vendor"` 独立复制进 `embedded-skills/`（排除 `.git/.local/.env*` 并记录 SHA-256）；附加 `--wire` 自动完成 `v0.1.209` 6 个上游文件的 13 处标记锚点接线。
+  `mode: "link"` 开发期直连本地 ASC 目录，`mode: "vendor"` 独立复制进 `embedded-skills/`（排除 `.git/.local/.env*` 并记录 SHA-256）；附加 `--wire` 自动完成 `v0.1.209` 10 个上游文件的 22 处标记锚点接线（含内置浏览器页、工具链活动流与 `ownerOrAdmin` 管理员鉴权）。
 - **声明式第三方连接器（双源读取）** · `bot-connectors.ts` · `BotConnectorsPanel.tsx` · `bot-api-routes.ts`
   声明 `native-api` 自动生成设置页脱敏凭据卡与连通测试；保存至 `bot-connector-credentials.json`（`0600`）后，`bot-workspace-mcp.ts` 自动双源读取（UI 优先、环境变量回退）并实时脱敏输出。
 - **双端一致的受限 MCP、在线多会话桥接与打包零泄露扫描** · `bot-workspace-mcp.ts` · `bot-tenant-context.ts` · `verify-installer-zero-leak.mjs`
@@ -86,7 +86,7 @@ STEPS:
 2. 克隆 REPO 至固定目录 INSTALL_ROOT（禁止放进 /tmp），执行：
    node asc.mjs pulse
    node asc.mjs audit
-3. 基于当前项目生成 bot-spec.json，运行 apply-overlay.mjs --wire 自动生成 22 个模块并完成 13 处接线。
+3. 基于当前项目生成 bot-spec.json，运行 apply-overlay.mjs --wire 自动生成 22 个模块并完成 22 处接线。
 4. 运行 wire-openmausbot.mjs --verify、audit-bot.mjs 及 pnpm run typecheck。
 
 VERIFY:

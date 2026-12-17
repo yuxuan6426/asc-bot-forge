@@ -1,9 +1,9 @@
 # asc-bot-forge
 
-> ASC 2.0 suite v1.1.0 (Apache-2.0, Node.js >= 24, zero npm dependencies) for building localized Web and Windows Desktop multi-agent bots from upstream `milind-soni/OpenMausBot` (`v0.1.209`, commit `f70b5515b59a3ca5763fd8e787954f3815398c68`).
+> ASC 2.0 suite v1.1.1 (Apache-2.0, Node.js >= 24, zero npm dependencies) for building localized Web and Windows Desktop multi-agent bots from upstream `milind-soni/OpenMausBot` (`v0.1.209`, commit `f70b5515b59a3ca5763fd8e787954f3815398c68`).
 
 ## Machine Context Files
-- Full single-fetch spec (schema + automated 6-file/13-anchor wirer + browser policy + CLI): https://yuxuan6426.github.io/asc-bot-forge/llms-full.txt
+- Full single-fetch spec (schema + automated 10-file/22-anchor wirer + native Chrome CDP browser policy + CLI): https://yuxuan6426.github.io/asc-bot-forge/llms-full.txt
 - Repository: https://github.com/yuxuan6426/asc-bot-forge
 - Human docs: https://yuxuan6426.github.io/asc-bot-forge/
 - Reference production implementation (LiangRong Nexus): https://github.com/yuxuan6426/liangrong-nexus
@@ -49,6 +49,6 @@ node <SUITE_DIR>/asc.mjs check-host --target <host-skills-root>
 - [GUIDE.md](https://raw.githubusercontent.com/yuxuan6426/asc-bot-forge/main/GUIDE.md): Checkpoint workflow (`plan`, `run`, `status`, `resume`)
 - [domain/guide.md](https://raw.githubusercontent.com/yuxuan6426/asc-bot-forge/main/domain/guide.md): CLI commands and `rules.json` keys
 - [domain/references/bot-spec-schema.md](https://raw.githubusercontent.com/yuxuan6426/asc-bot-forge/main/domain/references/bot-spec-schema.md): `bot-spec.json` v1 contract (`browser` + `features` + `providers` + `connectors`)
-- [domain/references/openmausbot-overlay-guide.md](https://raw.githubusercontent.com/yuxuan6426/asc-bot-forge/main/domain/references/openmausbot-overlay-guide.md): Automated 6-file/13-anchor `v0.1.209` wiring guide
+- [domain/references/openmausbot-overlay-guide.md](https://raw.githubusercontent.com/yuxuan6426/asc-bot-forge/main/domain/references/openmausbot-overlay-guide.md): Automated 10-file/22-anchor `v0.1.209` wiring guide
 - [domain/references/online-web-and-windows-release.md](https://raw.githubusercontent.com/yuxuan6426/asc-bot-forge/main/domain/references/online-web-and-windows-release.md): Online sandbox & Windows NSIS checklist
 - [domain/fixtures/liangrong-nexus-reference-spec.json](https://raw.githubusercontent.com/yuxuan6426/asc-bot-forge/main/domain/fixtures/liangrong-nexus-reference-spec.json): Reference production `bot-spec.json`

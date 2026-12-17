@@ -55,7 +55,7 @@
   <rect x="66" y="516" width="232" height="94" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/>
   <text x="80" y="538" font-family="'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#0F172A">上游 OpenMausBot 代码</text>
   <text x="80" y="558" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">Apache-2.0 开源版基线</text>
-  <text x="80" y="576" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">13 处幂等自动接线 · 原生内置浏览器</text>
+  <text x="80" y="576" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#334155">22 处幂等自动接线 · 原生 Chrome 浏览器</text>
   <text x="80" y="596" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#1E3A5F">milind-soni/OpenMausBot</text>
 
   <!-- COL 2 // HERO FORGE ENGINE (Corner Brackets) -->

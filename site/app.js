@@ -12,7 +12,7 @@
       heroTitle: '一份配置文件，将 ASC 锻造为<br /><span class="accent">简洁 · 国产化 · 双端一致</span>的 Bot',
       heroLead:
         "基于开源 OpenMausBot（v0.1.209，Apache-2.0），自动清理冗余界面与海外推广，内置「1 个本地模型/路由 + 12 家国内主流模型平台」、原生内置浏览器（含人机接管）、双模 ASC 套件封装与自动接线，一次输出本机/Windows 桌面端与多会话在线 Web 版。",
-      heroPt1: "声明式生成与自动接线：一份 <code>bot-spec.json</code> 生成 22 个模块，<code>--wire</code> 自动完成 13 处上游锚点接线",
+      heroPt1: "声明式生成与自动接线：一份 <code>bot-spec.json</code> 生成 22 个模块，<code>--wire</code> 自动完成 22 处上游锚点接线",
       heroPt2: "内置浏览器 + 双端一致 MCP：复用原生内置浏览器与人机接管，受限 <code>stdio MCP</code> 支持在线多会话目录隔离",
       heroPt3: "第三方能力与打包闭环：设置页保存的凭据直接供给 MCP 并自动脱敏，内置构建产物与 <code>app.asar</code> 零泄露扫描",
       heroAiTitle: "AGENT-NATIVE // 直接交给 Coding Agent 执行",
@@ -90,8 +90,8 @@
       heroEyebrow: "ASC 2.0 SUITE // OPENMAUSBOT OVERLAY",
       heroTitle: 'One declarative config to forge <br /><span class="accent">clean · localized · dual-mode</span> ASC Bots',
       heroLead:
-        "Built on OpenMausBot v0.1.209 (Apache-2.0). Prunes unused settings and upstream sponsors, enables native built-in browser automation with human handoff, bundles a 1+12 local & Chinese LLM matrix, auto-wires 13 upstream anchors, and ships both Windows Desktop and multi-session Online Web builds.",
-      heroPt1: "Declarative synthesis & auto-wiring: one <code>bot-spec.json</code> generates 22 modules and <code>--wire</code> patches all 13 v0.1.209 anchors",
+        "Built on OpenMausBot v0.1.209 (Apache-2.0). Prunes unused settings and upstream sponsors, enables native Chrome CDP built-in browser automation with human handoff, bundles a 1+12 local & Chinese LLM matrix, auto-wires 22 upstream anchors with admin auth guard, and ships both Windows Desktop and multi-session Online Web builds.",
+      heroPt1: "Declarative synthesis & auto-wiring: one <code>bot-spec.json</code> generates 22 modules and <code>--wire</code> patches all 22 v0.1.209 anchors",
       heroPt2: "Built-in browser + confined MCP: native browser & human takeover paired with multi-tenant workspace isolation",
       heroPt3: "End-to-end connectors & bundle scan: UI-saved keys sync straight to MCP with scrubbing, plus post-build <code>app.asar</code> scanning",
       heroAiTitle: "AGENT-NATIVE // DIRECT PROTOCOL FOR CODING AGENTS",
@@ -197,7 +197,7 @@
     conn: `{
   "browser": {
     "enabled": true,
-    "engine": "agent-browser",
+    "engine": "chrome",
     "surface": "pane",
     "personControl": true
   },
@@ -346,7 +346,7 @@ STEPS:
    node asc.mjs pulse
    node asc.mjs audit
 ${specStepZh}
-4. 执行 node domain/apply-overlay.mjs --spec bot-spec.json --target <TARGET_REPO> --wire 自动生成 22 个模块并完成 13 处上游接线。
+4. 执行 node domain/apply-overlay.mjs --spec bot-spec.json --target <TARGET_REPO> --wire 自动生成 22 个模块并完成 22 处上游接线。
 5. 执行 node domain/wire-openmausbot.mjs --target <TARGET_REPO> --verify 与 node domain/audit-bot.mjs --target <TARGET_REPO> --spec bot-spec.json。
 
 VERIFY:
@@ -365,7 +365,7 @@ STEPS:
    node asc.mjs pulse
    node asc.mjs audit
 ${specStepEn}
-4. Run node domain/apply-overlay.mjs --spec bot-spec.json --target <TARGET_REPO> --wire to generate 22 modules and auto-wire all 13 v0.1.209 anchors.
+4. Run node domain/apply-overlay.mjs --spec bot-spec.json --target <TARGET_REPO> --wire to generate 22 modules and auto-wire all 22 v0.1.209 anchors.
 5. Run node domain/wire-openmausbot.mjs --target <TARGET_REPO> --verify and node domain/audit-bot.mjs --target <TARGET_REPO> --spec bot-spec.json.
 
 VERIFY:

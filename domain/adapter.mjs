@@ -273,11 +273,12 @@ export async function test({ rules }) {
     const dirtyScan = spawnSync(process.execPath, [scannerScript], { encoding: 'utf8', windowsHide: true });
     assert.notEqual(dirtyScan.status, 0, 'Leaked secret in dist must fail post-build scanner');
 
-    // 7. Automated wire-openmausbot.mjs idempotency test on synthetic v0.1.209 anchor skeleton
+    // 7. Automated wire-openmausbot.mjs idempotency test on synthetic v0.1.209 10-file 22-anchor skeleton
     const wireMock = join(tempRoot, 'v209-mock');
     mkdirSync(join(wireMock, 'scripts'), { recursive: true });
     mkdirSync(join(wireMock, 'server', 'drivers'), { recursive: true });
     mkdirSync(join(wireMock, 'src', 'components', 'settings', 'pages'), { recursive: true });
+    mkdirSync(join(wireMock, 'src', 'lib'), { recursive: true });
     writeFileSync(join(wireMock, 'scripts', 'bundle-server.mjs'), 'const ENTRY_POINTS = [\n  "index.ts",\n];\n');
     writeFileSync(
       join(wireMock, 'server', 'drivers', 'chat-mcp-tools.ts'),
@@ -294,11 +295,35 @@ export async function test({ rules }) {
     );
     writeFileSync(
       join(wireMock, 'src', 'components', 'settings', 'settings-index.ts'),
-      'import { isSettingsPage } from "./settings-pages";\nexport function visiblePages(ctx) {\n  return SETTINGS_PAGES.filter((page) => page.when(ctx));\n}\n'
+      [
+        'import { isSettingsPage } from "./settings-pages";',
+        'export function visiblePages(ctx) {',
+        '  return SETTINGS_PAGES.filter((page) => page.when(ctx));',
+        '}',
+        'export function needsAdvanced(target: SettingsTarget, ctx: SettingsContext): boolean {',
+        '  return false;',
+        '}'
+      ].join('\n') + '\n'
     );
     writeFileSync(
       join(wireMock, 'src', 'components', 'settings', 'pages', 'AiPage.tsx'),
       'import { EnginesSettings, OwnSignInSettings } from "../../EnginesSettings";\nexport function AiPage() {\n  return <EnginesSettings simple more={{ id: "ai-more", open: more, onToggle: () => setMore((open) => !open) }} />;\n}\n'
+    );
+    writeFileSync(
+      join(wireMock, 'src', 'components', 'settings', 'pages', 'DesktopsPage.tsx'),
+      'import { useSettingsShell } from "../settings-shell";\nexport function DesktopsPage() {\n  const [details, setDetails] = useState(anchor === "desktop-details");\n  return null;\n}\n'
+    );
+    writeFileSync(
+      join(wireMock, 'src', 'components', 'ChatView.tsx'),
+      'import { ActivityRun } from "./ActivityRun";\nfunction M() {\n  if (!showToolCalls) return divider && <div key={item.id} className="contents">{divider}</div>;\n}\n'
+    );
+    writeFileSync(
+      join(wireMock, 'src', 'lib', 'live-activity.ts'),
+      'import { progressSize, type LiveStep } from "../../shared/turn-progress";\nexport function toolActivityPhrases(tool) {\n  const step = tool.step ? liveStatusPhrases(stepStatus(tool.step)) : null;\n  return step;\n}\n'
+    );
+    writeFileSync(
+      join(wireMock, 'src', 'lib', 'tool-step-label.ts'),
+      'import { t } from "@/lib/i18n";\nfunction stepWords(tool) {\n  const { name } = tool;\n  if (tool.label) return tool.label;\n  return name;\n}\n'
     );
     writeFileSync(
       join(wireMock, 'src', 'components', 'AdplugOffer.tsx'),
@@ -306,10 +331,19 @@ export async function test({ rules }) {
     );
     const w1 = wireOpenMausBot(wireMock);
     assert.equal(w1.ok, true, 'First wire pass failed: ' + w1.errors.join('; '));
+    assert.equal(w1.totalAnchors, 22, 'Expected 22 anchors across 10 files');
     const w2 = wireOpenMausBot(wireMock);
     assert.equal(w2.ok, true);
     assert.ok(w2.results.every(r => r.status === 'already-wired'), 'Second wire pass must be 100% idempotent');
     assert.equal(verifyOpenMausBotWiring(wireMock).ok, true);
+
+    // 7b. Admin authorization guard on generated server/bot-api-routes.ts
+    const routesSource = readFileSync(join(localTarget, 'app', 'server', 'bot-api-routes.ts'), 'utf8');
+    assert.ok(routesSource.includes('ownerOrAdmin'), 'bot-api-routes.ts must accept and enforce ownerOrAdmin');
+    assert.ok(routesSource.includes('403'), 'bot-api-routes.ts must reject non-admin mutations with HTTP 403');
+    assert.ok(routesSource.includes('if (!requireAdmin()) return true;'), 'bot-api-routes.ts must guard mutating endpoints with requireAdmin()');
+    const serverWired = readFileSync(join(wireMock, 'server', 'index.ts'), 'utf8');
+    assert.ok(serverWired.includes('auth, ownerOrAdmin'), 'server/index.ts wire anchor must pass auth and ownerOrAdmin');
 
     // 8. Negative audit checks: brand copy leak, secret file leak, missing NOTICE
     const leakyTarget = join(tempRoot, 'leaky-bot');
@@ -339,7 +373,8 @@ export async function test({ rules }) {
     'live-mcp-ui-credential-store',
     'live-online-tenant-sandbox',
     'verify-installer-zero-leak-generated',
-    'wire-openmausbot-idempotent',
+    'wire-openmausbot-22-anchors-idempotent',
+    'bot-api-routes-admin-auth-guard',
     'five-gate-negative-audit',
     'checkpoint-pipeline-verify'
   ];

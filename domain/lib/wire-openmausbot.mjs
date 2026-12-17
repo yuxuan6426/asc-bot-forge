@@ -118,7 +118,7 @@ function getAnchors(appRoot) {
       id: 'server-bot-api-routes',
       file: join(appRoot, 'server', 'index.ts'),
       match: 'if (await dispatchRoutes(ROUTES, { req, res, url, path, method, auth, json, readBody })) return;',
-      insertBefore: 'if (await handleBotApiRoutes({ req, res, path, method, dataDir: DATA_DIR, cfg, saveConfig: (patch) => { saveConfig(patch); Object.assign(cfg, loadConfig()); }, persistProviderInstance, store, registry, json, readBody, broadcast })) return;'
+      insertBefore: 'if (await handleBotApiRoutes({ req, res, path, method, auth, ownerOrAdmin, dataDir: DATA_DIR, cfg, saveConfig: (patch) => { saveConfig(patch); Object.assign(cfg, loadConfig()); }, persistProviderInstance, store, registry, json, readBody, broadcast })) return;'
     },
     {
       id: 'settings-visible-pages-import',
@@ -131,6 +131,12 @@ function getAnchors(appRoot) {
       file: join(appRoot, 'src', 'components', 'settings', 'settings-index.ts'),
       match: 'return SETTINGS_PAGES.filter((page) => page.when(ctx));',
       replaceWith: 'return SETTINGS_PAGES.filter((page) => (page.when(ctx) || (BOT_PRODUCT_MODE && page.id === "desktops" && !ctx.client && !(ctx.team && !ctx.admin))) && (!BOT_PRODUCT_MODE || BOT_ALLOWED_SETTINGS_PAGES.has(page.id)));'
+    },
+    {
+      id: 'settings-desktops-not-advanced',
+      file: join(appRoot, 'src', 'components', 'settings', 'settings-index.ts'),
+      match: 'export function needsAdvanced(target: SettingsTarget, ctx: SettingsContext): boolean {',
+      insertAfter: '  if (BOT_PRODUCT_MODE && target.page === "desktops") return false;'
     },
     {
       id: 'aipage-imports',
@@ -147,6 +153,57 @@ function getAnchors(appRoot) {
       file: join(appRoot, 'src', 'components', 'settings', 'pages', 'AiPage.tsx'),
       match: '<EnginesSettings simple more={{ id: "ai-more", open: more, onToggle: () => setMore((open) => !open) }} />',
       replaceWith: '{BOT_PRODUCT_MODE ? (<div className="flex flex-col gap-6"><BotConnectorsPanel /><BotModelProviders /></div>) : (<EnginesSettings simple more={{ id: "ai-more", open: more, onToggle: () => setMore((open) => !open) }} />)}'
+    },
+    {
+      id: 'desktopspage-import',
+      file: join(appRoot, 'src', 'components', 'settings', 'pages', 'DesktopsPage.tsx'),
+      match: 'import { useSettingsShell } from "../settings-shell";',
+      insertAfter: 'import { BOT_PRODUCT_MODE } from "@/lib/bot-product";'
+    },
+    {
+      id: 'desktopspage-product-view',
+      file: join(appRoot, 'src', 'components', 'settings', 'pages', 'DesktopsPage.tsx'),
+      match: 'const [details, setDetails] = useState(anchor === "desktop-details");',
+      insertAfter: '  if (BOT_PRODUCT_MODE) return <SettingsGroup label="内置浏览器与网络策略" block="browser"><SettingsRows><BuiltInBrowserRow /><BrowserIdleTimeoutRow /><ServerSitesRow /><BrowserProxyRow /><div data-settings-block="new-browser" className="contents"><NewBrowserSettings /></div></SettingsRows></SettingsGroup>;'
+    },
+    {
+      id: 'chatview-toolchain-import',
+      file: join(appRoot, 'src', 'components', 'ChatView.tsx'),
+      match: 'import { ActivityRun } from "./ActivityRun";',
+      insertAfter: [
+        'import { BOT_PRODUCT_MODE } from "@/lib/bot-product";',
+        'import { BotToolchainRun } from "./BotToolchainRun";'
+      ].join('\n')
+    },
+    {
+      id: 'chatview-toolchain-render',
+      file: join(appRoot, 'src', 'components', 'ChatView.tsx'),
+      match: 'if (!showToolCalls) return divider && <div key={item.id} className="contents">{divider}</div>;',
+      insertBefore: '          if (BOT_PRODUCT_MODE && !showToolCalls) { const forceOpen = item.messages.some((step) => step.id === focusedId); return (<div key={item.id} className="contents" data-earlier={i < latestFrom ? "" : undefined}>{newDay && <DaySeparator at={first.at} today={today} simple={simple} />}{divider}<BotToolchainRun messages={item.messages} elapsedLabel={item.kind === "turn" ? item.label : undefined} forceOpen={forceOpen} /></div>); }'
+    },
+    {
+      id: 'live-activity-labels-import',
+      file: join(appRoot, 'src', 'lib', 'live-activity.ts'),
+      match: 'import { progressSize, type LiveStep } from "../../shared/turn-progress";',
+      insertAfter: 'import { describeBotTool } from "./bot-tool-labels";'
+    },
+    {
+      id: 'live-activity-labels-hook',
+      file: join(appRoot, 'src', 'lib', 'live-activity.ts'),
+      match: 'const step = tool.step ? liveStatusPhrases(stepStatus(tool.step)) : null;',
+      insertBefore: '  const botMeta = describeBotTool(tool.name); if (botMeta) return { phase: `bot:${tool.name}`, phrases: [botMeta.label], ...(botMeta.paramHint ? { hover: botMeta.paramHint } : {}) };'
+    },
+    {
+      id: 'tool-step-label-import',
+      file: join(appRoot, 'src', 'lib', 'tool-step-label.ts'),
+      match: 'import { t } from "@/lib/i18n";',
+      insertAfter: 'import { describeBotTool } from "@/lib/bot-tool-labels";'
+    },
+    {
+      id: 'tool-step-label-hook',
+      file: join(appRoot, 'src', 'lib', 'tool-step-label.ts'),
+      match: 'if (tool.label) return tool.label;',
+      insertBefore: '  const botMeta = describeBotTool(name); if (botMeta) return botMeta.label;'
     },
     {
       id: 'suppress-adplug-sponsor',

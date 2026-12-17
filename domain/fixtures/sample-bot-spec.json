@@ -15,7 +15,8 @@
   },
   "browser": {
     "enabled": true,
-    "engine": "agent-browser",
+    "engine": "chrome",
+    "surface": "pane",
     "interactivePane": true,
     "personControl": true,
     "allowMyChrome": false,
