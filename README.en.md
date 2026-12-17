@@ -1,6 +1,6 @@
 # asc-bot-forge
 
-**Forge clean, Chinese-localized Web Bots (local / LAN / multi-session online) and standalone Windows Desktop Bots from [`OpenMausBot`](https://github.com/milind-soni/OpenMausBot) (Apache-2.0) — featuring a 1+12 local & Chinese LLM preset matrix, dual-mode ASC 2.0 suite embedding (`link` / `vendor`), declarative third-party API/MCP connectors, an expandable toolchain UI, and a 5-check pre-release audit.**
+**Forge clean, Chinese-localized Web Bots (local / LAN / multi-session online) and standalone Windows Desktop Bots from [`OpenMausBot`](https://github.com/milind-soni/OpenMausBot) (`v0.1.209`, Apache-2.0) — featuring native built-in browser automation with human handoff, a 1+12 local & Chinese LLM preset matrix, dual-mode ASC 2.0 suite embedding (`link` / `vendor`), declarative third-party API/MCP connectors, automated 13-anchor wiring (`--wire`), and pre-release bundle zero-leak auditing.**
 
 [简体中文](README.md) | English · [Live Product Site](https://yuxuan6426.github.io/asc-bot-forge/) · [llms.txt](https://yuxuan6426.github.io/asc-bot-forge/llms.txt) · [llms-full.txt](https://yuxuan6426.github.io/asc-bot-forge/llms-full.txt) · [Operator Guide](domain/guide.md) · [Apache-2.0](LICENSE) · [Case Study: LiangRong Nexus](https://github.com/yuxuan6426/liangrong-nexus)
 
@@ -15,7 +15,7 @@ Packaging domain ASC skill suites into distributable desktop installers or publi
 - **Repetitive Third-Party Integration**: Every external API (quantum cloud, market data, search, ops panels) repeats credential storage, masked status UI, connectivity probes, and MCP wrappers.
 - **Packaging Leaks & Shared-Workspace Collisions**: Windows installers and bundled skill directories can accidentally include `.env` / `.local` files, while multi-user online deployments need per-tenant workspace isolation.
 
-`asc-bot-forge` uses zero-dependency Node.js 24+ scripts to unify the workflow around **one declarative `bot-spec.json`, modular overlay templates, and a 5-check pre-release audit**:
+`asc-bot-forge` (`v1.1.0`) uses zero-dependency Node.js 24+ scripts to unify the workflow around **one declarative `bot-spec.json`, 22 generated overlay/runtime modules, an automated idempotent `v0.1.209` anchor wirer, and pre-release source + bundle auditing**:
 
 ![asc-bot-forge Declarative Bot Forging Architecture](assets/fig1-asc-bot-forge-architecture.svg)
 
@@ -23,14 +23,16 @@ Packaging domain ASC skill suites into distributable desktop installers or publi
 
 ## Core Capabilities
 
-- **Pruned UI & 1+12 Local/Chinese LLM Preset Matrix** (`app/src/lib/bot-product.ts`, `app/src/lib/bot-providers.ts`)
-  Removes unused upstream settings and brand leaks, pre-configures 1 local router preset (Ollama / LM Studio / vLLM) plus 12 major Chinese OpenAI-compatible platforms and custom gateways with live `/v1/models` discovery and fleet-wide default model sync.
-- **Dual-Mode ASC 2.0 Suite Embedding** (`domain/embed-asc.mjs`)
-  Declare `ascSuites[]` in `bot-spec.json`: use `mode: "link"` to attach local ASC directories during development, or `mode: "vendor"` to copy suites into `embedded-skills/<suite>/` (stripping `.git`, `.local`, `.env*`, `node_modules` and recording SHA-256 digests) exposed through an allowlisted `run_asc_skill` MCP tool.
-- **Declarative Third-Party Connectors** (`app/server/bot-connectors.ts`, `BotConnectorsPanel.tsx`)
-  Extend bots without editing core UI or server files: `native-api` entries render masked credential cards (`tail xxxx`), connectivity test buttons, and zero-dependency HTTPS MCP tools; `external-mcp` entries register standalone `stdio` or `http` MCP servers.
-- **Consistent Confined MCP & Online Multi-Session Sandbox** (`app/server/bot-workspace-mcp.ts`)
-  Drops Electron GUI coupling so Web and Windows Desktop share the same tools. Under `online-web` or `hybrid` (`BOT_ONLINE_SANDBOX=1`), isolates every tenant under `sessions/<BOT_TENANT_ID>/workspace/` with `realpathSync` path confinement, `.env` blocklists, and output secret redaction.
+- **Built-in Browser Automation & Human Handoff** (`bot-browser-policy.ts`, `bot-tool-labels.ts`)
+  Reuses OpenMausBot `v0.1.209`'s native `server/browser/` runtime (`agent_browser_*` tools, desktop interactive `pane`, human takeover via `personControl`, domain `egress` policy, idle cleanup) controlled via `bot-spec.json` `browser` and `features` switches while suppressing upstream sponsor cards.
+- **Pruned UI & 1+12 Local/Chinese LLM Preset Matrix** (`bot-product.ts`, `BotModelProviders.tsx`, `bot-model-providers.ts`)
+  Seeds native `brand.json`, pre-configures 1 local router preset plus 12 major Chinese OpenAI-compatible platforms, and ships full frontend + `/api/bot/probe-models` backend model discovery and fleet-wide default sync.
+- **Dual-Mode ASC 2.0 Embedding & Automated Wiring** (`domain/embed-asc.mjs`, `domain/wire-openmausbot.mjs`)
+  Embeds ASC suites via `link` or `vendor` (with SHA-256 manifest); passing `--wire` idempotently patches all 13 verified `v0.1.209` anchors across 6 upstream files.
+- **Declarative Connectors with Dual-Source Credentials** (`bot-connectors.ts`, `BotConnectorsPanel.tsx`, `bot-api-routes.ts`)
+  `native-api` cards persist masked credentials (`0600`) and live connectivity probes; `bot-workspace-mcp.ts` reads both UI-saved `bot-connector-credentials.json` and `process.env` fallback while scrubbing all secrets from output.
+- **Consistent Confined MCP, Online Tenant Bridge & Bundle Scanner** (`bot-workspace-mcp.ts`, `bot-tenant-context.ts`, `verify-installer-zero-leak.mjs`)
+  Routes per-turn `BOT_TENANT_ID` into `sessions/<tenantId>/workspace/` under `BOT_ONLINE_SANDBOX=1` and scans built `dist/`, `dist-server/`, and `app.asar` before release.
 
 ![Confined stdio MCP and Online Multi-Session Isolation Architecture](assets/fig2-dual-mode-mcp-sandbox.svg)
 
@@ -63,10 +65,10 @@ node D:\ASC\suites\asc-bot-forge\asc.mjs audit
 # 3. Initialize a starter bot-spec.json
 node D:\ASC\suites\asc-bot-forge\domain\init-spec.mjs --out bot-spec.json --slug my-team-bot --name "TeamBot" --mode hybrid
 
-# 4. Generate overlay modules and embed declared ASC suites into a target OpenMausBot repo
-node D:\ASC\suites\asc-bot-forge\domain\apply-overlay.mjs --spec bot-spec.json --target D:\my-team-bot
+# 4. Generate 22 overlay modules, embed declared ASC suites, and auto-wire OpenMausBot v0.1.209 anchors
+node D:\ASC\suites\asc-bot-forge\domain\apply-overlay.mjs --spec bot-spec.json --target D:\my-team-bot --wire
 
-# 5. Run the 5-check pre-release audit
+# 5. Run the 6-check pre-release audit
 node D:\ASC\suites\asc-bot-forge\domain\audit-bot.mjs --target D:\my-team-bot --spec bot-spec.json
 ```
 
@@ -84,12 +86,12 @@ STEPS:
 2. Clone REPO into permanent INSTALL_ROOT (never /tmp), then run:
    node asc.mjs pulse
    node asc.mjs audit
-3. Generate bot-spec.json for the target project, run apply-overlay.mjs, and wire the 5 anchors.
-4. Run audit-bot.mjs to verify brand cleanup, zero secret leaks, and confinement guards.
+3. Generate bot-spec.json for the target project and run apply-overlay.mjs --wire to write 22 modules and patch all 13 v0.1.209 anchors.
+4. Run wire-openmausbot.mjs --verify, audit-bot.mjs, and pnpm run typecheck.
 
 VERIFY:
-- asc.mjs audit exits 0 with ok:true
-- audit-bot.mjs exits 0 with errors:[]
+- asc.mjs audit exits 0 with ok:true (9/9)
+- audit-bot.mjs and wire-openmausbot.mjs --verify exit 0
 ```
 
 ---

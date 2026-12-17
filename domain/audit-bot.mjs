@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
- * Run 5-gate brand purity, zero-leak secret, MCP confinement, ASC integrity, and attribution audit.
- * Usage: node audit-bot.mjs --target <target-dir> [--spec bot-spec.json]
+ * Run release & security checks (brand purity, secrets, MCP confinement & UI credential store,
+ * support modules, ASC SHA-256 integrity, NOTICE, and OpenMausBot anchor wiring).
+ * Usage: node audit-bot.mjs --target <target-dir> [--spec bot-spec.json] [--include-build]
  */
 
 import { readFileSync } from 'node:fs';
@@ -22,7 +23,7 @@ for (let i = 0; i < args.length; i++) {
 }
 
 if (!opts.target) {
-  console.error('Usage: node audit-bot.mjs --target <target-dir> [--spec <bot-spec.json>]');
+  console.error('Usage: node audit-bot.mjs --target <target-dir> [--spec <bot-spec.json>] [--include-build]');
   process.exit(2);
 }
 
@@ -37,6 +38,6 @@ if (opts.spec) {
   spec = checked.normalized;
 }
 
-const report = auditForgedBot({ targetDir: opts.target, spec });
+const report = auditForgedBot({ targetDir: opts.target, spec, includeBuild: Boolean(opts['include-build']) });
 console.log(JSON.stringify(report, null, 2));
 process.exit(report.ok ? 0 : 1);

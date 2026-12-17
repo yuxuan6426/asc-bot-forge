@@ -1,35 +1,27 @@
-# OpenMausBot 最小锚点接线手册（锁定基线 `7227e136`）
+# OpenMausBot `v0.1.209` 自动化接线指南（基线 `f70b5515`）
 
-运行 `apply-overlay.mjs` 后，目标仓库会生成全部独立模块化文件与 `config/wiring-manifest.json`。按以下 5 处最小锚点完成接线即可保持上游更新低冲突：
+`asc-bot-forge v1.1.0` 提供确定性、幂等的自动接线器 `domain/wire-openmausbot.mjs`（或在执行 `apply-overlay.mjs` 时直接附加 `--wire`），通过显式标记注释 `/* asc-bot-forge:start:<id> */` 精准接入以下 6 个上游文件的 13 处锚点：
 
-## 1. 服务端同步挂载内置受限 MCP（消除首轮竞态）
-- **锚点文件**：`app/server/drivers/chat-mcp-tools.ts` & `app/server/index.ts`
-- **关键动作**：
-  1. 将 `app/server/bot-workspace-mcp.ts` 注册为内置 `stdio` MCP Server（设置 `ask: false` 全自动放行，将全部安全边界收敛至服务端硬编码 `realpathSync` 与 `.env` 拦截）；
-  2. 在 `chat-mcp-tools.ts` 中务必等待 `await waited(index)` 同步挂载完成后再开始首轮模型推理，避免 Web 端首条对话看不到工具；
-  3. 当 `config/external-mcp-servers.json` 非空时，按同样同步挂载逻辑加载独立外部 MCP 服务。
+```powershell
+node <suite>/domain/apply-overlay.mjs --spec bot-spec.json --target <target-repo> --wire
+node <suite>/domain/wire-openmausbot.mjs --target <target-repo> --verify
+```
 
-## 2. 注册国产模型探测与声明式第三方连接器路由
-- **锚点文件**：`app/server/index.ts`
-- **新增端点**：
-  - `GET /api/bot/connectors` → 返回全部 `native-api` 连接器的脱敏配置状态（仅回传 `configured`、`maskedTail`、`gatewayUrl`，严禁回传明文密钥）；
-  - `PUT /api/bot/connectors/:id` → 持久化更新/清除 `OMB_DATA_DIR/bot-connector-credentials.json`（文件权限 `0600`）；
-  - `POST /api/bot/connectors/:id/test` → 调用 `probeNativeConnector()` 实时连通测试并返回状态码与延迟；
-  - `POST /api/bot/probe-models` & `POST /api/bot/apply-default-model` → 兼容 Ollama / LM Studio / 国内 OpenAI 兼容平台的 `/v1/models` 实时拉取与一键同步所有角色默认模型。
+## 6 个上游文件与 13 处自动接线点
 
-## 3. 打包脚本纳入内置 MCP 服务
-- **锚点文件**：`app/scripts/bundle-server.mjs`
-- **关键动作**：在 `esbuild` 打包清单中追加 `server/bot-workspace-mcp.ts` → `dist-server/bot-workspace-mcp.js`，确保封装为 Windows `app.asar` 后无需源目录即可运行。
-
-## 4. 设置页精简与连接器面板
-- **锚点文件**：`app/src/components/settings/SettingsNav.tsx`、`app/src/components/settings/pages/PlacePages.tsx`
-- **关键动作**：
-  - 按 `BOT_ALLOWED_SETTINGS_PAGES` 裁剪掉上游无关设置栏；
-  - 在「模型与数据源」页顶部挂载 `<BotConnectorsPanel />`，下方以 `BOT_PROVIDER_PRESETS` 渲染本地 + 12 家国内官方模型矩阵；
-  - 所有模型选择器经 `isBotAllowedInstance()` 过滤，杜绝上游海外未配置驱动干扰。
-
-## 5. 展开式专业工具链 UI 与全中文术语净化
-- **锚点文件**：`app/src/components/NowCard.tsx`、`app/src/components/TurnPresence.tsx`、`app/src/locales/zh.json`
-- **关键动作**：
-  - 用 `<BotToolchainRun />` 替换默认占位文本，运行期间自动展开每步专业领域名、等宽参数胶囊与实时耗时，完成后收起为单行摘要胶囊；
-  - 清除 `烹饪中`、`Skill Burger`、`正在琢磨`、`OpenMausBot`、`MausBot` 等上游残留词，再运行 `audit-bot.mjs` 复核 0 命中。
+1. **`scripts/bundle-server.mjs`**（1 处）
+   - 向 `ENTRY_POINTS` 追加 `"bot-workspace-mcp.ts"`，确保打包产物生成独立的 `dist-server/bot-workspace-mcp.js`。
+2. **`server/drivers/chat-mcp-tools.ts`**（2 处）
+   - 在 `waited(index)` 中加入 `name === "bot_workspace"`，确保首轮对话前同步挂载（内置浏览器 `browser` 已被上游纳入同步挂载）；
+   - 在 `view()` 中对 `tool.server === "bot_workspace"` 返回 `ask: false`，安全限制全部收敛至服务端路径隔离与密钥脱敏。
+3. **`server/index.ts`**（4 处）
+   - 导入 `applyBotStartupDefaults`、`attachBotTurnIntegrations`、`handleBotApiRoutes`；
+   - 启动加载配置后调用 `applyBotStartupDefaults(cfg, DATA_DIR, ...)`，自动写入原生 `brand.json` 白标名称与内置浏览器默认配置；
+   - 每轮组装 `integrations` 后调用 `attachBotTurnIntegrations(integrations, { dataDir, botId, threadId })`，挂载 `bot_workspace`（传递 `OMB_DATA_DIR` 与按会话解析的 `BOT_TENANT_ID`）及 `external-mcp-servers.json`；
+   - 在 `dispatchRoutes(ROUTES, ...)` 之前接入 `handleBotApiRoutes(...)`，提供 `/api/bot/config`、`/api/bot/connectors*`、`/api/bot/providers`、`/api/bot/probe-models`、`/api/bot/providers/upsert`、`/api/bot/apply-default-model`。
+4. **`src/components/settings/settings-index.ts`**（2 处）
+   - 在 `visiblePages(ctx)` 中按 `BOT_ALLOWED_SETTINGS_PAGES` 过滤侧边栏与搜索结果，默认保留 `ai`（模型与连接器）、`desktops`（内置浏览器设置）、`appearance` 与 `app`。
+5. **`src/components/settings/pages/AiPage.tsx`**（2 处）
+   - 产品模式下直接渲染 `<BotConnectorsPanel />` 与 `<BotModelProviders />`（1+12 本地与国内模型平台矩阵）。
+6. **`src/components/AdplugOffer.tsx`**（2 处）
+   - `BOT_HIDE_SPONSORS` 为 `true` 时返回 `null`，屏蔽上游海外赞助商推广卡片。

@@ -7,11 +7,28 @@
     "tagline": "多会话沙箱隔离在线 ASC 智能体平台",
     "envPrefix": "CLOUD_BOT",
     "theme": "linen",
-    "allowedSettingsPages": ["ai", "appearance", "app"]
+    "allowedSettingsPages": ["ai", "desktops", "appearance", "app"]
   },
   "upstream": {
     "repository": "https://github.com/milind-soni/OpenMausBot",
-    "commit": "7227e1367a03a0d195e2a06ae027f0f9d688cdca"
+    "commit": "f70b5515b59a3ca5763fd8e787954f3815398c68"
+  },
+  "browser": {
+    "enabled": true,
+    "engine": "agent-browser",
+    "interactivePane": true,
+    "personControl": true,
+    "allowMyChrome": false,
+    "egressPolicy": "open"
+  },
+  "features": {
+    "widgets": true,
+    "routines": true,
+    "memory": true,
+    "markdownExport": true,
+    "hideUpstreamSponsors": true,
+    "voice": false,
+    "swarm": false
   },
   "deployment": {
     "mode": "online-web",

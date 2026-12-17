@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
- * Apply asc-bot-forge OpenMausBot overlay modules + embed declared ASC suites into a target repo.
- * Usage: node apply-overlay.mjs --spec bot-spec.json --target <target-dir> [--dry-run] [--skip-embed]
+ * Apply asc-bot-forge OpenMausBot overlay modules, embed declared ASC suites,
+ * and optionally run automated idempotent v0.1.209 anchor wiring (--wire).
+ * Usage: node apply-overlay.mjs --spec bot-spec.json --target <target-dir> [--wire] [--dry-run] [--skip-embed]
  */
 
 import { readFileSync } from 'node:fs';
@@ -9,6 +10,7 @@ import { dirname, resolve } from 'node:path';
 import { embedAscSuites } from './lib/embed-asc.mjs';
 import { applyOverlay } from './lib/render-overlay.mjs';
 import { validateBotSpec } from './lib/spec.mjs';
+import { wireOpenMausBot } from './lib/wire-openmausbot.mjs';
 
 const args = process.argv.slice(2);
 const opts = {};
@@ -23,7 +25,7 @@ for (let i = 0; i < args.length; i++) {
 }
 
 if (!opts.spec || !opts.target) {
-  console.error('Usage: node apply-overlay.mjs --spec <bot-spec.json> --target <target-dir> [--dry-run] [--skip-embed]');
+  console.error('Usage: node apply-overlay.mjs --spec <bot-spec.json> --target <target-dir> [--wire] [--dry-run] [--skip-embed]');
   process.exit(2);
 }
 
@@ -46,15 +48,27 @@ if (!opts['skip-embed']) {
   });
 }
 
+let wiring = null;
+if (opts.wire) {
+  wiring = wireOpenMausBot(opts.target, { dryRun });
+  if (!wiring.ok) {
+    console.error(JSON.stringify({ ok: false, overlayFiles: overlay.fileCount, wiring }, null, 2));
+    process.exit(1);
+  }
+}
+
 console.log(
   JSON.stringify(
     {
       ok: true,
       dryRun,
+      directRoot: overlay.directRoot,
       brand: checked.normalized.brand.slug,
       mode: checked.normalized.deployment.mode,
+      browserEnabled: checked.normalized.browser.enabled,
       overlayFiles: overlay.fileCount,
-      embeddedSuites: embedded ? embedded.manifest.suiteCount : 0
+      embeddedSuites: embedded ? embedded.manifest.suiteCount : 0,
+      ...(wiring ? { wiredAnchors: `${wiring.wiredCount}/${wiring.totalAnchors}` } : {})
     },
     null,
     2

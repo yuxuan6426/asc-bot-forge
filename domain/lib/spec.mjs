@@ -1,10 +1,11 @@
 /**
  * Declarative bot-spec.json schema validator, policy resolver, and default normalizer
- * for asc-bot-forge (pure Node.js standard library).
+ * for asc-bot-forge v1.1.0 (pure Node.js standard library).
  */
 
 export const UPSTREAM_REPO = 'https://github.com/milind-soni/OpenMausBot';
-export const UPSTREAM_PINNED_COMMIT = '7227e1367a03a0d195e2a06ae027f0f9d688cdca';
+export const UPSTREAM_PINNED_TAG = 'v0.1.209';
+export const UPSTREAM_PINNED_COMMIT = 'f70b5515b59a3ca5763fd8e787954f3815398c68';
 
 export const ALLOWED_RULE_KEYS = new Set([
   'requireOnlineSessionSandbox',
@@ -39,7 +40,7 @@ export const DEFAULT_DOMESTIC_PROVIDERS = [
     id: 'bailian',
     name: '阿里云百炼（DashScope）',
     category: 'domestic',
-    badge: '官方平台',
+    badge: '国内官方',
     monogram: '百',
     accentClass: 'bg-orange-500/12 text-orange-600 dark:text-orange-400',
     defaultUrl: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
@@ -51,19 +52,19 @@ export const DEFAULT_DOMESTIC_PROVIDERS = [
     id: 'siliconflow',
     name: '硅基流动（SiliconFlow）',
     category: 'aggregator',
-    badge: '聚合算力',
+    badge: '聚合平台',
     monogram: '硅',
     accentClass: 'bg-violet-500/12 text-violet-600 dark:text-violet-400',
     defaultUrl: 'https://api.siliconflow.cn/v1',
     matchHosts: ['api.siliconflow.cn', 'api.siliconflow.com'],
     sampleModels: 'Pro/deepseek-ai/DeepSeek-V3, Qwen/Qwen2.5-72B-Instruct',
-    hint: '硅基流动开放接口（api.siliconflow.cn），支持在线拉取全量模型 ID'
+    hint: '硅基流动开放接口（api.siliconflow.cn），支持在线拉取模型 ID'
   },
   {
     id: 'deepseek',
     name: 'DeepSeek 开放平台',
     category: 'domestic',
-    badge: '官方平台',
+    badge: '国内官方',
     monogram: 'DS',
     accentClass: 'bg-blue-600/12 text-blue-600 dark:text-blue-400',
     defaultUrl: 'https://api.deepseek.com/v1',
@@ -75,7 +76,7 @@ export const DEFAULT_DOMESTIC_PROVIDERS = [
     id: 'zhipu',
     name: '智谱 BigModel（GLM）',
     category: 'domestic',
-    badge: '官方平台',
+    badge: '国内官方',
     monogram: '智',
     accentClass: 'bg-indigo-500/12 text-indigo-600 dark:text-indigo-400',
     defaultUrl: 'https://open.bigmodel.cn/api/paas/v4',
@@ -87,7 +88,7 @@ export const DEFAULT_DOMESTIC_PROVIDERS = [
     id: 'moonshot',
     name: '月之暗面 Kimi（Moonshot）',
     category: 'domestic',
-    badge: '官方平台',
+    badge: '国内官方',
     monogram: 'K',
     accentClass: 'bg-sky-500/12 text-sky-600 dark:text-sky-400',
     defaultUrl: 'https://api.moonshot.cn/v1',
@@ -99,7 +100,7 @@ export const DEFAULT_DOMESTIC_PROVIDERS = [
     id: 'volcengine',
     name: '火山方舟（豆包 Ark）',
     category: 'domestic',
-    badge: '官方平台',
+    badge: '国内官方',
     monogram: '豆',
     accentClass: 'bg-cyan-500/12 text-cyan-600 dark:text-cyan-400',
     defaultUrl: 'https://ark.cn-beijing.volces.com/api/v3',
@@ -111,7 +112,7 @@ export const DEFAULT_DOMESTIC_PROVIDERS = [
     id: 'hunyuan',
     name: '腾讯混元（Hunyuan）',
     category: 'domestic',
-    badge: '官方平台',
+    badge: '国内官方',
     monogram: '混',
     accentClass: 'bg-blue-500/12 text-blue-600 dark:text-blue-400',
     defaultUrl: 'https://api.hunyuan.cloud.tencent.com/v1',
@@ -123,7 +124,7 @@ export const DEFAULT_DOMESTIC_PROVIDERS = [
     id: 'qianfan',
     name: '百度千帆（文心 ERNIE）',
     category: 'domestic',
-    badge: '官方平台',
+    badge: '国内官方',
     monogram: '千',
     accentClass: 'bg-red-500/12 text-red-600 dark:text-red-400',
     defaultUrl: 'https://qianfan.baidubce.com/v2',
@@ -135,7 +136,7 @@ export const DEFAULT_DOMESTIC_PROVIDERS = [
     id: 'minimax',
     name: 'MiniMax 开放平台',
     category: 'domestic',
-    badge: '官方平台',
+    badge: '国内官方',
     monogram: 'M',
     accentClass: 'bg-rose-500/12 text-rose-600 dark:text-rose-400',
     defaultUrl: 'https://api.minimax.chat/v1',
@@ -147,7 +148,7 @@ export const DEFAULT_DOMESTIC_PROVIDERS = [
     id: 'stepfun',
     name: '阶跃星辰（StepFun）',
     category: 'domestic',
-    badge: '官方平台',
+    badge: '国内官方',
     monogram: '阶',
     accentClass: 'bg-emerald-500/12 text-emerald-600 dark:text-emerald-400',
     defaultUrl: 'https://api.stepfun.com/v1',
@@ -159,7 +160,7 @@ export const DEFAULT_DOMESTIC_PROVIDERS = [
     id: 'spark',
     name: '讯飞星火（Spark）',
     category: 'domestic',
-    badge: '官方平台',
+    badge: '国内官方',
     monogram: '讯',
     accentClass: 'bg-amber-500/12 text-amber-600 dark:text-amber-400',
     defaultUrl: 'https://spark-api-open.xf-yun.com/v1',
@@ -171,7 +172,7 @@ export const DEFAULT_DOMESTIC_PROVIDERS = [
     id: 'baichuan',
     name: '百川智能（Baichuan）',
     category: 'domestic',
-    badge: '官方平台',
+    badge: '国内官方',
     monogram: '川',
     accentClass: 'bg-teal-500/12 text-teal-600 dark:text-teal-400',
     defaultUrl: 'https://api.baichuan-ai.com/v1',
@@ -180,6 +181,31 @@ export const DEFAULT_DOMESTIC_PROVIDERS = [
     hint: '百川智能官方开放接口'
   }
 ];
+
+export const DEFAULT_BROWSER_CONFIG = {
+  enabled: true,
+  engine: 'agent-browser',
+  surface: 'pane',
+  allowMyChrome: false,
+  personControl: true,
+  idleTimeoutMinutes: 10,
+  egress: {
+    mode: 'allow-all',
+    allowHosts: [],
+    blockHosts: []
+  }
+};
+
+export const DEFAULT_FEATURES = {
+  browser: true,
+  widgets: true,
+  routines: true,
+  memory: true,
+  markdownExport: true,
+  voice: false,
+  swarm: false,
+  hideUpstreamSponsors: true
+};
 
 export function resolvePolicy(rules = {}) {
   const policy = {
@@ -227,16 +253,75 @@ export function validateBotSpec(raw, rules = {}) {
     return { ok: false, errors: ['bot-spec.json must be a JSON object'], policy, normalized: null };
   }
 
+  // Features & built-in browser configuration (defaults follow pragmatic v1.1 pack)
+  const rawFeatures = raw.features || {};
+  const rawBrowser = raw.browser || {};
+  const browserEnabled = rawBrowser.enabled !== undefined
+    ? Boolean(rawBrowser.enabled)
+    : rawFeatures.browser !== undefined
+      ? Boolean(rawFeatures.browser)
+      : DEFAULT_BROWSER_CONFIG.enabled;
+
+  const browserEngine = String(rawBrowser.engine || DEFAULT_BROWSER_CONFIG.engine).trim();
+  if (!['agent-browser', 'chrome'].includes(browserEngine)) {
+    errors.push(`browser.engine must be "agent-browser" or "chrome" (got "${browserEngine}")`);
+  }
+  const browserSurface = String(rawBrowser.surface || DEFAULT_BROWSER_CONFIG.surface).trim();
+  if (!['pane', 'stream'].includes(browserSurface)) {
+    errors.push(`browser.surface must be "pane" or "stream" (got "${browserSurface}")`);
+  }
+  const idleTimeoutMinutes = rawBrowser.idleTimeoutMinutes !== undefined
+    ? Number(rawBrowser.idleTimeoutMinutes)
+    : DEFAULT_BROWSER_CONFIG.idleTimeoutMinutes;
+  if (!Number.isInteger(idleTimeoutMinutes) || idleTimeoutMinutes < 0 || idleTimeoutMinutes > 60) {
+    errors.push('browser.idleTimeoutMinutes must be an integer in 0..60');
+  }
+  const egressMode = String(rawBrowser.egress?.mode || DEFAULT_BROWSER_CONFIG.egress.mode).trim();
+  if (!['allow-all', 'allowlist'].includes(egressMode)) {
+    errors.push(`browser.egress.mode must be "allow-all" or "allowlist" (got "${egressMode}")`);
+  }
+  const browser = {
+    enabled: browserEnabled,
+    engine: browserEngine,
+    surface: browserSurface,
+    allowMyChrome: Boolean(rawBrowser.allowMyChrome ?? DEFAULT_BROWSER_CONFIG.allowMyChrome),
+    personControl: rawBrowser.personControl !== false,
+    idleTimeoutMinutes,
+    egress: {
+      mode: egressMode,
+      allowHosts: Array.isArray(rawBrowser.egress?.allowHosts) ? rawBrowser.egress.allowHosts.map(String) : [],
+      blockHosts: Array.isArray(rawBrowser.egress?.blockHosts) ? rawBrowser.egress.blockHosts.map(String) : []
+    }
+  };
+
+  const features = {
+    browser: browserEnabled,
+    widgets: rawFeatures.widgets !== undefined ? Boolean(rawFeatures.widgets) : DEFAULT_FEATURES.widgets,
+    routines: rawFeatures.routines !== undefined ? Boolean(rawFeatures.routines) : DEFAULT_FEATURES.routines,
+    memory: rawFeatures.memory !== undefined ? Boolean(rawFeatures.memory) : DEFAULT_FEATURES.memory,
+    markdownExport: rawFeatures.markdownExport !== undefined ? Boolean(rawFeatures.markdownExport) : DEFAULT_FEATURES.markdownExport,
+    voice: rawFeatures.voice !== undefined ? Boolean(rawFeatures.voice) : DEFAULT_FEATURES.voice,
+    swarm: rawFeatures.swarm !== undefined ? Boolean(rawFeatures.swarm) : DEFAULT_FEATURES.swarm,
+    hideUpstreamSponsors: rawFeatures.hideUpstreamSponsors !== false
+  };
+
   const brand = raw.brand || {};
   const slug = String(brand.slug || '').trim();
   const displayName = String(brand.displayName || '').trim();
   const version = String(brand.version || '1.0.0').trim();
-  const tagline = String(brand.tagline || '智能多角色协作工作台').trim();
+  const tagline = String(brand.tagline || '多角色协作工作台').trim();
   const prefix = String(brand.envPrefix || slug.replace(/[^a-z0-9]/gi, '_').toUpperCase() || 'BOT').trim();
   const theme = String(brand.theme || 'linen').trim();
+  const defaultPages = [
+    'ai',
+    ...(browser.enabled ? ['desktops'] : []),
+    ...(features.voice ? ['voice'] : []),
+    'appearance',
+    'app'
+  ];
   const allowedSettingsPages = Array.isArray(brand.allowedSettingsPages) && brand.allowedSettingsPages.length
-    ? brand.allowedSettingsPages.map(String)
-    : ['ai', 'appearance', 'app'];
+    ? [...new Set([...brand.allowedSettingsPages.map(String), ...(browser.enabled && !brand.allowedSettingsPages.includes('desktops') ? ['desktops'] : [])])]
+    : defaultPages;
 
   if (!SLUG_RE.test(slug)) errors.push('brand.slug must be lowercase kebab-case (1-64 chars)');
   if (!displayName) errors.push('brand.displayName is required');
@@ -244,6 +329,7 @@ export function validateBotSpec(raw, rules = {}) {
 
   const upstream = {
     repository: String(raw.upstream?.repository || UPSTREAM_REPO).trim(),
+    tag: String(raw.upstream?.tag || UPSTREAM_PINNED_TAG).trim(),
     commit: String(raw.upstream?.commit || UPSTREAM_PINNED_COMMIT).trim(),
     license: 'Apache-2.0'
   };
@@ -284,7 +370,7 @@ export function validateBotSpec(raw, rules = {}) {
     errors.push(`Unknown provider preset(s): ${unknownPresets.join(', ')}`);
   }
   if (policy.requireDomesticProviders && !enabledPresets.some(id => id !== 'local')) {
-    errors.push('Active policy requires at least one domestic official provider preset alongside local');
+    errors.push('Active policy requires at least one domestic provider preset alongside local');
   }
   const customProviders = Array.isArray(providersCfg.custom) ? providersCfg.custom : [];
   for (const cp of customProviders) {
@@ -413,13 +499,13 @@ export function validateBotSpec(raw, rules = {}) {
         skills: Array.isArray(r?.skills) ? r.skills.map(String) : []
       }))
     : [
-        { id: 'chief', name: `${displayName || '系统'}统筹官`, summary: '任务拆解、工具编排与跨角色汇总', primary: true, skills: ascSuites.map(s => s.name) }
+        { id: 'chief', name: `${displayName || '团队'}统筹官`, summary: '任务拆解、工具编排与跨角色汇总', primary: true, skills: ascSuites.map(s => s.name) }
       ];
 
   // Toolchain UI label overrides
   const toolchain = {
-    panelTitle: String(raw.toolchain?.panelTitle || `${displayName || '专业'}工具链执行流`).trim(),
-    collapsedPrefix: String(raw.toolchain?.collapsedPrefix || '本次工具链').trim(),
+    panelTitle: String(raw.toolchain?.panelTitle || `${displayName || '工作台'}工具链步骤`).trim(),
+    collapsedPrefix: String(raw.toolchain?.collapsedPrefix || '本次工具调用').trim(),
     forbidCopyPatterns: Array.isArray(raw.toolchain?.forbidCopyPatterns) && raw.toolchain.forbidCopyPatterns.length
       ? raw.toolchain.forbidCopyPatterns.map(String)
       : ['烹饪中', 'Skill Burger', '正在琢磨', 'OpenMausBot', 'MausBot'],
@@ -445,6 +531,8 @@ export function validateBotSpec(raw, rules = {}) {
         maxSessionIdleHours: Number.isInteger(onlineCfg.maxSessionIdleHours) ? onlineCfg.maxSessionIdleHours : 24
       }
     },
+    browser,
+    features,
     providers: {
       presets: enabledPresets.map(id => presetMap.get(id)).filter(Boolean),
       custom: customProviders,
@@ -453,7 +541,7 @@ export function validateBotSpec(raw, rules = {}) {
     ascSuites,
     connectors,
     team: {
-      roomName: String(raw.team?.roomName || `${displayName || '工作台'}实验室`).trim(),
+      roomName: String(raw.team?.roomName || `${displayName || '工作台'}协作间`).trim(),
       roles
     },
     toolchain
@@ -462,20 +550,21 @@ export function validateBotSpec(raw, rules = {}) {
   return { ok: errors.length === 0, errors, policy, normalized };
 }
 
-export function createStarterSpec({ slug = 'my-asc-bot', displayName = '星枢智脑', mode = 'hybrid' } = {}) {
+export function createStarterSpec({ slug = 'my-team-bot', displayName = '团队助手', mode = 'hybrid' } = {}) {
   return {
     schemaVersion: 'asc-bot-forge.spec.v1',
     brand: {
       slug,
       displayName,
-      version: '1.0.0',
-      tagline: '国产算力与 ASC 技能双端协同工作台',
+      version: '1.1.0',
+      tagline: '本地与国内模型、内置浏览器与 ASC 技能双端工作台',
       envPrefix: slug.replace(/[^a-z0-9]/gi, '_').toUpperCase(),
       theme: 'linen',
-      allowedSettingsPages: ['ai', 'appearance', 'app']
+      allowedSettingsPages: ['ai', 'desktops', 'appearance', 'app']
     },
     upstream: {
       repository: UPSTREAM_REPO,
+      tag: UPSTREAM_PINNED_TAG,
       commit: UPSTREAM_PINNED_COMMIT
     },
     deployment: {
@@ -491,6 +580,8 @@ export function createStarterSpec({ slug = 'my-asc-bot', displayName = '星枢�
         maxSessionIdleHours: 24
       }
     },
+    browser: structuredClone(DEFAULT_BROWSER_CONFIG),
+    features: structuredClone(DEFAULT_FEATURES),
     providers: {
       presets: DEFAULT_DOMESTIC_PROVIDERS.map(p => p.id),
       custom: [],
@@ -511,7 +602,7 @@ export function createStarterSpec({ slug = 'my-asc-bot', displayName = '星枢�
         kind: 'native-api',
         title: '外部业务数据接口',
         sectionTitle: '外部数据源直连',
-        description: '示例声明式第三方 API 连接器：自动在设置页生成脱敏凭据卡与连通验真按钮，并向 MCP 暴露只读工具。',
+        description: '声明式第三方 API 连接器：自动在设置页生成脱敏凭据卡与连通测试按钮，并向 MCP 暴露只读工具。',
         docsHint: '前往对应开放平台控制台获取 API Token',
         baseUrl: 'https://api.example.com/v1',
         allowCustomGateway: true,
@@ -531,30 +622,30 @@ export function createStarterSpec({ slug = 'my-asc-bot', displayName = '星枢�
       }
     ],
     team: {
-      roomName: `${displayName}协同实验室`,
+      roomName: `${displayName}协作间`,
       roles: [
         {
           id: 'chief',
           name: `${displayName}统筹官`,
-          summary: '负责任务拆解、工具调度与结果复核汇总',
+          summary: '负责任务拆解、浏览器与工具调度及结果汇总',
           primary: true,
           skills: ['example-skill']
         },
         {
           id: 'specialist',
           name: '领域执行专家',
-          summary: '专注调用内嵌 ASC 技能包完成确定性计算与产物生成',
+          summary: '调用内嵌 ASC 技能包完成确定性计算与文件产物输出',
           skills: ['example-skill']
         }
       ]
     },
     toolchain: {
-      panelTitle: `${displayName}专业工具链执行流`,
-      collapsedPrefix: '本次工具链',
+      panelTitle: `${displayName}工具链步骤`,
+      collapsedPrefix: '本次工具调用',
       forbidCopyPatterns: ['烹饪中', 'Skill Burger', '正在琢磨', 'OpenMausBot', 'MausBot'],
       toolLabels: {
         workspace_info: '检视工作区与运行环境',
-        run_asc_skill: '执行内嵌 ASC 技能套件'
+        run_asc_skill: '调用内嵌 ASC 技能套件'
       }
     }
   };

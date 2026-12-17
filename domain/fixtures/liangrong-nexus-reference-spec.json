@@ -7,11 +7,28 @@
     "tagline": "量子金融智能决策与天衍-287 真机审计工作台",
     "envPrefix": "QF",
     "theme": "linen",
-    "allowedSettingsPages": ["ai", "appearance", "app"]
+    "allowedSettingsPages": ["ai", "desktops", "appearance", "app"]
   },
   "upstream": {
     "repository": "https://github.com/milind-soni/OpenMausBot",
-    "commit": "7227e1367a03a0d195e2a06ae027f0f9d688cdca"
+    "commit": "f70b5515b59a3ca5763fd8e787954f3815398c68"
+  },
+  "browser": {
+    "enabled": true,
+    "engine": "agent-browser",
+    "interactivePane": true,
+    "personControl": true,
+    "allowMyChrome": false,
+    "egressPolicy": "open"
+  },
+  "features": {
+    "widgets": true,
+    "routines": true,
+    "memory": true,
+    "markdownExport": true,
+    "hideUpstreamSponsors": true,
+    "voice": false,
+    "swarm": false
   },
   "deployment": {
     "mode": "hybrid",
@@ -168,7 +185,9 @@
     "toolLabels": {
       "workspace_info": "检视工作区与算力环境",
       "tianyan_cloud": "直连天衍量子云 · 探测在线算力",
-      "tushare_data": "直连 Tushare Pro 行情数据源"
+      "tushare_data": "直连 Tushare Pro 行情数据源",
+      "agent_browser_open": "内置浏览器 · 打开目标页面",
+      "agent_browser_snapshot": "内置浏览器 · 采集页面结构与快照"
     }
   }
 }
