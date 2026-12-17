@@ -1,9 +1,9 @@
 # asc-bot-forge
 
-> ASC 2.0 suite (Apache-2.0, Node.js >= 24, zero npm dependencies) for building localized Web and Windows Desktop multi-agent bots from upstream `milind-soni/OpenMausBot` (pinned baseline `7227e1367a03a0d195e2a06ae027f0f9d688cdca`).
+> ASC 2.0 suite v1.1.0 (Apache-2.0, Node.js >= 24, zero npm dependencies) for building localized Web and Windows Desktop multi-agent bots from upstream `milind-soni/OpenMausBot` (`v0.1.209`, commit `f70b5515b59a3ca5763fd8e787954f3815398c68`).
 
 ## Machine Context Files
-- Full single-fetch spec (schema + 5-anchor wiring + CLI + rules): https://yuxuan6426.github.io/asc-bot-forge/llms-full.txt
+- Full single-fetch spec (schema + automated 6-file/13-anchor wirer + browser policy + CLI): https://yuxuan6426.github.io/asc-bot-forge/llms-full.txt
 - Repository: https://github.com/yuxuan6426/asc-bot-forge
 - Human docs: https://yuxuan6426.github.io/asc-bot-forge/
 - Reference production implementation (LiangRong Nexus): https://github.com/yuxuan6426/liangrong-nexus
@@ -11,7 +11,7 @@
 ## Requirements
 - `node >= 24`
 - `git`
-- Permanent install root (do NOT install in `/tmp` or ephemeral directories):
+- Permanent install root (do NOT install in `/tmp`):
   - Windows: `D:\ASC\suites\asc-bot-forge`
   - macOS / Linux: `~/asc-bot-forge`
 
@@ -20,20 +20,22 @@
 # 1. Clone to permanent root
 git clone https://github.com/yuxuan6426/asc-bot-forge.git <SUITE_DIR>
 
-# 2. Initialize runtime state and verify suite self-tests (must exit 0, JSON ok:true)
+# 2. Initialize runtime state and run all 9 built-in self-tests (must exit 0, ok:true)
 node <SUITE_DIR>/asc.mjs pulse
 node <SUITE_DIR>/asc.mjs audit
 
 # 3. Generate declarative bot spec (mode: hybrid | local-desktop | online-web)
 node <SUITE_DIR>/domain/init-spec.mjs --out bot-spec.json --slug <slug> --name "<displayName>" --mode <mode>
 
-# 4. Synthesize overlay modules and embed declared ASC suites into target OpenMausBot repo
-node <SUITE_DIR>/domain/apply-overlay.mjs --spec bot-spec.json --target <TARGET_REPO>
+# 4. Generate 22 overlay modules, embed ASC suites, and auto-wire all 13 OpenMausBot v0.1.209 anchors
+node <SUITE_DIR>/domain/apply-overlay.mjs --spec bot-spec.json --target <TARGET_REPO> --wire
 
-# 5. Wire the 5 minimal OpenMausBot anchors (see llms-full.txt or domain/references/openmausbot-overlay-guide.md)
-
-# 6. Run mandatory 5-check release audit (must exit 0, errors: [])
+# 5. Verify wiring & run 6-check release audit (must exit 0, errors: [])
+node <SUITE_DIR>/domain/wire-openmausbot.mjs --target <TARGET_REPO> --verify
 node <SUITE_DIR>/domain/audit-bot.mjs --target <TARGET_REPO> --spec bot-spec.json
+
+# 6. Build & scan release bundles (must exit 0)
+cd <TARGET_REPO> && pnpm install --frozen-lockfile && pnpm run typecheck && pnpm run build && node scripts/bundle-server.mjs && node scripts/verify-installer-zero-leak.mjs
 ```
 
 ## Optional: Bind as Native Host Skill
@@ -46,7 +48,7 @@ node <SUITE_DIR>/asc.mjs check-host --target <host-skills-root>
 - [SKILL.md](https://raw.githubusercontent.com/yuxuan6426/asc-bot-forge/main/SKILL.md): ASC 2.0 cell entrypoint
 - [GUIDE.md](https://raw.githubusercontent.com/yuxuan6426/asc-bot-forge/main/GUIDE.md): Checkpoint workflow (`plan`, `run`, `status`, `resume`)
 - [domain/guide.md](https://raw.githubusercontent.com/yuxuan6426/asc-bot-forge/main/domain/guide.md): CLI commands and `rules.json` keys
-- [domain/references/bot-spec-schema.md](https://raw.githubusercontent.com/yuxuan6426/asc-bot-forge/main/domain/references/bot-spec-schema.md): `bot-spec.json` v1 contract
-- [domain/references/openmausbot-overlay-guide.md](https://raw.githubusercontent.com/yuxuan6426/asc-bot-forge/main/domain/references/openmausbot-overlay-guide.md): 5-anchor upstream wiring guide
+- [domain/references/bot-spec-schema.md](https://raw.githubusercontent.com/yuxuan6426/asc-bot-forge/main/domain/references/bot-spec-schema.md): `bot-spec.json` v1 contract (`browser` + `features` + `providers` + `connectors`)
+- [domain/references/openmausbot-overlay-guide.md](https://raw.githubusercontent.com/yuxuan6426/asc-bot-forge/main/domain/references/openmausbot-overlay-guide.md): Automated 6-file/13-anchor `v0.1.209` wiring guide
 - [domain/references/online-web-and-windows-release.md](https://raw.githubusercontent.com/yuxuan6426/asc-bot-forge/main/domain/references/online-web-and-windows-release.md): Online sandbox & Windows NSIS checklist
 - [domain/fixtures/liangrong-nexus-reference-spec.json](https://raw.githubusercontent.com/yuxuan6426/asc-bot-forge/main/domain/fixtures/liangrong-nexus-reference-spec.json): Reference production `bot-spec.json`
