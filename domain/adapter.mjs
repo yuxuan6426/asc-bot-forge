@@ -277,6 +277,7 @@ export async function test({ rules }) {
     const wireMock = join(tempRoot, 'v209-mock');
     mkdirSync(join(wireMock, 'scripts'), { recursive: true });
     mkdirSync(join(wireMock, 'server', 'drivers'), { recursive: true });
+    mkdirSync(join(wireMock, 'server', 'host'), { recursive: true });
     mkdirSync(join(wireMock, 'src', 'components', 'settings', 'pages'), { recursive: true });
     mkdirSync(join(wireMock, 'src', 'lib'), { recursive: true });
     writeFileSync(join(wireMock, 'scripts', 'bundle-server.mjs'), 'const ENTRY_POINTS = [\n  "index.ts",\n];\n');
@@ -292,6 +293,10 @@ export async function test({ rules }) {
         'if (Object.keys(custom).length) Object.assign(integrations, chatAppsMcp.turnMounts(custom, bot.toolScope));',
         'if (await dispatchRoutes(ROUTES, { req, res, url, path, method, auth, json, readBody })) return;'
       ].join('\n') + '\n'
+    );
+    writeFileSync(
+      join(wireMock, 'server', 'host', 'browser.ts'),
+      'const egressHost = DESKTOP_MANAGED ? "desktop" : CLOUD_HOME ? "cloud" : "server";\n'
     );
     writeFileSync(
       join(wireMock, 'src', 'components', 'settings', 'settings-index.ts'),
@@ -333,7 +338,7 @@ export async function test({ rules }) {
     );
     const w1 = wireOpenMausBot(wireMock);
     assert.equal(w1.ok, true, 'First wire pass failed: ' + w1.errors.join('; '));
-    assert.equal(w1.totalAnchors, 24, 'Expected 24 anchors across 10 files');
+    assert.equal(w1.totalAnchors, 25, 'Expected 25 anchors across 11 files');
     const w2 = wireOpenMausBot(wireMock);
     assert.equal(w2.ok, true);
     assert.ok(w2.results.every(r => r.status === 'already-wired'), 'Second wire pass must be 100% idempotent');

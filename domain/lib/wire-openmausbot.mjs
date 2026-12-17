@@ -121,6 +121,12 @@ function getAnchors(appRoot) {
       insertBefore: 'if (await handleBotApiRoutes({ req, res, path, method, auth, ownerOrAdmin, dataDir: DATA_DIR, cfg, saveConfig: (patch) => { saveConfig(patch); Object.assign(cfg, loadConfig()); }, persistProviderInstance, store, registry, json, readBody, broadcast })) return;'
     },
     {
+      id: 'browser-egress-local-workstation',
+      file: join(appRoot, 'server', 'host', 'browser.ts'),
+      match: 'const egressHost = DESKTOP_MANAGED ? "desktop" : CLOUD_HOME ? "cloud" : "server";',
+      replaceWith: 'const localWorkstationWeb = !DESKTOP_MANAGED && !CLOUD_HOME && !deps.HOSTED_WORKSPACE && process.env.OMB_DEV_TRUST_LOCAL_BROWSER === "1" && process.env.BOT_ONLINE_SANDBOX !== "1"; const egressHost = DESKTOP_MANAGED || localWorkstationWeb ? "desktop" : CLOUD_HOME ? "cloud" : "server";'
+    },
+    {
       id: 'settings-visible-pages-import',
       file: join(appRoot, 'src', 'components', 'settings', 'settings-index.ts'),
       match: 'import { isSettingsPage } from "./settings-pages";',

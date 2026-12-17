@@ -1689,6 +1689,7 @@ function renderBotToolLabelsTs(spec) {
     agent_browser_check: '核对网页元素状态',
     agent_browser_wait: '等待网页加载完成',
     agent_browser_tabs: '管理浏览器标签页',
+    restart_browser: '重启内置浏览器',
     ...Object.fromEntries(spec.connectors.filter(c => c.kind === 'native-api').map(c => [c.mcpToolName, `调用 ${c.title}`])),
     ...spec.toolchain.toolLabels
   };
@@ -1699,14 +1700,14 @@ export const BOT_TOOLCHAIN_COLLAPSED_PREFIX = ${jsStr(spec.toolchain.collapsedPr
 export const BOT_TOOL_LABELS: Readonly<Record<string, string>> = ${JSON.stringify(customMap, null, 2)} as const;
 
 export function formatBotToolLabel(toolName: string): string {
-  const clean = toolName.replace(/^(?:mcp__[^_]+__|bot_workspace_|browser_)/, "").trim();
+  const clean = toolName.replace(/^(?:mcp__[^_]+__|bot_workspace_|browser[_:])/i, "").trim();
   return BOT_TOOL_LABELS[clean] || BOT_TOOL_LABELS[toolName.trim()] || \`执行工具 · \${clean}\`;
 }
 
 export function describeBotTool(toolName: string, rawInput?: string): { label: string; paramHint?: string } | null {
   const trimmed = toolName.trim();
-  const isKnownDomain = /^(?:mcp__bot_workspace__|bot_workspace_|mcp__browser__|agent_browser_|browser_)/i.test(trimmed);
-  const clean = trimmed.replace(/^(?:mcp__[^_]+__|bot_workspace_|browser_)/i, "").trim();
+  const isKnownDomain = /^(?:mcp__bot_workspace__|bot_workspace_|mcp__browser__|browser[_:]|agent_browser_)/i.test(trimmed);
+  const clean = trimmed.replace(/^(?:mcp__[^_]+__|bot_workspace_|browser[_:])/i, "").trim();
   const mapped = BOT_TOOL_LABELS[trimmed] || BOT_TOOL_LABELS[clean] || BOT_TOOL_LABELS[\`agent_browser_\${clean}\`];
   if (!mapped && !isKnownDomain) return null;
   let paramHint: string | undefined;
@@ -1797,9 +1798,9 @@ export function BotToolchainRun({
             <li key={step.id} className="flex items-center justify-between gap-2">
               <div className="flex min-w-0 items-center gap-2">
                 <span className="font-mono text-[11px] text-slate-400">{String(i + 1).padStart(2, "0")}</span>
-                <span className="truncate font-medium text-slate-800">{steps ? formatBotToolLabel(step.toolName) : step.toolName}</span>
+                <span className="shrink-0 whitespace-nowrap font-medium text-slate-800">{steps ? formatBotToolLabel(step.toolName) : step.toolName}</span>
                 {step.targetChip && (
-                  <span className="truncate rounded bg-white px-1.5 py-0.5 font-mono text-[10.5px] text-slate-600 ring-1 ring-slate-200">
+                  <span className="min-w-0 truncate rounded bg-white px-1.5 py-0.5 font-mono text-[10.5px] text-slate-600 ring-1 ring-slate-200">
                     {step.targetChip}
                   </span>
                 )}
