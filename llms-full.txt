@@ -1,6 +1,6 @@
-# asc-bot-forge v1.1.0 — Full Machine Context (`llms-full.txt`)
+# asc-bot-forge v1.1.1 — Full Machine Context (`llms-full.txt`)
 
-- Suite: `asc-bot-forge` v1.1.0 (ASC 2.0, `Apache-2.0`)
+- Suite: `asc-bot-forge` v1.1.1 (ASC 2.0, `Apache-2.0`)
 - Runtime: `Node.js >= 24`, zero external npm dependencies
 - Upstream baseline: `https://github.com/milind-soni/OpenMausBot` @ `v0.1.209` (`f70b5515b59a3ca5763fd8e787954f3815398c68`)
 - Repo: `https://github.com/yuxuan6426/asc-bot-forge`
@@ -37,13 +37,13 @@ Expected exit condition:
 
 ---
 
-## 3. `bot-spec.json` Schema (v1 / v1.1.0)
+## 3. `bot-spec.json` Schema (v1 / v1.1.1)
 
 Top-level keys:
 - `brand`: `{ slug, displayName, version, tagline, envPrefix, theme ("linen"), allowedSettingsPages (default ["ai","desktops","appearance","app"] when browser.enabled) }`
 - `upstream`: `{ repository, tag ("v0.1.209"), commit ("f70b5515b59a3ca5763fd8e787954f3815398c68") }`
 - `deployment`: `{ mode ("hybrid"|"local-desktop"|"online-web"), port (8799), windowsInstaller (true), online: { sessionSandbox (true), tenantHeader ("X-Bot-Tenant-Id"), publicUrl } }`
-- `browser`: `{ enabled (true), engine ("agent-browser"|"chrome"), surface ("pane"|"stream"), allowMyChrome (false), personControl (true), idleTimeoutMinutes (10), egress: { mode ("allow-all"|"allowlist"), allowHosts: [], blockHosts: [] } }`
+- `browser`: `{ enabled (true), engine ("chrome"|"agent-browser", default "chrome" native CDP using system Chrome), surface ("pane"|"stream", default "pane"), allowMyChrome (false), personControl (true), idleTimeoutMinutes (10), egress: { mode ("allow-all"|"allowlist"), allowHosts: [], blockHosts: [] } }`
 - `features`: `{ browser (true), widgets (true), routines (true), memory (true), markdownExport (true), voice (false), swarm (false), hideUpstreamSponsors (true) }`
 - `providers`: `{ presets: string[], allowCustomOpenAiCompat: boolean, custom?: [] }`
   - Built-in `1+12` preset IDs: `local`, `bailian`, `siliconflow`, `deepseek`, `zhipu`, `moonshot`, `volcengine`, `hunyuan`, `qianfan`, `minimax`, `stepfun`, `spark`, `baichuan`.
@@ -63,14 +63,18 @@ Top-level keys:
 
 ---
 
-## 5. Automated 6-File / 13-Anchor Wiring (`wire-openmausbot.mjs`)
+## 5. Automated 10-File / 22-Anchor Wiring (`wire-openmausbot.mjs`)
 
 1. `scripts/bundle-server.mjs`: adds `"bot-workspace-mcp.ts"` to `ENTRY_POINTS` -> emits `dist-server/bot-workspace-mcp.js`.
 2. `server/drivers/chat-mcp-tools.ts`: waits synchronously for `bot_workspace` before turn 1 + auto-approves its confined tools (`ask: false`).
-3. `server/index.ts`: seeds `brand.json` & `browserEngine` defaults via `applyBotStartupDefaults()`, mounts per-turn `bot_workspace` + tenant ID via `attachBotTurnIntegrations()`, and registers `/api/bot/*` HTTP routes via `handleBotApiRoutes()`.
-4. `src/components/settings/settings-index.ts`: filters `visiblePages` using `BOT_ALLOWED_SETTINGS_PAGES`.
+3. `server/index.ts`: seeds `brand.json` & `browserEngine` (`chrome` + `pane`) defaults via `applyBotStartupDefaults()`, mounts per-turn `bot_workspace` + tenant ID via `attachBotTurnIntegrations()`, and registers `/api/bot/*` HTTP routes via `handleBotApiRoutes({ ..., auth, ownerOrAdmin })` with HTTP 403 admin guard on all mutating/probe endpoints.
+4. `src/components/settings/settings-index.ts`: filters `visiblePages` using `BOT_ALLOWED_SETTINGS_PAGES` (exposing `desktops` in Simple product mode and clearing its `needsAdvanced` flag).
 5. `src/components/settings/pages/AiPage.tsx`: renders `<BotConnectorsPanel />` and `<BotModelProviders />` in product mode.
-6. `src/components/AdplugOffer.tsx`: returns `null` when `BOT_HIDE_SPONSORS` is true.
+6. `src/components/settings/pages/DesktopsPage.tsx`: renders only the clean Built-in Browser settings card in product mode (hides Cloud/Docker/VM clutter).
+7. `src/components/ChatView.tsx`: renders `<BotToolchainRun />` for domain & browser tool call groups in product mode.
+8. `src/lib/live-activity.ts`: translates live domain & `agent_browser_*` tool names via `describeBotTool()`.
+9. `src/lib/tool-step-label.ts`: translates collapsed step labels via `describeBotTool()`.
+10. `src/components/AdplugOffer.tsx`: returns `null` when `BOT_HIDE_SPONSORS` is true.
 
 ---
 
