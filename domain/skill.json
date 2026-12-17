@@ -1,0 +1,28 @@
+{
+  "name": "asc-bot-forge",
+  "description": "Forge clean, Chinese-localized Web & Windows Desktop multi-agent bots from OpenMausBot with a 13-platform local/domestic LLM matrix, dual-mode ASC suite embedding (link/vendor), declarative third-party API/MCP connector SDK, expandable domain toolchain UI, online multi-session sandbox isolation, and zero-leak release auditing.",
+  "files": [
+    "lib/spec.mjs",
+    "lib/render-overlay.mjs",
+    "lib/embed-asc.mjs",
+    "lib/audit-bot.mjs",
+    "init-spec.mjs",
+    "apply-overlay.mjs",
+    "embed-asc.mjs",
+    "audit-bot.mjs",
+    "references/bot-spec-schema.md",
+    "references/openmausbot-overlay-guide.md",
+    "references/online-web-and-windows-release.md",
+    "references/best-practice-liangrong-nexus.md",
+    "okf/mcp-sync-mount-and-parity.md",
+    "okf/domestic-providers-and-ui-pruning.md",
+    "okf/connector-sdk-and-zero-leak-packaging.md",
+    "fixtures/sample-bot-spec.json",
+    "fixtures/sample-online-spec.json",
+    "fixtures/liangrong-nexus-reference-spec.json",
+    "fixtures/sample-asc-suite/SKILL.md",
+    "fixtures/sample-asc-suite/GUIDE.md",
+    "fixtures/sample-asc-suite/asc.mjs",
+    "fixtures/sample-asc-suite/domain/skill.json"
+  ]
+}

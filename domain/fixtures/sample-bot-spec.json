@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "asc-bot-forge.spec.v1",
+  "brand": {
+    "slug": "demo-local-bot",
+    "displayName": "演示智枢",
+    "version": "1.0.0",
+    "tagline": "本地与 Windows 桌面双端 ASC 协同工作台",
+    "envPrefix": "DEMO_BOT",
+    "theme": "linen",
+    "allowedSettingsPages": ["ai", "appearance", "app"]
+  },
+  "upstream": {
+    "repository": "https://github.com/milind-soni/OpenMausBot",
+    "commit": "7227e1367a03a0d195e2a06ae027f0f9d688cdca"
+  },
+  "deployment": {
+    "mode": "local-desktop",
+    "port": 8799,
+    "windowsInstaller": true
+  },
+  "providers": {
+    "presets": [
+      "local",
+      "bailian",
+      "siliconflow",
+      "deepseek",
+      "zhipu",
+      "moonshot",
+      "volcengine",
+      "hunyuan",
+      "qianfan",
+      "minimax",
+      "stepfun",
+      "spark",
+      "baichuan"
+    ],
+    "allowCustomOpenAiCompat": true
+  },
+  "ascSuites": [
+    {
+      "name": "demo-suite",
+      "mode": "vendor",
+      "sourcePath": "./sample-asc-suite",
+      "summary": "演示内嵌 ASC 2.0 套件",
+      "entrypoint": "asc.mjs"
+    }
+  ],
+  "connectors": [
+    {
+      "id": "demo-api",
+      "kind": "native-api",
+      "title": "演示外部数据接口",
+      "sectionTitle": "外部数据源",
+      "docsHint": "填入测试平台 Token 并点击测试连通",
+      "baseUrl": "https://api.example.com/v1",
+      "allowCustomGateway": true,
+      "credential": {
+        "envKey": "DEMO_EXTERNAL_TOKEN",
+        "label": "外部数据 Token",
+        "authType": "bearer"
+      },
+      "probe": {
+        "method": "GET",
+        "path": "/ping",
+        "successLabel": "连接成功 · 接口鉴权有效"
+      },
+      "mcpToolName": "connector_demo_api",
+      "mcpToolDescription": "只读查询演示外部数据接口"
+    },
+    {
+      "id": "ext-search-mcp",
+      "kind": "external-mcp",
+      "title": "外部搜索 MCP",
+      "transport": "stdio",
+      "command": "node",
+      "args": ["connectors/search/index.mjs"],
+      "envKeys": ["SEARCH_MCP_KEY"],
+      "timeoutSec": 45
+    }
+  ],
+  "team": {
+    "roomName": "演示协同实验室",
+    "roles": [
+      { "id": "chief", "name": "统筹官", "summary": "负责调度与汇总", "primary": true, "skills": ["demo-suite"] },
+      { "id": "runner", "name": "执行专家", "summary": "负责运行内嵌 ASC 套件", "skills": ["demo-suite"] }
+    ]
+  },
+  "toolchain": {
+    "panelTitle": "演示专业工具链执行流",
+    "collapsedPrefix": "本次工具链",
+    "forbidCopyPatterns": ["烹饪中", "Skill Burger", "正在琢磨", "OpenMausBot", "MausBot"]
+  }
+}

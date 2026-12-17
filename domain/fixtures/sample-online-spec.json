@@ -1,0 +1,52 @@
+{
+  "schemaVersion": "asc-bot-forge.spec.v1",
+  "brand": {
+    "slug": "demo-online-bot",
+    "displayName": "云枢在线工作台",
+    "version": "1.0.0",
+    "tagline": "多会话沙箱隔离在线 ASC 智能体平台",
+    "envPrefix": "CLOUD_BOT",
+    "theme": "linen",
+    "allowedSettingsPages": ["ai", "appearance", "app"]
+  },
+  "upstream": {
+    "repository": "https://github.com/milind-soni/OpenMausBot",
+    "commit": "7227e1367a03a0d195e2a06ae027f0f9d688cdca"
+  },
+  "deployment": {
+    "mode": "online-web",
+    "port": 8800,
+    "windowsInstaller": false,
+    "online": {
+      "sessionSandbox": true,
+      "requireAuthToken": true,
+      "publicUrl": "https://bot.example.com",
+      "tenantHeader": "X-Bot-Tenant-Id",
+      "maxSessionIdleHours": 24
+    }
+  },
+  "providers": {
+    "presets": ["local", "bailian", "siliconflow", "deepseek", "zhipu"],
+    "allowCustomOpenAiCompat": true
+  },
+  "ascSuites": [
+    {
+      "name": "demo-suite",
+      "mode": "vendor",
+      "sourcePath": "./sample-asc-suite",
+      "summary": "在线沙箱内嵌 ASC 技能",
+      "entrypoint": "asc.mjs"
+    }
+  ],
+  "connectors": [],
+  "team": {
+    "roomName": "在线协同频道",
+    "roles": [
+      { "id": "chief", "name": "在线统筹官", "summary": "多会话在线编排", "primary": true, "skills": ["demo-suite"] }
+    ]
+  },
+  "toolchain": {
+    "panelTitle": "在线智能工具链执行流",
+    "collapsedPrefix": "本次工具链"
+  }
+}

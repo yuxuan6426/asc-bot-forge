@@ -1,0 +1,174 @@
+{
+  "schemaVersion": "asc-bot-forge.spec.v1",
+  "brand": {
+    "slug": "liangrong-nexus",
+    "displayName": "量融智枢",
+    "version": "2.1.0",
+    "tagline": "量子金融智能决策与天衍-287 真机审计工作台",
+    "envPrefix": "QF",
+    "theme": "linen",
+    "allowedSettingsPages": ["ai", "appearance", "app"]
+  },
+  "upstream": {
+    "repository": "https://github.com/milind-soni/OpenMausBot",
+    "commit": "7227e1367a03a0d195e2a06ae027f0f9d688cdca"
+  },
+  "deployment": {
+    "mode": "hybrid",
+    "port": 8799,
+    "windowsInstaller": true,
+    "appId": "com.liangrong.nexus.desktop",
+    "online": {
+      "sessionSandbox": true,
+      "requireAuthToken": true,
+      "publicUrl": "",
+      "tenantHeader": "X-Bot-Tenant-Id",
+      "maxSessionIdleHours": 24
+    }
+  },
+  "providers": {
+    "presets": [
+      "local",
+      "bailian",
+      "siliconflow",
+      "deepseek",
+      "zhipu",
+      "moonshot",
+      "volcengine",
+      "hunyuan",
+      "qianfan",
+      "minimax",
+      "stepfun",
+      "spark",
+      "baichuan"
+    ],
+    "allowCustomOpenAiCompat": true
+  },
+  "ascSuites": [
+    {
+      "name": "qf-data-panel-curator",
+      "mode": "vendor",
+      "sourcePath": "./sample-asc-suite",
+      "summary": "多资产行情面板清洗与对齐",
+      "entrypoint": "asc.mjs"
+    },
+    {
+      "name": "qf-risk-graph-estimator",
+      "mode": "vendor",
+      "sourcePath": "./sample-asc-suite",
+      "summary": "Ledoit-Wolf 收缩协方差与有向风险溢出图",
+      "entrypoint": "asc.mjs"
+    },
+    {
+      "name": "qf-qubo-ising-bridge",
+      "mode": "vendor",
+      "sourcePath": "./sample-asc-suite",
+      "summary": "QUBO-Ising 双精度代数映射（4.16e-17 恒等误差）",
+      "entrypoint": "asc.mjs"
+    },
+    {
+      "name": "qf-qaoa-qas-compiler",
+      "mode": "vendor",
+      "sourcePath": "./sample-asc-suite",
+      "summary": "固定基数 XY-QAOA 零 SWAP 拓扑编译",
+      "entrypoint": "asc.mjs"
+    },
+    {
+      "name": "qf-hardware-receipt-auditor",
+      "mode": "vendor",
+      "sourcePath": "./sample-asc-suite",
+      "summary": "天衍-287 真机 1,000 线路配对回执统计审计",
+      "entrypoint": "asc.mjs"
+    }
+  ],
+  "connectors": [
+    {
+      "id": "tianyan-quantum-cloud",
+      "kind": "native-api",
+      "title": "天衍连接密钥",
+      "sectionTitle": "中电信量子云平台",
+      "description": "直连中国电信天衍超导量子计算云平台，支持在线探测 13 台量子计算设备状态与只读实验查询。",
+      "docsHint": "前往天衍量子计算云平台（qc.zdxlz.com）个人中心获取",
+      "baseUrl": "https://qc.zdxlz.com",
+      "allowCustomGateway": false,
+      "credential": {
+        "envKey": "TIANYAN_CONNECTION_KEY",
+        "label": "天衍连接密钥",
+        "placeholder": "输入新密钥以更新",
+        "authType": "bearer"
+      },
+      "probe": {
+        "method": "GET",
+        "path": "/api/machines",
+        "successLabel": "连接成功 · 天衍量子云算力在线"
+      },
+      "mcpToolName": "tianyan_cloud",
+      "mcpToolDescription": "只读探测中电信天衍量子云在线机台、配置与历史实验状态"
+    },
+    {
+      "id": "tushare-pro",
+      "kind": "native-api",
+      "title": "Tushare Pro Token",
+      "sectionTitle": "金融行情数据源",
+      "description": "直连 Tushare Pro 接口（支持自定义代理网关），拉取 A 股/指数日线并落盘对齐收益率面板 CSV。",
+      "docsHint": "前往 Tushare Pro（tushare.pro）个人中心接口 TOKEN 获取",
+      "baseUrl": "https://api.tushare.pro",
+      "allowCustomGateway": true,
+      "credential": {
+        "envKey": "TUSHARE_TOKEN",
+        "label": "Tushare Pro Token",
+        "placeholder": "输入新 Token 以更新",
+        "authType": "body-token",
+        "bodyField": "token"
+      },
+      "probe": {
+        "method": "POST",
+        "path": "/",
+        "body": { "api_name": "trade_cal", "params": { "exchange": "SSE", "limit": 3 } },
+        "successLabel": "连接成功 · Tushare Pro 鉴权有效"
+      },
+      "mcpToolName": "tushare_data",
+      "mcpToolDescription": "只读拉取 Tushare Pro 交易日历、行情数据并导出标准面板"
+    }
+  ],
+  "team": {
+    "roomName": "量融智枢实验室",
+    "roles": [
+      {
+        "id": "qf-chief",
+        "name": "量融统筹官",
+        "summary": "统筹金融建模、量子编译与统计审计多步骤协同",
+        "primary": true,
+        "skills": ["qf-data-panel-curator", "qf-risk-graph-estimator", "qf-qubo-ising-bridge", "qf-qaoa-qas-compiler", "qf-hardware-receipt-auditor"]
+      },
+      {
+        "id": "qf-quant-risk",
+        "name": "量化风控师",
+        "summary": "负责行情清洗、收缩协方差与有向风险溢出图建模",
+        "skills": ["qf-data-panel-curator", "qf-risk-graph-estimator"]
+      },
+      {
+        "id": "qf-quantum-architect",
+        "name": "量子编译专家",
+        "summary": "负责 QUBO-Ising 精确映射与 XY-QAOA 零 SWAP 编译",
+        "skills": ["qf-qubo-ising-bridge", "qf-qaoa-qas-compiler"]
+      },
+      {
+        "id": "qf-audit-reproducer",
+        "name": "实验审计官",
+        "summary": "负责天衍-287 真机回执对账、Holm 检验与零 Token 复现",
+        "skills": ["qf-hardware-receipt-auditor"]
+      }
+    ]
+  },
+  "toolchain": {
+    "panelTitle": "量子金融工具链执行流",
+    "collapsedPrefix": "本次工具链",
+    "forbidCopyPatterns": ["烹饪中", "Skill Burger", "正在琢磨", "OpenMausBot", "MausBot"],
+    "toolLabels": {
+      "workspace_info": "检视工作区与算力环境",
+      "tianyan_cloud": "直连天衍量子云 · 探测在线算力",
+      "tushare_data": "直连 Tushare Pro 行情数据源"
+    }
+  }
+}
