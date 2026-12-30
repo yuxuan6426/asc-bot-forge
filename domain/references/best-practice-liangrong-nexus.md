@@ -31,11 +31,11 @@
 
 ```powershell
 # 1. 复制量融智枢参考配置作为起点
-Copy-Item D:\ASC\suites\asc-bot-forge\domain\fixtures\liangrong-nexus-reference-spec.json .\my-bot-spec.json
+Copy-Item <asc-bot-forge>\domain\fixtures\liangrong-nexus-reference-spec.json .\my-bot-spec.json
 
 # 2. 按目标业务修改 brand / browser / ascSuites / connectors / team，再生成 Overlay 并自动接线
-node D:\ASC\suites\asc-bot-forge\domain\apply-overlay.mjs --spec .\my-bot-spec.json --target D:\my-domain-bot --wire
+node <asc-bot-forge>\domain\apply-overlay.mjs --spec .\my-bot-spec.json --target .\my-domain-bot --wire
 
 # 3. 执行发布前 5 项安全与文案检查
-node D:\ASC\suites\asc-bot-forge\domain\audit-bot.mjs --target D:\my-domain-bot --spec .\my-bot-spec.json
+node <asc-bot-forge>\domain\audit-bot.mjs --target .\my-domain-bot --spec .\my-bot-spec.json
 ```

@@ -1,117 +1,108 @@
-# asc-bot-forge
+<p align="center">
+  <img alt="asc-bot-forge — 基于 OpenMausBot 与 ASC 2.0 技能细胞的中文 Web 与 Windows 桌面办公 Bot 锻造套件" src="assets/fig1-asc-bot-forge-architecture.svg" width="100%" />
+</p>
 
-**基于 [`OpenMausBot`](https://github.com/milind-soni/OpenMausBot)（`v0.1.209`，Apache-2.0）与本地 ASC 2.0 技能套件，通过一份 `bot-spec.json` 锻造界面简洁、全中文化、内置「1 个本地模型/路由 + 12 家国内主流模型平台」、原生内置浏览器（含人机接管）与可扩展第三方连接器的 Web Bot（本机 / 局域网 / 多会话在线）及 Windows 独立桌面客户端。**
+<p align="center">
+  <strong>简体中文</strong> · <a href="README.en.md">English</a> · <a href="https://yuxuan6426.github.io/asc-bot-forge/">在线产品页</a> · <a href="domain/guide.md">操作指南</a> · <a href="https://github.com/yuxuan6426/eve-of-rsi">生生 · Eve of RSI (ASC 2.0 v2.2)</a>
+</p>
 
-简体中文 | [English](README.en.md) · [在线产品页](https://yuxuan6426.github.io/asc-bot-forge/) · [llms.txt](https://yuxuan6426.github.io/asc-bot-forge/llms.txt) · [llms-full.txt](https://yuxuan6426.github.io/asc-bot-forge/llms-full.txt) · [使用文档](domain/guide.md) · [Apache-2.0](LICENSE) · [案例：量融智枢](https://github.com/yuxuan6426/liangrong-nexus)
-
----
-
-## 解决什么问题
-
-把面向工程或科研的 ASC 技能套件封装为可分发给普通用户的桌面客户端或在线演示 Web Bot 时，通常会遇到四类重复工作：
-
-- **上游界面冗余与残留文案**：原生客户端包含无关的海外配置入口、未汉化文字以及 `MausBot / 烹饪中 / Skill Burger` 等非产品文案；
-- **Web 与桌面端能力不一致**：上游本地工具依赖 Electron 桌面进程，在浏览器 Web 端直接对话会报错；
-- **模型与第三方接口重复接入**：每接入一家国内模型平台或业务 API（如量子云、金融行情、检索服务），都要重复写凭据保存、脱敏显示与连通测试；
-- **打包泄露与公网目录冲突**：构建 Windows `.exe` 或打包本地技能时容易混入 `.env` / `.local` 文件；多人共用公网 Web 实例时容易互相覆盖工作区文件。
-
-`asc-bot-forge`（`v1.1.1`）使用纯 Node.js 24+ 标准库（零外部 npm 依赖），将上述工程步骤整理为 **声明式 `bot-spec.json` + 22 个完整 Overlay 模块 + 自动幂等接线器 `wire-openmausbot.mjs` + 发布前 6 项安全与打包扫描**：
-
-![asc-bot-forge OpenMausBot 二次开发与 Bot 锻造架构图](assets/fig1-asc-bot-forge-architecture.svg)
+<p align="center">
+  <img alt="ASC 2.0 v2.2" src="https://img.shields.io/badge/Protocol-ASC%202.0%20v2.2-C2410C?style=flat-square" />
+  <img alt="OpenMausBot v0.1.209" src="https://img.shields.io/badge/Base-OpenMausBot%20v0.1.209-1E3A5F?style=flat-square" />
+  <img alt="Node.js 24+ Zero-Dep" src="https://img.shields.io/badge/Node.js-24%2B%20Zero--Dep-0F172A?style=flat-square" />
+  <img alt="Apache-2.0 License" src="https://img.shields.io/badge/License-Apache--2.0-334155?style=flat-square" />
+</p>
 
 ---
 
-## 核心能力
+> **「开发遵循 ASC 2.0，客户裸机安装即用。」**
+>
+> **你在终端里已经把工程/科研技能跑成稳定的 ASC 2.0 细胞，但要把它交付给不会开终端的真实用户时，重复折腾前端汉化、模型配置、浏览器接管、多租户隔离与 Windows 打包零泄露，往往比写业务本身还累。**
 
-- **原生内置浏览器与人机接管** · `app/server/bot-browser-policy.ts` · `app/src/lib/bot-tool-labels.ts`
-  直接复用 OpenMausBot `v0.1.209` 的 `server/browser/` 引擎（全套 `agent_browser_*` 工具、桌面实时交互窗格、人机接管登录/验证码、域名出站策略与空闲自动关闭），通过 `bot-spec.json` 的 `browser` 与 `features` 按需开关，同时自动屏蔽 AdPlug 等海外推广项。
-- **界面精简与 1+12 模型平台矩阵** · `bot-product.ts` · `BotModelProviders.tsx` · `bot-model-providers.ts`
-  自动写入原生 `brand.json` 白标名称，内置 1 套本地模型/路由配置（Ollama / LM Studio / vLLM）+ 12 家国内主流 OpenAI 兼容平台及自定义接口，完整生成前后端 `/api/bot/probe-models` 实时拉取与全角色默认模型同步。
-- **双模 ASC 2.0 套件封装与自动接线** · `domain/embed-asc.mjs` · `domain/wire-openmausbot.mjs`
-  `mode: "link"` 开发期直连本地 ASC 目录，`mode: "vendor"` 独立复制进 `embedded-skills/`（排除 `.git/.local/.env*` 并记录 SHA-256）；附加 `--wire` 自动完成 `v0.1.209` 10 个上游文件的 22 处标记锚点接线（含内置浏览器页、工具链活动流与 `ownerOrAdmin` 管理员鉴权）。
-- **声明式第三方连接器（双源读取）** · `bot-connectors.ts` · `BotConnectorsPanel.tsx` · `bot-api-routes.ts`
-  声明 `native-api` 自动生成设置页脱敏凭据卡与连通测试；保存至 `bot-connector-credentials.json`（`0600`）后，`bot-workspace-mcp.ts` 自动双源读取（UI 优先、环境变量回退）并实时脱敏输出。
-- **双端一致的受限 MCP、在线多会话桥接与打包零泄露扫描** · `bot-workspace-mcp.ts` · `bot-tenant-context.ts` · `verify-installer-zero-leak.mjs`
-  按会话自动注入 `BOT_TENANT_ID` 隔离 `sessions/<tenantId>/workspace/`；构建完成后运行自动生成的 `scripts/verify-installer-zero-leak.mjs` 扫描 `dist/`、`dist-server/` 及 `app.asar` 并输出安装包 SHA-256。
+每次基于上游客户端二次开发行业 Bot，同样的工程苦活总在循环：清理海外界面冗余文案、重写一套套国内大模型与业务 API 凭据卡、修复 Web 端与 Electron 桌面端 MCP 工具不一致，最后打包 `.exe` 还得提心吊胆怕把本机 `.env`、`.local` 或个人路径一起打进安装包。
 
-![受限 stdio MCP 与在线多会话目录隔离架构图](assets/fig2-dual-mode-mcp-sandbox.svg)
+**`asc-bot-forge`（`v1.1.1` · 已升级至 ASC v2.2 内核）** 用纯 Node.js 24+ 零外部依赖，把基于 [`OpenMausBot`](https://github.com/milind-soni/OpenMausBot)（`v0.1.209`，Apache-2.0）锻造中文 Web Bot（本机 / 局域网 / 多会话在线）与独立 Windows 桌面客户端的全流程，收束为 **1 份声明式 `bot-spec.json` + 22 个 Overlay 模块 + 幂等自动接线器 + 发布前 6 项零泄露审计**。
 
----
+## 为什么要用它？你能直接获得的 5 个好处
 
-## 实际应用案例：量融智枢（LiangRong Nexus）
+| 你正在被折磨的问题 | `asc-bot-forge` 怎么解决 | 用了之后带来的实际好处 |
+| :--- | :--- | :--- |
+| **1. 上游客户端满屏海外入口与杂项文案** | 声明 `bot-spec.json` 一键写入白标 `brand.json` 与 22 个全中文化 Overlay，自动屏蔽 AdPlug 等无关模块 | **界面克制专业、全站中文化**：零散改源码变成可复现的声明式生成，升级上游也能重新幂等接线 |
+| **2. 反复接国内大模型与第三方业务接口** | 内置「1 本地路由（Ollama/vLLM）+ 12 国内模型平台」与声明式 `native-api` 连接器（`0600` 凭据存储 + 实时脱敏） | **配置页与连通测试自动生成**：后端双源读取（UI 优先、环境变量回退），业务 MCP 即装即用 |
+| **3. Web 端与桌面端工具能力割裂** | 复用原生 Chrome CDP 内置浏览器（含人机接管登录/验证码）+ 双端一致受限 `stdio` MCP 与 `BOT_TENANT_ID` 会话隔离 | **一套代码通吃桌面与在线**：多人试用公网 Web Bot 互不串目录，桌面版也能平滑接管复杂网页 |
+| **4. 嵌入本地 ASC 技能后容易混入隐私** | `embed-asc.mjs` 支持开发期 `link` 与发版期 `vendor`（剔除 `.git/.local/.env*` 并记录 SHA-256），自带零泄露扫描器 | **打包零泄露硬门禁**：发布前自动扫描 `dist/`、`dist-server/` 与 `app.asar`，阻断密钥与个人路径 |
+| **5. 每次升级内核或换宿主难以复用** | 本身即独立 ASC 2.0 v2.2 细胞仓，支持 `asc.mjs ensure` / `audit` / `contract` / `compact` 全套门禁 | **跨宿主同义锻造**：在 Codex、Antigravity 或 Claude Code 中走同一确定性 CLI 验收交付 |
 
-**量融智枢（LiangRong Nexus）** 是本套件的真实生产参考案例，完整落地了界面精简、1+12 本地与国内模型平台接入、双端一致受限 MCP（9 项工具）、中国电信天衍量子云 / Tushare Pro 脱敏凭据卡与连通测试、展开式工具链 UI 以及经敏感信息检查的 Windows 安装包发布流程：
+## AI-Native 一键接入（复制给任意 Coding Agent）
 
-- **开源仓库（GNU AGPL-3.0）**：https://github.com/yuxuan6426/liangrong-nexus
-- **在线产品页**：https://yuxuan6426.github.io/liangrong-nexus/
-- **Windows 独立安装包（v2.1.0）**：https://github.com/yuxuan6426/liangrong-nexus/releases/tag/v2.1.0
-- **工程复盘与案例包（Agent Letters）**：[阅读全文](https://yuxuan6426.github.io/agent-letters/posts/web-desktop-unified-mcp-toolchain/) · [Case Bundle](https://github.com/yuxuan6426/agent-letters/tree/main/cases/web-desktop-unified-mcp-toolchain)
-- **套件内 1:1 对应文档与参考配置**：[`best-practice-liangrong-nexus.md`](domain/references/best-practice-liangrong-nexus.md) · [`liangrong-nexus-reference-spec.json`](domain/fixtures/liangrong-nexus-reference-spec.json)
+把下面的 Prompt 直接贴给 **Antigravity / Codex / Claude Code / Cursor**，即可自动完成克隆、10 项自带端到端验收与按当前项目锻造 Bot：
 
----
+```text
+请使用 asc-bot-forge（ASC 2.0 v2.2 细胞）帮我基于 OpenMausBot v0.1.209 锻造一个中文化 Web / Windows 桌面办公 Bot。
 
-## 快速开始（开发者 CLI）
+【参考来源】
+- 仓库主页：https://github.com/yuxuan6426/asc-bot-forge
+- 机器完整契约：https://yuxuan6426.github.io/asc-bot-forge/llms-full.txt
+- 操作指南：https://github.com/yuxuan6426/asc-bot-forge/blob/main/domain/guide.md
+- 旗舰参考案例：https://github.com/yuxuan6426/asc-bot-forge/blob/main/domain/references/best-practice-liangrong-nexus.md
 
-前提：Node.js `>= 24` 与 Git。将本仓库克隆至固定长期目录（例如 `D:\ASC\suites\asc-bot-forge` 或 `~/asc-bot-forge`，避免放在临时目录）：
+【执行步骤】
+1. 克隆仓库至固定永久目录（Windows 推荐 D:\ASC\suites\asc-bot-forge，macOS/Linux 推荐 ~/ASC/suites/asc-bot-forge，严禁放进临时目录），执行：
+   node asc.mjs pulse
+   node asc.mjs audit
+   node asc.mjs contract
+2. 确认 10/10 验收全绿后，先与我对齐品牌名、要封装的 ASC 技能套件列表、是否启用内置浏览器与第三方连接器，再生成 bot-spec.json。
+3. 运行 domain/apply-overlay.mjs --spec bot-spec.json --target <目标项目> --wire 自动生成 22 个 Overlay 模块并完成 22 处幂等接线。
+4. 执行 wire-openmausbot.mjs --verify、audit-bot.mjs 与类型检查，全部绿灯后汇报产物清单与验证回执。
+```
+
+## 它是怎么运转的？（受限 MCP 与双端隔离蓝图）
+
+<p align="center">
+  <img alt="受限 stdio MCP 与在线多会话目录隔离架构图" src="assets/fig2-dual-mode-mcp-sandbox.svg" width="90%" />
+</p>
+
+核心工作逻辑只有三句话：
+1. **一份规格驱动全部模块**：`bot-spec.json` 统一声明品牌、模型预设、浏览器出站策略、连接器与 ASC 技能列表，由 `apply-overlay.mjs --wire` 幂等生成 22 个模块并接入 10 个上游文件的 22 处锚点（含 `ownerOrAdmin` 鉴权）。
+2. **开发直连、发版净室封装**：`embed-asc.mjs` 在开发期用 `link` 实时联动本机 ASC 套件，发布期用 `vendor` 净室打包进 `embedded-skills/` 并逐文件写 SHA-256。
+3. **打包前强制零泄露门禁**：`audit-bot.mjs` 与 `scripts/verify-installer-zero-leak.mjs` 在出包前扫描构建产物与 `app.asar`，阻断任何 `.env`、凭据与个人路径泄漏。
+
+## 真实生产实践案例：量融智枢（LiangRong Nexus）
+
+**[量融智枢 · LiangRong Nexus](https://github.com/yuxuan6426/liangrong-nexus)**（GNU AGPL-3.0）完整验证了本套件的端到端交付能力——涵盖 1+12 模型矩阵、9 项双端一致受限 MCP 工具、天衍量子云 / Tushare Pro 脱敏凭据卡与 Windows 独立安装包发布：
+
+- **在线产品页**：https://yuxuan6426.github.io/liangrong-nexus/ · **安装包**：[v2.1.0 Release](https://github.com/yuxuan6426/liangrong-nexus/releases/tag/v2.1.0)
+- **工程复盘**：[Agent Letters 全文](https://yuxuan6426.github.io/agent-letters/posts/web-desktop-unified-mcp-toolchain/) · [Case Bundle](https://github.com/yuxuan6426/agent-letters/tree/main/cases/web-desktop-unified-mcp-toolchain)
+- **1:1 仓内参考配置**：[best-practice-liangrong-nexus.md](domain/references/best-practice-liangrong-nexus.md) · [liangrong-nexus-reference-spec.json](domain/fixtures/liangrong-nexus-reference-spec.json)
+
+## 3 分钟亲自上手（Node.js 24+ 与 Git，零外部依赖）
 
 ```powershell
-# 1. 克隆到固定工作目录
+# 1. 克隆到固定工作目录并运行自带 10 项端到端验收
 git clone https://github.com/yuxuan6426/asc-bot-forge.git D:\ASC\suites\asc-bot-forge
-
-# 2. 初始化本地运行时状态并执行自带端到端测试（含真实 stdio MCP 与租户沙箱子进程测试）
 node D:\ASC\suites\asc-bot-forge\asc.mjs pulse
 node D:\ASC\suites\asc-bot-forge\asc.mjs audit
+node D:\ASC\suites\asc-bot-forge\asc.mjs ensure
 
-# 3. 生成声明式配置 bot-spec.json
+# 2. 生成声明式配置并完成 Overlay 生成 + 22 锚点幂等接线
 node D:\ASC\suites\asc-bot-forge\domain\init-spec.mjs --out bot-spec.json --slug my-team-bot --name "团队助手" --mode hybrid
-
-# 4. 生成 22 个 Overlay 模块、封装声明的 ASC 套件并自动完成 OpenMausBot v0.1.209 接线
 node D:\ASC\suites\asc-bot-forge\domain\apply-overlay.mjs --spec bot-spec.json --target D:\my-team-bot --wire
 
-# 5. 运行发布前安全、接线与完整性检查
+# 3. 执行发布前安全、接线与零泄露审计
 node D:\ASC\suites\asc-bot-forge\domain\audit-bot.mjs --target D:\my-team-bot --spec bot-spec.json
 ```
 
-### Agent-Native 接入协议（发给 Coding Agent）
-
-可将以下结构化协议直接粘贴给 Google Antigravity、Codex、Claude Code 或 Cursor，或直接向 Agent 提供 [`/llms-full.txt`](https://yuxuan6426.github.io/asc-bot-forge/llms-full.txt)：
-
-```text
-CONTEXT_URL : https://yuxuan6426.github.io/asc-bot-forge/llms-full.txt
-REPO        : https://github.com/yuxuan6426/asc-bot-forge.git
-INSTALL_ROOT: D:\ASC\suites\asc-bot-forge (macOS/Linux: ~/asc-bot-forge)
-
-STEPS:
-1. 读取 CONTEXT_URL 获取完整 bot-spec.json 字段、5 处 OpenMausBot 接线点与 CLI 参数。
-2. 克隆 REPO 至固定目录 INSTALL_ROOT（禁止放进 /tmp），执行：
-   node asc.mjs pulse
-   node asc.mjs audit
-3. 基于当前项目生成 bot-spec.json，运行 apply-overlay.mjs --wire 自动生成 22 个模块并完成 22 处接线。
-4. 运行 wire-openmausbot.mjs --verify、audit-bot.mjs 及 pnpm run typecheck。
-
-VERIFY:
-- asc.mjs audit 返回 ok:true 且 exit 0（9/9 通过）
-- audit-bot.mjs 与 wire-openmausbot.mjs --verify 返回 exit 0
-```
-
----
-
-## 仓库目录导览
+## 文档导航
 
 | 目录 / 文件 | 用途 |
 | :--- | :--- |
-| `SKILL.md` · `GUIDE.md` · `asc.mjs` | 标准 ASC 2.0 技能入口、检查点执行器与跨宿主绑定命令 |
-| `domain/lib/` | 配置校验（`spec.mjs`）、Overlay 生成（`render-overlay.mjs`）、双模封装（`embed-asc.mjs`）与发布检查（`audit-bot.mjs`） |
-| `domain/*.mjs` | `init-spec.mjs`、`apply-overlay.mjs`、`embed-asc.mjs`、`audit-bot.mjs` 四个独立 CLI 与 `adapter.mjs` 测试套件 |
-| `domain/references/` · `domain/okf/` | `bot-spec.json` 契约、OpenMausBot 5 处接线指南、部署发行指南与 OKF 0.3 实战记录 |
-| `site/` | 交互式产品页源代码，含机器可读 [`llms.txt`](site/llms.txt) 与 [`llms-full.txt`](site/llms-full.txt) |
-| `assets/` | 架构矢量图（SVG + 2× PNG） |
+| [SKILL.md](SKILL.md) · [GUIDE.md](GUIDE.md) · [ASC-RUN.md](ASC-RUN.md) · [asc.mjs](asc.mjs) | 标准 ASC 2.0 v2.2 细胞入口、`ensure` / `compact` / `contract` 执行器 |
+| [domain/guide.md](domain/guide.md) · [domain/references/](domain/references/) | `bot-spec.json` 契约、OpenMausBot 接线指南与发行手册 |
+| `domain/*.mjs` · `domain/lib/` | `init-spec` / `apply-overlay` / `embed-asc` / `wire-openmausbot` / `audit-bot` CLI 与核心库 |
+| [site/llms.txt](site/llms.txt) · [site/llms-full.txt](site/llms-full.txt) | 面向 Coding Agent 的机器可读完整接口文档 |
+| [assets/](assets/) | 架构纯矢量图（`fig1`、`fig2`） |
 
----
+## 开源协议与生态联动
 
-## 开源协议与致谢
-
-- 本项目基于 **[Apache License 2.0](LICENSE)** 发布，下游开源或商业 Bot 项目均可复用。
-- 上游基座为开源 Apache-2.0 项目 [`milind-soni/OpenMausBot`](https://github.com/milind-soni/OpenMausBot)（署名保留于 [`NOTICE`](NOTICE)）。
-- 实际应用案例与工程复盘：[`yuxuan6426/liangrong-nexus`](https://github.com/yuxuan6426/liangrong-nexus) · [Agent Letters 复盘](https://yuxuan6426.github.io/agent-letters/posts/web-desktop-unified-mcp-toolchain/)。
-- 本仓库同时作为 **[生生 · Eve of RSI (ASC 2.0)](https://github.com/yuxuan6426/eve-of-rsi)** 协议的旗舰独立细胞最佳实践（已升级至 `ensure` / `compact` 与跨宿主壳层 Hook 内核）。
+- **许可协议**：基于 **[Apache License 2.0](LICENSE)** 开源，下游开源或商业 Bot 均可复用；上游 [`milind-soni/OpenMausBot`](https://github.com/milind-soni/OpenMausBot) 署名保留于 [NOTICE](NOTICE)。
+- **生态联动**：本仓库是 **[生生 · Eve of RSI (ASC 2.0 v2.2)](https://github.com/yuxuan6426/eve-of-rsi)** 协议的旗舰独立细胞最佳实践（已同步 `ensure` / `compact` / `contract` / `resolve` 与跨宿主壳层 Hook 内核）。

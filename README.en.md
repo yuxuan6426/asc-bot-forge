@@ -1,117 +1,105 @@
-# asc-bot-forge
+<p align="center">
+  <img alt="asc-bot-forge — Forge Branded Chinese Web & Windows Desktop Bots from OpenMausBot and ASC 2.0 Skill Cells" src="assets/fig1-asc-bot-forge-architecture.svg" width="100%" />
+</p>
 
-**Forge clean, Chinese-localized Web Bots (local / LAN / multi-session online) and standalone Windows Desktop Bots from [`OpenMausBot`](https://github.com/milind-soni/OpenMausBot) (`v0.1.209`, Apache-2.0) — featuring native Chrome CDP built-in browser automation with human handoff, a 1+12 local & Chinese LLM preset matrix, dual-mode ASC 2.0 suite embedding (`link` / `vendor`), declarative third-party API/MCP connectors with admin auth guard, automated 22-anchor wiring (`--wire`), and pre-release bundle zero-leak auditing.**
+<p align="center">
+  <a href="README.md">简体中文</a> · <strong>English</strong> · <a href="https://yuxuan6426.github.io/asc-bot-forge/">Live Product Site</a> · <a href="domain/guide.md">Operator Guide</a> · <a href="https://github.com/yuxuan6426/eve-of-rsi/blob/main/README.en.md">ShengSheng · Eve of RSI (ASC 2.0 v2.2)</a>
+</p>
 
-[简体中文](README.md) | English · [Live Product Site](https://yuxuan6426.github.io/asc-bot-forge/) · [llms.txt](https://yuxuan6426.github.io/asc-bot-forge/llms.txt) · [llms-full.txt](https://yuxuan6426.github.io/asc-bot-forge/llms-full.txt) · [Operator Guide](domain/guide.md) · [Apache-2.0](LICENSE) · [Case Study: LiangRong Nexus](https://github.com/yuxuan6426/liangrong-nexus)
-
----
-
-## What It Solves
-
-Packaging domain ASC skill suites into distributable desktop installers or public online Web bots repeatedly runs into four engineering hurdles:
-
-- **Unused Upstream UI & Copy Leaks**: Default upstream builds expose overseas provider flows, untranslated English strings, and informal status labels.
-- **Web vs. Desktop Capability Drift**: Upstream local tools rely on Electron GUI drivers, causing browser Web sessions to fail on workspace file access and local tool execution.
-- **Repetitive Third-Party Integration**: Every external API (quantum cloud, market data, search, ops panels) repeats credential storage, masked status UI, connectivity probes, and MCP wrappers.
-- **Packaging Leaks & Shared-Workspace Collisions**: Windows installers and bundled skill directories can accidentally include `.env` / `.local` files, while multi-user online deployments need per-tenant workspace isolation.
-
-`asc-bot-forge` (`v1.1.1`) uses zero-dependency Node.js 24+ scripts to unify the workflow around **one declarative `bot-spec.json`, 22 generated overlay/runtime modules, an automated idempotent `v0.1.209` anchor wirer, and pre-release source + bundle auditing**:
-
-![asc-bot-forge Declarative Bot Forging Architecture](assets/fig1-asc-bot-forge-architecture.svg)
+<p align="center">
+  <img alt="ASC 2.0 v2.2" src="https://img.shields.io/badge/Protocol-ASC%202.0%20v2.2-C2410C?style=flat-square" />
+  <img alt="OpenMausBot v0.1.209" src="https://img.shields.io/badge/Base-OpenMausBot%20v0.1.209-1E3A5F?style=flat-square" />
+  <img alt="Node.js 24+ Zero-Dep" src="https://img.shields.io/badge/Node.js-24%2B%20Zero--Dep-0F172A?style=flat-square" />
+  <img alt="Apache-2.0 License" src="https://img.shields.io/badge/License-Apache--2.0-334155?style=flat-square" />
+</p>
 
 ---
 
-## Core Capabilities
+> **"Develop on ASC 2.0 skill cells; ship a zero-prerequisite desktop or web bot to end users."**
+>
+> **Packaging complex engineering or scientific agent skills into a polished app for non-technical users usually burns more time on UI localization, model/API panels, browser handoff, multi-tenant sandboxes, and leak-free Windows installers than on the core domain logic itself.**
 
-- **Built-in Browser Automation & Human Handoff** (`bot-browser-policy.ts`, `bot-tool-labels.ts`)
-  Reuses OpenMausBot `v0.1.209`'s native `server/browser/` runtime (`agent_browser_*` tools, desktop interactive `pane`, human takeover via `personControl`, domain `egress` policy, idle cleanup) controlled via `bot-spec.json` `browser` and `features` switches while suppressing upstream sponsor cards.
-- **Pruned UI & 1+12 Local/Chinese LLM Preset Matrix** (`bot-product.ts`, `BotModelProviders.tsx`, `bot-model-providers.ts`)
-  Seeds native `brand.json`, pre-configures 1 local router preset plus 12 major Chinese OpenAI-compatible platforms, and ships full frontend + `/api/bot/probe-models` backend model discovery and fleet-wide default sync.
-- **Dual-Mode ASC 2.0 Embedding & Automated Wiring** (`domain/embed-asc.mjs`, `domain/wire-openmausbot.mjs`)
-  Embeds ASC suites via `link` or `vendor` (with SHA-256 manifest); passing `--wire` idempotently patches all 22 verified `v0.1.209` anchors across 10 upstream files (including built-in browser settings, toolchain UI, and admin auth).
-- **Declarative Connectors with Dual-Source Credentials** (`bot-connectors.ts`, `BotConnectorsPanel.tsx`, `bot-api-routes.ts`)
-  `native-api` cards persist masked credentials (`0600`) and live connectivity probes; `bot-workspace-mcp.ts` reads both UI-saved `bot-connector-credentials.json` and `process.env` fallback while scrubbing all secrets from output.
-- **Consistent Confined MCP, Online Tenant Bridge & Bundle Scanner** (`bot-workspace-mcp.ts`, `bot-tenant-context.ts`, `verify-installer-zero-leak.mjs`)
-  Routes per-turn `BOT_TENANT_ID` into `sessions/<tenantId>/workspace/` under `BOT_ONLINE_SANDBOX=1` and scans built `dist/`, `dist-server/`, and `app.asar` before release.
+**`asc-bot-forge` (`v1.1.1` · upgraded to ASC v2.2 kernel)** uses zero-dependency Node.js 24+ standard libraries to turn [`OpenMausBot`](https://github.com/milind-soni/OpenMausBot) (`v0.1.209`, Apache-2.0) + your local ASC 2.0 cells into clean Chinese-localized Web Bots (local / LAN / multi-session online) and standalone Windows installers from **one declarative `bot-spec.json` + 22 Overlay modules + idempotent 22-anchor wiring + 6-gate zero-leak auditing**.
 
-![Confined stdio MCP and Online Multi-Session Isolation Architecture](assets/fig2-dual-mode-mcp-sandbox.svg)
+## Why Use It? Five Concrete Benefits
 
----
+| The Pain You Hit Today | How `asc-bot-forge` Solves It | What You Gain Immediately |
+| :--- | :--- | :--- |
+| **1. Upstream UI clutter & untranslated copy** | Generates `brand.json` and 22 localized overlay modules from `bot-spec.json`, stripping overseas promos automatically | **Clean branded product**: repeatable declarative customization that survives upstream rebases cleanly |
+| **2. Repeated LLM & third-party API plumbing** | Ships a 1+12 local & Chinese LLM matrix plus declarative `native-api` connectors (`0600` credential store + masked UI probes) | **Auto-generated settings & health checks**: UI credentials take priority with env fallback and automatic output scrubbing |
+| **3. Web vs. Desktop tool drift** | Reuses native Chrome CDP browser automation (with human login/CAPTCHA handoff) + unified confined `stdio` MCP & `BOT_TENANT_ID` sandboxing | **One stack for desktop & web**: public multi-user sessions stay strictly isolated per tenant directory |
+| **4. Accidental `.env` or personal path leaks in installers** | `embed-asc.mjs` separates dev `link` from release `vendor` (stripping `.git/.local/.env*` + SHA-256) and runs `verify-installer-zero-leak.mjs` | **Hard pre-release security gate**: scans `dist/`, `dist-server/`, and `app.asar` before shipping |
+| **5. Hard to verify or reuse across coding agents** | Itself a standalone ASC 2.0 v2.2 cell supporting `asc.mjs ensure`, `audit`, `contract`, and `compact` | **Zero-drift forging across harnesses**: identical deterministic CLI in Antigravity, Codex, and Claude Code |
 
-## Production Case: LiangRong Nexus
+## AI-Native One-Click Entry (Paste into Any Coding Agent)
 
-**LiangRong Nexus** is the reference implementation from which `asc-bot-forge` was distilled — shipping pruned Chinese UI, the 1+12 local & Chinese LLM matrix, Web/Desktop confined stdio MCP (9 tools), China Telecom Tianyan Quantum Cloud & Tushare Pro masked credential cards with live connectivity tests, expandable toolchain UI, and a secret-audited Windows NSIS installer:
+Paste the prompt below into **Antigravity / Codex / Claude Code / Cursor** (or pass [`/llms-full.txt`](https://yuxuan6426.github.io/asc-bot-forge/llms-full.txt)):
 
-- **Public Repository (GNU AGPL-3.0)**: https://github.com/yuxuan6426/liangrong-nexus
-- **Live Product Site**: https://yuxuan6426.github.io/liangrong-nexus/
-- **Standalone Windows Desktop Release (`v2.1.0`)**: https://github.com/yuxuan6426/liangrong-nexus/releases/tag/v2.1.0
-- **Engineering Teardown & Case Bundle (Agent Letters)**: [Read Article](https://yuxuan6426.github.io/agent-letters/posts/web-desktop-unified-mcp-toolchain/) · [Case Bundle](https://github.com/yuxuan6426/agent-letters/tree/main/cases/web-desktop-unified-mcp-toolchain)
-- **In-Suite Mapping Guide & Reference Spec**: [`best-practice-liangrong-nexus.md`](domain/references/best-practice-liangrong-nexus.md) · [`liangrong-nexus-reference-spec.json`](domain/fixtures/liangrong-nexus-reference-spec.json)
+```text
+Use asc-bot-forge (ASC 2.0 v2.2 cell) to forge a branded Web / Windows Desktop Bot based on OpenMausBot v0.1.209.
 
----
+[Reference Paths]
+- Repository: https://github.com/yuxuan6426/asc-bot-forge
+- Full Machine Spec: https://yuxuan6426.github.io/asc-bot-forge/llms-full.txt
+- Operator Guide: https://github.com/yuxuan6426/asc-bot-forge/blob/main/domain/guide.md
+- Reference Case Study: https://github.com/yuxuan6426/asc-bot-forge/blob/main/domain/references/best-practice-liangrong-nexus.md
 
-## Quick Start (CLI)
+[Steps]
+1. Clone into a permanent directory (Windows: D:\ASC\suites\asc-bot-forge; macOS/Linux: ~/ASC/suites/asc-bot-forge—never /tmp) and run:
+   node asc.mjs pulse
+   node asc.mjs audit
+   node asc.mjs contract
+2. Once 10/10 acceptance checks pass, confirm my brand name, ASC suites to embed, browser policy, and connectors, then generate bot-spec.json.
+3. Run domain/apply-overlay.mjs --spec bot-spec.json --target <target-dir> --wire to emit all 22 overlay modules and apply all 22 idempotent anchors.
+4. Verify with wire-openmausbot.mjs --verify, audit-bot.mjs, and pnpm run typecheck before reporting deliverables.
+```
 
-Prerequisites: Node.js `>= 24` and Git. Clone into a permanent workspace directory (e.g. `D:\ASC\suites\asc-bot-forge` or `~/asc-bot-forge`, never `/tmp`):
+## How It Works (Confined MCP & Multi-Tenant Architecture)
+
+<p align="center">
+  <img alt="Confined stdio MCP and online multi-tenant workspace isolation architecture" src="assets/fig2-dual-mode-mcp-sandbox.svg" width="90%" />
+</p>
+
+1. **Single Spec, 22 Wired Anchors**: `bot-spec.json` declares branding, model presets, browser egress policy, connectors, and ASC suites; `apply-overlay.mjs --wire` generates 22 modules and patches 22 marked anchors (including `ownerOrAdmin` guards) idempotently.
+2. **Dual-Mode ASC Embedding**: `embed-asc.mjs` links live local cells during development and clean-room vendors verified SHA-256 bundles into `embedded-skills/` for release.
+3. **Zero-Leak Release Gate**: `audit-bot.mjs` and `scripts/verify-installer-zero-leak.mjs` scan compiled outputs and `app.asar` to block credentials or local paths before publishing.
+
+## Real Production Case: LiangRong Nexus
+
+**[LiangRong Nexus](https://github.com/yuxuan6426/liangrong-nexus)** (GNU AGPL-3.0) demonstrates the full workflow end to end—1+12 model matrix, 9 unified confined MCP tools, Tianyan Quantum Cloud & Tushare Pro masked credential cards, and verified Windows installer shipping:
+
+- **Live Product Site**: https://yuxuan6426.github.io/liangrong-nexus/ · **Installer**: [v2.1.0 Release](https://github.com/yuxuan6426/liangrong-nexus/releases/tag/v2.1.0)
+- **Engineering Postmortem**: [Agent Letters Article](https://yuxuan6426.github.io/agent-letters/posts/web-desktop-unified-mcp-toolchain/) · [Case Bundle](https://github.com/yuxuan6426/agent-letters/tree/main/cases/web-desktop-unified-mcp-toolchain)
+- **In-Repo 1:1 Reference**: [best-practice-liangrong-nexus.md](domain/references/best-practice-liangrong-nexus.md) · [liangrong-nexus-reference-spec.json](domain/fixtures/liangrong-nexus-reference-spec.json)
+
+## 3-Minute Quickstart (Node.js 24+ & Git, Zero External Deps)
 
 ```powershell
-# 1. Clone into a permanent directory
+# 1. Clone to a fixed root and pass all 10 built-in acceptance checks
 git clone https://github.com/yuxuan6426/asc-bot-forge.git D:\ASC\suites\asc-bot-forge
-
-# 2. Initialize runtime state and run built-in tests (including live stdio MCP & tenant sandbox subprocess tests)
 node D:\ASC\suites\asc-bot-forge\asc.mjs pulse
 node D:\ASC\suites\asc-bot-forge\asc.mjs audit
+node D:\ASC\suites\asc-bot-forge\asc.mjs ensure
 
-# 3. Initialize a starter bot-spec.json
-node D:\ASC\suites\asc-bot-forge\domain\init-spec.mjs --out bot-spec.json --slug my-team-bot --name "TeamBot" --mode hybrid
-
-# 4. Generate 22 overlay modules, embed declared ASC suites, and auto-wire OpenMausBot v0.1.209 anchors
+# 2. Generate bot-spec.json and wire all 22 overlay modules
+node D:\ASC\suites\asc-bot-forge\domain\init-spec.mjs --out bot-spec.json --slug my-team-bot --name "Team Desk" --mode hybrid
 node D:\ASC\suites\asc-bot-forge\domain\apply-overlay.mjs --spec bot-spec.json --target D:\my-team-bot --wire
 
-# 5. Run the 6-check pre-release audit
+# 3. Run pre-release security, wiring & zero-leak audit
 node D:\ASC\suites\asc-bot-forge\domain\audit-bot.mjs --target D:\my-team-bot --spec bot-spec.json
 ```
 
-### Agent-Native Protocol (For Coding Agents)
+## Documentation
 
-Paste this protocol directly into Google Antigravity, Codex, Claude Code, or Cursor, or point your Agent to [`/llms-full.txt`](https://yuxuan6426.github.io/asc-bot-forge/llms-full.txt):
-
-```text
-CONTEXT_URL : https://yuxuan6426.github.io/asc-bot-forge/llms-full.txt
-REPO        : https://github.com/yuxuan6426/asc-bot-forge.git
-INSTALL_ROOT: D:\ASC\suites\asc-bot-forge (macOS/Linux: ~/asc-bot-forge)
-
-STEPS:
-1. Fetch CONTEXT_URL for the full bot-spec.json schema, 5-anchor OpenMausBot wiring guide, and CLI reference.
-2. Clone REPO into permanent INSTALL_ROOT (never /tmp), then run:
-   node asc.mjs pulse
-   node asc.mjs audit
-3. Generate bot-spec.json for the target project and run apply-overlay.mjs --wire to write 22 modules and patch all 13 v0.1.209 anchors.
-4. Run wire-openmausbot.mjs --verify, audit-bot.mjs, and pnpm run typecheck.
-
-VERIFY:
-- asc.mjs audit exits 0 with ok:true (9/9)
-- audit-bot.mjs and wire-openmausbot.mjs --verify exit 0
-```
-
----
-
-## Repository Map
-
-| Path | Role |
+| Path | Scope |
 | :--- | :--- |
-| `SKILL.md` · `GUIDE.md` · `asc.mjs` | Standard ASC 2.0 cell entrypoint, checkpoint runtime, and cross-host binding CLI |
-| `domain/lib/` | Spec validator (`spec.mjs`), overlay generator (`render-overlay.mjs`), dual-mode embedder (`embed-asc.mjs`), and pre-release auditor (`audit-bot.mjs`) |
-| `domain/*.mjs` | Standalone CLIs (`init-spec`, `apply-overlay`, `embed-asc`, `audit-bot`) and `adapter.mjs` test suite |
-| `domain/references/` · `domain/okf/` | `bot-spec.json` contract, 5-anchor OpenMausBot wiring guide, deployment guide, and OKF 0.3 notes |
-| `site/` | Interactive product site source, including [`llms.txt`](site/llms.txt) and [`llms-full.txt`](site/llms-full.txt) |
-| `assets/` | Pure-vector architecture diagrams (SVG + 2× PNG) |
+| [SKILL.md](SKILL.md) · [GUIDE.md](GUIDE.md) · [ASC-RUN.md](ASC-RUN.md) · [asc.mjs](asc.mjs) | Standard ASC 2.0 v2.2 cell entry, `ensure` / `compact` / `contract` CLI |
+| [domain/guide.md](domain/guide.md) · [domain/references/](domain/references/) | `bot-spec.json` contract, OpenMausBot wiring & release playbook |
+| `domain/*.mjs` · `domain/lib/` | `init-spec`, `apply-overlay`, `embed-asc`, `wire-openmausbot`, `audit-bot` CLIs & libs |
+| [site/llms.txt](site/llms.txt) · [site/llms-full.txt](site/llms-full.txt) | Machine-readable specs for Coding Agents |
+| [assets/](assets/) | Pure-vector architecture figures (`fig1`, `fig2`) |
 
----
+## License & Ecosystem
 
-## License & Attribution
-
-- Licensed under the **[Apache License 2.0](LICENSE)** so downstream open-source or commercial bot projects can reuse templates freely.
-- Customizes upstream [`milind-soni/OpenMausBot`](https://github.com/milind-soni/OpenMausBot) (Apache-2.0); attribution is preserved in [`NOTICE`](NOTICE).
-- Reference production product & case study: [`yuxuan6426/liangrong-nexus`](https://github.com/yuxuan6426/liangrong-nexus) · [Agent Letters Case Study](https://yuxuan6426.github.io/agent-letters/posts/web-desktop-unified-mcp-toolchain/).
-- Featured as a flagship standalone ASC 2.0 cell practice in **[ShengSheng · Eve of RSI](https://github.com/yuxuan6426/eve-of-rsi)** (upgraded to the `ensure` / `compact` and cross-host shell-hook kernel).
+- **License**: **[Apache License 2.0](LICENSE)** (upstream [`milind-soni/OpenMausBot`](https://github.com/milind-soni/OpenMausBot) attribution preserved in [NOTICE](NOTICE)).
+- **Ecosystem**: Featured flagship standalone ASC 2.0 cell practice in **[ShengSheng · Eve of RSI (ASC 2.0 v2.2)](https://github.com/yuxuan6426/eve-of-rsi)** (synced with `ensure` / `compact` / `contract` / `resolve` and cross-host shell-hook kernel).
