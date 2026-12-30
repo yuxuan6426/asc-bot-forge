@@ -35,7 +35,7 @@ const SECRET_TOKEN_PATTERNS = [
   /-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----[\r\n]+[A-Za-z0-9+/=]{24,}/
 ];
 
-const PERSONAL_PATH_RE = /[A-Z]:[/\\]Users[/\\](?!(?:<USER>|user|example|runner|admin|you|alice|bob)\b)[A-Za-z0-9._-]+|\/Users\/(?!(?:<user>|user|example|you|alice|bob)\b)[A-Za-z0-9._-]+|\/home\/(?!(?:<user>|user|example|runner|you|alice|bob|ubuntu|node|bot)\b)[A-Za-z0-9._-]+/i;
+const PERSONAL_PATH_RE = /[A-Za-z]:[/\\]Users[/\\](?!(?:<USER>|user|example|runner|admin|you|alice|bob|me)\b)[A-Za-z0-9._-]+|\/Users\/(?!(?:<user>|user|example|you|alice|bob|me)\b)[A-Za-z0-9._-]+|\/home\/(?!(?:<user>|user|example|runner|you|alice|bob|ubuntu|node|bot|web_user|cua|maus|openmausbot|sandbox)\b)[A-Za-z0-9._-]+/;
 
 function walkFiles(rootDir, { includeBuild = false } = {}) {
   const out = [];

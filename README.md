@@ -114,3 +114,4 @@ VERIFY:
 - 本项目基于 **[Apache License 2.0](LICENSE)** 发布，下游开源或商业 Bot 项目均可复用。
 - 上游基座为开源 Apache-2.0 项目 [`milind-soni/OpenMausBot`](https://github.com/milind-soni/OpenMausBot)（署名保留于 [`NOTICE`](NOTICE)）。
 - 实际应用案例与工程复盘：[`yuxuan6426/liangrong-nexus`](https://github.com/yuxuan6426/liangrong-nexus) · [Agent Letters 复盘](https://yuxuan6426.github.io/agent-letters/posts/web-desktop-unified-mcp-toolchain/)。
+- 本仓库同时作为 **[生生 · Eve of RSI (ASC 2.0)](https://github.com/yuxuan6426/eve-of-rsi)** 协议的旗舰独立细胞最佳实践（已升级至 `ensure` / `compact` 与跨宿主壳层 Hook 内核）。

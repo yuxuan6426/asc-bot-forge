@@ -114,3 +114,4 @@ VERIFY:
 - Licensed under the **[Apache License 2.0](LICENSE)** so downstream open-source or commercial bot projects can reuse templates freely.
 - Customizes upstream [`milind-soni/OpenMausBot`](https://github.com/milind-soni/OpenMausBot) (Apache-2.0); attribution is preserved in [`NOTICE`](NOTICE).
 - Reference production product & case study: [`yuxuan6426/liangrong-nexus`](https://github.com/yuxuan6426/liangrong-nexus) · [Agent Letters Case Study](https://yuxuan6426.github.io/agent-letters/posts/web-desktop-unified-mcp-toolchain/).
+- Featured as a flagship standalone ASC 2.0 cell practice in **[ShengSheng · Eve of RSI](https://github.com/yuxuan6426/eve-of-rsi)** (upgraded to the `ensure` / `compact` and cross-host shell-hook kernel).
