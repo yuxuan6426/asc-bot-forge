@@ -8,12 +8,12 @@
       navBlueprint: "系统架构",
       navCase: "案例：量融智枢",
       navPrompt: "Agent 接入",
-      heroEyebrow: "ASC 2.0 SUITE // OPENMAUSBOT OVERLAY",
+      heroEyebrow: "ASC 2.0 v2.2 CELL // OPENMAUSBOT OVERLAY",
       heroTitle: '一份配置文件，将 ASC 锻造为<br /><span class="accent">简洁 · 国产化 · 双端一致</span>的 Bot',
       heroLead:
-        "基于开源 OpenMausBot（v0.1.209，Apache-2.0），自动清理冗余界面与海外推广，内置「1 个本地模型/路由 + 12 家国内主流模型平台」、原生内置浏览器（含人机接管）、双模 ASC 套件封装与自动接线，一次输出本机/Windows 桌面端与多会话在线 Web 版。",
+        "基于开源 OpenMausBot（v0.1.209，Apache-2.0），自动清理冗余界面与海外推广，内置「1 个本地模型/路由 + 12 家国内主流模型平台」、原生内置浏览器（含人机接管）、双模 ASC 2.0 v2.2 套件封装（自动注入 ASC_SUITE_MAP 零前置契约寻址）与自动接线，一次输出本机/Windows 桌面端与多会话在线 Web 版。",
       heroPt1: "声明式生成与自动接线：一份 <code>bot-spec.json</code> 生成 22 个模块，<code>--wire</code> 自动完成 22 处上游锚点接线",
-      heroPt2: "内置浏览器 + 双端一致 MCP：复用原生内置浏览器与人机接管，受限 <code>stdio MCP</code> 支持在线多会话目录隔离",
+      heroPt2: "内置浏览器 + 契约化受限 MCP：复用原生内置浏览器与人机接管，受限 <code>stdio MCP</code> 支持多会话目录隔离与多套件 <code>ASC_SUITE_MAP</code> 零前置契约寻址",
       heroPt3: "第三方能力与打包闭环：设置页保存的凭据直接供给 MCP 并自动脱敏，内置构建产物与 <code>app.asar</code> 零泄露扫描",
       heroAiTitle: "AGENT-NATIVE // 直接交给 Coding Agent 执行",
       heroCopyBtn: "复制 Agent 协议",
@@ -78,21 +78,21 @@
       openLlms: "查看 /llms.txt ↗",
       openLlmsFull: "查看 /llms-full.txt ↗",
       viewRefSpec: "查看量融智枢参考 ↗",
-      footerMeta: "ASC-BOT-FORGE · Apache-2.0 · OpenMausBot & ASC 2.0"
+      footerMeta: "ASC-BOT-FORGE v1.1.2 · Apache-2.0 · OpenMausBot & ASC 2.0 v2.2"
     },
     en: {
-      pageTitle: "asc-bot-forge — Declarative OpenMausBot & ASC 2.0 Dual-Mode Bot Forge",
+      pageTitle: "asc-bot-forge — Declarative OpenMausBot & ASC 2.0 v2.2 Dual-Mode Bot Forge",
       navFork: "Comparison",
       navLab: "Capabilities",
       navBlueprint: "Architecture",
       navCase: "Case Study",
       navPrompt: "Agent Setup",
-      heroEyebrow: "ASC 2.0 SUITE // OPENMAUSBOT OVERLAY",
+      heroEyebrow: "ASC 2.0 v2.2 CELL // OPENMAUSBOT OVERLAY",
       heroTitle: 'One declarative config to forge <br /><span class="accent">clean · localized · dual-mode</span> ASC Bots',
       heroLead:
-        "Built on OpenMausBot v0.1.209 (Apache-2.0). Prunes unused settings and upstream sponsors, enables native Chrome CDP built-in browser automation with human handoff, bundles a 1+12 local & Chinese LLM matrix, auto-wires 22 upstream anchors with admin auth guard, and ships both Windows Desktop and multi-session Online Web builds.",
+        "Built on OpenMausBot v0.1.209 (Apache-2.0). Prunes unused settings and upstream sponsors, enables native Chrome CDP built-in browser automation with human handoff, bundles a 1+12 local & Chinese LLM matrix, embeds ASC 2.0 v2.2 cells with automatic ASC_SUITE_MAP zero-prereq contract resolution, auto-wires 22 upstream anchors, and ships both Windows Desktop and multi-session Online Web builds.",
       heroPt1: "Declarative synthesis & auto-wiring: one <code>bot-spec.json</code> generates 22 modules and <code>--wire</code> patches all 22 v0.1.209 anchors",
-      heroPt2: "Built-in browser + confined MCP: native browser & human takeover paired with multi-tenant workspace isolation",
+      heroPt2: "Built-in browser + contract-aware MCP: native browser & human takeover paired with multi-tenant sandboxes & automatic <code>ASC_SUITE_MAP</code> contract injection",
       heroPt3: "End-to-end connectors & bundle scan: UI-saved keys sync straight to MCP with scrubbing, plus post-build <code>app.asar</code> scanning",
       heroAiTitle: "AGENT-NATIVE // DIRECT PROTOCOL FOR CODING AGENTS",
       heroCopyBtn: "Copy Agent Protocol",
@@ -157,7 +157,7 @@
       openLlms: "Open /llms.txt ↗",
       openLlmsFull: "Open /llms-full.txt ↗",
       viewRefSpec: "Inspect LiangRong Reference ↗",
-      footerMeta: "ASC-BOT-FORGE · Apache-2.0 · OpenMausBot & ASC 2.0"
+      footerMeta: "ASC-BOT-FORGE v1.1.2 · Apache-2.0 · OpenMausBot & ASC 2.0 v2.2"
     }
   };
 
@@ -434,11 +434,11 @@ VERIFY:
     } else if (tab === "embed") {
       const tree = embedMode === "vendor"
         ? (isZh
-            ? `target-bot/\n├── config/asc-suites-manifest.json   # 记录每个复制文件的 SHA-256\n└── embedded-skills/\n    └── bocha-web-search/             # 随 .exe 或镜像打包分发\n        ├── SKILL.md\n        ├── GUIDE.md\n        ├── asc.mjs\n        └── domain/                   # 自动排除 .git / .local / .env / *.log`
-            : `target-bot/\n├── config/asc-suites-manifest.json   # Per-file SHA-256 integrity manifest\n└── embedded-skills/\n    └── bocha-web-search/             # Bundled copy for standalone distribution\n        ├── SKILL.md\n        ├── GUIDE.md\n        ├── asc.mjs\n        └── domain/                   # Excludes .git / .local / .env / *.log`)
+            ? `target-bot/\n├── config/asc-suites-manifest.json   # 记录每个文件的 SHA-256 与 exports / consumes 契约\n├── app/server/bot-workspace-mcp.ts   # 调用时自动注入 ASC_SUITE_MAP，客户裸机零 Git 即装即跑\n└── embedded-skills/\n    └── bocha-web-search/             # 随 .exe 或镜像打包分发\n        ├── SKILL.md\n        ├── GUIDE.md\n        ├── asc.mjs                   # 支持 asc.mjs contract (<500B) 与 resolve\n        └── domain/                   # 自动排除 .git / .local / .env / *.log`
+            : `target-bot/\n├── config/asc-suites-manifest.json   # Per-file SHA-256 + exports / consumes contracts\n├── app/server/bot-workspace-mcp.ts   # Auto-injects ASC_SUITE_MAP for bare-PC offline resolve\n└── embedded-skills/\n    └── bocha-web-search/             # Bundled copy for standalone distribution\n        ├── SKILL.md\n        ├── GUIDE.md\n        ├── asc.mjs                   # Supports asc.mjs contract (<500B) & resolve\n        └── domain/                   # Excludes .git / .local / .env / *.log`)
         : (isZh
-            ? `target-bot/\n└── config/asc-suites-manifest.json\n    {\n      "name": "bocha-web-search",\n      "mode": "link",                 # 开发期直连本地 ASC 目录\n      "linkedPath": "D:/ASC/suites/bocha-web-search",\n      "entrypoint": "asc.mjs"\n    }`
-            : `target-bot/\n└── config/asc-suites-manifest.json\n    {\n      "name": "bocha-web-search",\n      "mode": "link",                 # Dev-time direct mount to local ASC dir\n      "linkedPath": "D:/ASC/suites/bocha-web-search",\n      "entrypoint": "asc.mjs"\n    }`);
+            ? `target-bot/\n└── config/asc-suites-manifest.json\n    {\n      "name": "bocha-web-search",\n      "mode": "link",                 # 开发期直连本地 ASC 目录（同步注入 ASC_SUITE_MAP）\n      "linkedPath": "D:/ASC/suites/bocha-web-search",\n      "exports": ["asc.search.web-public@1"],\n      "entrypoint": "asc.mjs"\n    }`
+            : `target-bot/\n└── config/asc-suites-manifest.json\n    {\n      "name": "bocha-web-search",\n      "mode": "link",                 # Dev-time direct mount (also injected in ASC_SUITE_MAP)\n      "linkedPath": "D:/ASC/suites/bocha-web-search",\n      "exports": ["asc.search.web-public@1"],\n      "entrypoint": "asc.mjs"\n    }`);
       host.innerHTML = `
         <div class="tab-bar">
           <button type="button" class="tab-btn ${embedMode === "vendor" ? "active" : ""}" data-emode="vendor">${isZh ? "vendor（独立打包复制）" : "vendor (Bundled Copy + SHA-256)"}</button>

@@ -1,6 +1,6 @@
 # asc-bot-forge
 
-> ASC 2.0 suite v1.1.1 (Apache-2.0, Node.js >= 24, zero npm dependencies) for building localized Web and Windows Desktop multi-agent bots from upstream `milind-soni/OpenMausBot` (`v0.1.209`, commit `f70b5515b59a3ca5763fd8e787954f3815398c68`).
+> ASC 2.0 v2.2 suite v1.1.2 (Apache-2.0, Node.js >= 24, zero npm dependencies, 17-file contract kernel) for building localized Web and Windows Desktop multi-agent bots from upstream `milind-soni/OpenMausBot` (`v0.1.209`, commit `f70b5515b59a3ca5763fd8e787954f3815398c68`) with automatic `ASC_SUITE_MAP` zero-prereq multi-suite contract injection.
 
 ## Machine Context Files
 - Full single-fetch spec (schema + automated 10-file/22-anchor wirer + native Chrome CDP browser policy + CLI): https://yuxuan6426.github.io/asc-bot-forge/llms-full.txt
@@ -20,7 +20,8 @@
 # 1. Clone to permanent root
 git clone https://github.com/yuxuan6426/asc-bot-forge.git <SUITE_DIR>
 
-# 2. Initialize runtime state and run all 9 built-in self-tests (must exit 0, ok:true)
+# 2. Initialize runtime state, inspect <500B contract card, and run all 10 built-in self-tests (must exit 0, ok:true)
+node <SUITE_DIR>/asc.mjs contract
 node <SUITE_DIR>/asc.mjs pulse
 node <SUITE_DIR>/asc.mjs audit
 

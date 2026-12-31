@@ -1,9 +1,11 @@
-# asc-bot-forge v1.1.1 — Full Machine Context (`llms-full.txt`)
+# asc-bot-forge v1.1.2 — Full Machine Context (`llms-full.txt`)
 
-- Suite: `asc-bot-forge` v1.1.1 (ASC 2.0, `Apache-2.0`)
+- Suite: `asc-bot-forge` v1.1.2 (ASC 2.0 v2.2 17-file contract kernel, `Apache-2.0`)
+- Exported Contract: `asc.bot.openmausbot-forge@1` (`< 500B` card via `node asc.mjs contract`)
 - Runtime: `Node.js >= 24`, zero external npm dependencies
 - Upstream baseline: `https://github.com/milind-soni/OpenMausBot` @ `v0.1.209` (`f70b5515b59a3ca5763fd8e787954f3815398c68`)
 - Repo: `https://github.com/yuxuan6426/asc-bot-forge`
+- ASC 2.0 Protocol Hub: `https://github.com/yuxuan6426/eve-of-rsi` (`https://yuxuan6426.github.io/eve-of-rsi/`)
 - Compact index: `https://yuxuan6426.github.io/asc-bot-forge/llms.txt`
 - Reference production product: `https://github.com/yuxuan6426/liangrong-nexus`
 
@@ -15,13 +17,15 @@ Install into a permanent directory (Windows: `D:\ASC\suites\asc-bot-forge`; macO
 
 ```bash
 git clone https://github.com/yuxuan6426/asc-bot-forge.git <SUITE_DIR>
+node <SUITE_DIR>/asc.mjs contract
 node <SUITE_DIR>/asc.mjs pulse
 node <SUITE_DIR>/asc.mjs audit
 ```
 
 Expected exit condition:
+- `asc.mjs contract` prints `< 500B` JSON contract card (`asc.bot.openmausbot-forge@1`).
 - `asc.mjs pulse` exits `0` and initializes `.local/runtime/installed.json`.
-- `asc.mjs audit` exits `0` with `"ok": true` and all 9 built-in tests passed (`spec-validation-and-rules`, `vendor-cleanroom-strips-state`, `live-mcp-confinement-and-scrub`, `live-mcp-ui-credential-store`, `live-online-tenant-sandbox`, `verify-installer-zero-leak-generated`, `wire-openmausbot-idempotent`, `five-gate-negative-audit`, `checkpoint-pipeline-verify`).
+- `asc.mjs audit` exits `0` with `"ok": true` and all 10 built-in tests passed (including live `ASC_SUITE_MAP` zero-prereq contract injection over stdio JSON-RPC 2.0).
 
 ---
 
@@ -81,5 +85,5 @@ Top-level keys:
 ## 6. Runtime Confinement, Built-in Browser & Post-Build Verification
 
 - **Built-in Browser**: Reuses OpenMausBot `v0.1.209` `server/browser/` (`agent_browser_*` tools, live preview / desktop `pane`, `personControl` human takeover, `egress` policy, idle auto-close).
-- **Confined MCP (`bot-workspace-mcp.ts`)**: `realpathSync` confinement + `.env`/credential blocklist + dynamic env & UI-store secret scrubbing (`[REDACTED:...]`) + per-turn `BOT_TENANT_ID` online sandbox (`sessions/<tenantId>/workspace/`).
+- **Confined MCP (`bot-workspace-mcp.ts`)**: `realpathSync` confinement + `.env`/credential blocklist + dynamic env & UI-store secret scrubbing (`[REDACTED:...]`) + per-turn `BOT_TENANT_ID` online sandbox (`sessions/<tenantId>/workspace/`) + automatic `ASC_SUITE_MAP` injection across all embedded/linked ASC 2.0 v2.2 suites so cross-suite `asc.mjs resolve` contracts work offline with zero prerequisites on bare client PCs.
 - **Post-Build Scanner (`scripts/verify-installer-zero-leak.mjs`)**: scans `dist/`, `dist-server/`, `release/win-unpacked/`, and extracts `app.asar` when present for sensitive files, real key tokens, and current-builder personal paths, plus prints SHA-256 of `.exe` installers.
