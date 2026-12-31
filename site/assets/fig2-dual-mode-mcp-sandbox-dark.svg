@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 580" width="1120" height="580" role="img" aria-label="受限 stdio MCP 与在线多会话目录隔离架构图">
+  <defs>
+    <pattern id="swiss-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#162033" stroke-width="0.9"/>
+    </pattern>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0.5 1.5 L 9.2 5 L 0.5 8.5 z" fill="#1E293B"/>
+    </marker>
+    <marker id="arr-signal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0.5 1.5 L 9.2 5 L 0.5 8.5 z" fill="#F97316"/>
+    </marker>
+    <marker id="arr-guard" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0.5 1.5 L 9.2 5 L 0.5 8.5 z" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1120" height="580" fill="#0B1120"/>
+  <rect x="16" y="16" width="1088" height="548" fill="url(#swiss-grid)" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="48" y="48" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="700" fill="#F97316" letter-spacing="0.8">FIG. 02 // CONFINED STDIO MCP &amp; ONLINE MULTI-TENANT SANDBOX</text>
+  <text x="48" y="80" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="22" font-weight="700" fill="#F8FAFC">受限 stdio MCP 隔离边界：单机直连与公网多会话模式</text>
+  <text x="48" y="102" font-family="'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#94A3B8">同一份 bot-workspace-mcp.ts 按 BOT_ONLINE_SANDBOX 自动切换工作目录边界，服务端统一执行路径检查与密钥脱敏</text>
+  <line x1="48" y1="116" x2="1072" y2="116" stroke="#E2E8F0" stroke-width="1.2"/>
+
+  <!-- TOP MODE A: LOCAL / WINDOWS DESKTOP -->
+  <rect x="48" y="138" width="484" height="184" fill="#111C30" stroke="#E2E8F0" stroke-width="1.4"/>
+  <rect x="48" y="138" width="262" height="24" fill="#1E293B"/>
+  <text x="60" y="154" font-family="'JetBrains Mono', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">MODE A // local-desktop（单机与桌面）</text>
+  <text x="66" y="186" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="700" fill="#38BDF8">BOT_ONLINE_SANDBOX = 0</text>
+  <rect x="66" y="198" width="448" height="48" fill="#0F1B2E" stroke="#334155" stroke-width="1.1"/>
+  <text x="80" y="218" font-family="'Microsoft YaHei', sans-serif" font-size="12" font-weight="700" fill="#F8FAFC">有源码目录：限制在项目根目录 workspaceRoot 内</text>
+  <text x="80" y="236" font-family="'Microsoft YaHei', sans-serif" font-size="11.5" fill="#94A3B8">无源码独立安装包：自动创建并使用「文档/&lt;品牌名&gt;工作区」</text>
+  <text x="66" y="272" font-family="'Microsoft YaHei', sans-serif" font-size="11.5" fill="#CBD5E1">· 本机 127.0.0.1 免配对启动，Windows 安装包可直接运行</text>
+  <text x="66" y="294" font-family="'Microsoft YaHei', sans-serif" font-size="11.5" fill="#CBD5E1">· 同步 waited(index) 挂载，首轮对话即可正常调用全部工具</text>
+
+  <!-- TOP MODE B: ONLINE MULTI-SESSION WEB (Corner Brackets) -->
+  <rect x="588" y="138" width="484" height="184" fill="#2A1508" stroke="#E2E8F0" stroke-width="2.2"/>
+  <path d="M 582 156 L 582 132 L 606 132" fill="none" stroke="#F97316" stroke-width="2.6"/>
+  <path d="M 1054 132 L 1078 132 L 1078 156" fill="none" stroke="#F97316" stroke-width="2.6"/>
+  <path d="M 582 304 L 582 328 L 606 328" fill="none" stroke="#F97316" stroke-width="2.6"/>
+  <path d="M 1054 328 L 1078 328 L 1078 304" fill="none" stroke="#F97316" stroke-width="2.6"/>
+  <rect x="588" y="138" width="286" height="24" fill="#F97316"/>
+  <text x="600" y="154" font-family="'JetBrains Mono', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">MODE B // online-web（公网多会话沙箱）</text>
+  <text x="606" y="186" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="700" fill="#F97316">BOT_ONLINE_SANDBOX = 1  +  BOT_TENANT_ID</text>
+  <rect x="606" y="198" width="448" height="48" fill="#111C30" stroke="#9A3412" stroke-width="1.2"/>
+  <text x="620" y="218" font-family="'JetBrains Mono', Consolas, monospace" font-size="11" font-weight="700" fill="#F8FAFC">sessions/&lt;tenantId&gt;/workspace/  (^[a-zA-Z0-9_-]{1,64}$)</text>
+  <text x="620" y="236" font-family="'Microsoft YaHei', sans-serif" font-size="11.5" fill="#94A3B8">按用户或会话隔离独立目录，拒绝 ../ 越界与非法租户名</text>
+  <text x="606" y="272" font-family="'Microsoft YaHei', sans-serif" font-size="11.5" fill="#CBD5E1">· 配合 Nginx / 宝塔 / cloudflared 反代与令牌鉴权对外提供</text>
+  <text x="606" y="294" font-family="'Microsoft YaHei', sans-serif" font-size="11.5" fill="#CBD5E1">· 多人并发调用内置 ASC 套件时文件互不覆盖、不可跨目录读取</text>
+
+  <!-- SHARED HARDENED SECURITY FLOOR -->
+  <rect x="48" y="362" width="1024" height="148" fill="#0F1B2E" stroke="#38BDF8" stroke-width="1.6"/>
+  <rect x="48" y="362" width="388" height="24" fill="#38BDF8" stroke="#38BDF8" stroke-width="1.2"/>
+  <text x="60" y="378" font-family="'JetBrains Mono', 'Microsoft YaHei', sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">SHARED // 服务端四层路径隔离与密钥脱敏（默认生效）</text>
+
+  <rect x="68" y="402" width="228" height="90" fill="#111C30" stroke="#334155" stroke-width="1.2"/>
+  <text x="82" y="424" font-family="'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#F8FAFC">1. realpathSync 路径限制</text>
+  <text x="82" y="445" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#CBD5E1">解析真实物理路径与符号链接</text>
+  <text x="82" y="463" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#CBD5E1">工作区外的 ../ 逃逸一律拒绝</text>
+  <text x="82" y="482" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.8" fill="#38BDF8">resolveConfinedPath()</text>
+
+  <rect x="314" y="402" width="228" height="90" fill="#111C30" stroke="#334155" stroke-width="1.2"/>
+  <text x="328" y="424" font-family="'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#F8FAFC">2. 敏感文件禁止读取</text>
+  <text x="328" y="445" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#CBD5E1">屏蔽 .env*、*.key、*.pem、.git</text>
+  <text x="328" y="463" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#CBD5E1">及 bot-connector-credentials</text>
+  <text x="328" y="482" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.8" fill="#38BDF8">isForbiddenPath()</text>
+
+  <rect x="560" y="402" width="228" height="90" fill="#111C30" stroke="#334155" stroke-width="1.2"/>
+  <text x="574" y="424" font-family="'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#F8FAFC">3. 输出内容密钥脱敏</text>
+  <text x="574" y="445" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#CBD5E1">收集 *_KEY / *_TOKEN 环境变量</text>
+  <text x="574" y="463" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#CBD5E1">命令与文件返回统一替为 [REDACTED]</text>
+  <text x="574" y="482" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.8" fill="#F97316">scrubSecrets()</text>
+
+  <rect x="806" y="402" width="246" height="90" fill="#111C30" stroke="#334155" stroke-width="1.2"/>
+  <text x="820" y="424" font-family="'Microsoft YaHei', sans-serif" font-size="13" font-weight="700" fill="#F8FAFC">4. 技能与连接器白名单</text>
+  <text x="820" y="445" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#CBD5E1">仅允许调用 manifest 已登记套件</text>
+  <text x="820" y="463" font-family="'Microsoft YaHei', sans-serif" font-size="11" fill="#CBD5E1">第三方凭据仅在服务端注入，不回传前端</text>
+  <text x="820" y="482" font-family="'JetBrains Mono', Consolas, monospace" font-size="9.8" fill="#38BDF8">run_asc_skill · connector_*</text>
+
+  <!-- Footer -->
+  <line x1="48" y1="528" x2="1072" y2="528" stroke="#334155" stroke-width="1"/>
+  <text x="48" y="548" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#94A3B8">VERIFIED BY LIVE JSON-RPC 2.0 SUBPROCESS TESTS IN domain/adapter.mjs</text>
+  <text x="1072" y="548" text-anchor="end" font-family="'JetBrains Mono', Consolas, monospace" font-size="10" fill="#94A3B8">ASC-BOT-FORGE · Apache-2.0</text>
+
+  <!-- HIGHEST Z-ORDER ROUTING -->
+  <g id="routing" stroke-linejoin="miter" stroke-linecap="square">
+    <path d="M 290 322 L 290 359" fill="none" stroke="#E2E8F0" stroke-width="2" marker-end="url(#arr-ink)"/>
+    <path d="M 830 322 L 830 359" fill="none" stroke="#F97316" stroke-width="2" marker-end="url(#arr-signal)"/>
+  </g>
+</svg>

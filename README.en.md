@@ -1,5 +1,9 @@
 <p align="center">
-  <img alt="asc-bot-forge — Forge Branded Chinese Web & Windows Desktop Bots from OpenMausBot and ASC 2.0 Skill Cells" src="assets/fig1-asc-bot-forge-architecture.svg" width="100%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/fig1-asc-bot-forge-architecture-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/fig1-asc-bot-forge-architecture.svg" />
+    <img alt="asc-bot-forge — Forge Branded Chinese Web & Windows Desktop Bots from OpenMausBot and ASC 2.0 Skill Cells" src="assets/fig1-asc-bot-forge-architecture.svg" width="100%" />
+  </picture>
 </p>
 
 <p align="center">
@@ -23,13 +27,16 @@
 
 ## Why Use It? Five Concrete Benefits
 
-| The Pain You Hit Today | How `asc-bot-forge` Solves It | What You Gain Immediately |
-| :--- | :--- | :--- |
-| **1. Upstream UI clutter & untranslated copy** | Generates `brand.json` and 22 localized overlay modules from `bot-spec.json`, stripping overseas promos automatically | **Clean branded product**: repeatable declarative customization that survives upstream rebases cleanly |
-| **2. Repeated LLM & third-party API plumbing** | Ships a 1+12 local & Chinese LLM matrix plus declarative `native-api` connectors (`0600` credential store + masked UI probes) | **Auto-generated settings & health checks**: UI credentials take priority with env fallback and automatic output scrubbing |
-| **3. Web vs. Desktop tool drift** | Reuses native Chrome CDP browser automation (with human login/CAPTCHA handoff) + unified confined `stdio` MCP & `BOT_TENANT_ID` sandboxing | **One stack for desktop & web**: public multi-user sessions stay strictly isolated per tenant directory |
-| **4. Multi-skill path breakage or `.env` leaks in installers** | `embed-asc.mjs` records SHA-256 + `exports/consumes` in `link`/`vendor` modes, auto-injects `ASC_SUITE_MAP`, and scans bundles | **Zero-prereq contract resolution + zero-leak gate**: multi-cell `asc.mjs resolve` works offline on bare PCs while `app.asar` stays secret-free |
-| **5. Hard to verify or reuse across coding agents** | Itself a standalone ASC 2.0 v2.2 cell supporting `asc.mjs ensure`, `audit`, `contract`, and `compact` | **Zero-drift forging across harnesses**: identical deterministic CLI in Antigravity, Codex, and Claude Code |
+- **1. Upstream UI clutter & untranslated copy → Clean branded product**
+  Generates `brand.json` and 22 localized overlay modules from `bot-spec.json`, stripping overseas promos automatically so declarative customization survives upstream rebases cleanly.
+- **2. Repeated LLM & third-party API plumbing → Auto-generated settings & health checks**
+  Ships a 1+12 local & Chinese LLM matrix plus declarative `native-api` connectors (`0600` credential store + masked UI probes) with UI-first / env-fallback loading and automatic output scrubbing.
+- **3. Web vs. Desktop tool drift → One stack for desktop & web**
+  Reuses native Chrome CDP browser automation (with human login/CAPTCHA handoff) + unified confined `stdio` MCP and `BOT_TENANT_ID` sandboxing so public multi-user sessions stay strictly isolated.
+- **4. Multi-skill path breakage or `.env` leaks in installers → Zero-prereq contract resolution + zero-leak gate**
+  `embed-asc.mjs` records SHA-256 + `exports/consumes` in `link`/`vendor` modes, auto-injects `ASC_SUITE_MAP` for bare-PC offline `asc.mjs resolve`, and scans `dist/` and `app.asar` before release.
+- **5. Hard to verify or reuse across coding agents → Zero-drift forging across harnesses**
+  Itself a standalone ASC 2.0 v2.2 cell supporting `asc.mjs ensure`, `audit`, `contract`, and `compact` with identical deterministic CLI behavior across Antigravity, Codex, and Claude Code.
 
 ## AI-Native One-Click Entry (Paste into Any Coding Agent)
 
@@ -57,7 +64,11 @@ Use asc-bot-forge (ASC 2.0 v2.2 cell) to forge a branded Web / Windows Desktop B
 ## How It Works (Confined MCP & Multi-Tenant Architecture)
 
 <p align="center">
-  <img alt="Confined stdio MCP and online multi-tenant workspace isolation architecture" src="assets/fig2-dual-mode-mcp-sandbox.svg" width="90%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/fig2-dual-mode-mcp-sandbox-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/fig2-dual-mode-mcp-sandbox.svg" />
+    <img alt="Confined stdio MCP and online multi-tenant workspace isolation architecture" src="assets/fig2-dual-mode-mcp-sandbox.svg" width="90%" />
+  </picture>
 </p>
 
 1. **Single Spec, 22 Wired Anchors**: `bot-spec.json` declares branding, model presets, browser egress policy, connectors, and ASC suites; `apply-overlay.mjs --wire` generates 22 modules and patches 22 marked anchors (including `ownerOrAdmin` guards) idempotently.
@@ -91,13 +102,11 @@ node D:\ASC\suites\asc-bot-forge\domain\audit-bot.mjs --target D:\my-team-bot --
 
 ## Documentation
 
-| Path | Scope |
-| :--- | :--- |
-| [SKILL.md](SKILL.md) · [GUIDE.md](GUIDE.md) · [ASC-RUN.md](ASC-RUN.md) · [asc.mjs](asc.mjs) | Standard ASC 2.0 v2.2 cell entry, `ensure` / `compact` / `contract` CLI |
-| [domain/guide.md](domain/guide.md) · [domain/references/](domain/references/) | `bot-spec.json` contract, OpenMausBot wiring & release playbook |
-| `domain/*.mjs` · `domain/lib/` | `init-spec`, `apply-overlay`, `embed-asc`, `wire-openmausbot`, `audit-bot` CLIs & libs |
-| [site/llms.txt](site/llms.txt) · [site/llms-full.txt](site/llms-full.txt) | Machine-readable specs for Coding Agents |
-| [assets/](assets/) | Pure-vector architecture figures (`fig1`, `fig2`) |
+- **[SKILL.md](SKILL.md)** · **[GUIDE.md](GUIDE.md)** · **[ASC-RUN.md](ASC-RUN.md)** · **[asc.mjs](asc.mjs)** — Standard ASC 2.0 v2.2 cell entry, `ensure` / `compact` / `contract` CLI
+- **[domain/guide.md](domain/guide.md)** · **[domain/references/](domain/references/)** — `bot-spec.json` contract, OpenMausBot wiring & release playbook
+- **`domain/*.mjs`** · **`domain/lib/`** — `init-spec`, `apply-overlay`, `embed-asc`, `wire-openmausbot`, `audit-bot` CLIs & libs
+- **[site/llms.txt](site/llms.txt)** · **[site/llms-full.txt](site/llms-full.txt)** — Machine-readable specs for Coding Agents
+- **[assets/](assets/)** — Adaptive light/dark pure-vector architecture figures (`fig1`, `fig2`)
 
 ## License & Ecosystem
 

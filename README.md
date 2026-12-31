@@ -1,5 +1,9 @@
 <p align="center">
-  <img alt="asc-bot-forge — 基于 OpenMausBot 与 ASC 2.0 技能细胞的中文 Web 与 Windows 桌面办公 Bot 锻造套件" src="assets/fig1-asc-bot-forge-architecture.svg" width="100%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/fig1-asc-bot-forge-architecture-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/fig1-asc-bot-forge-architecture.svg" />
+    <img alt="asc-bot-forge — 基于 OpenMausBot 与 ASC 2.0 技能细胞的中文 Web 与 Windows 桌面办公 Bot 锻造套件" src="assets/fig1-asc-bot-forge-architecture.svg" width="100%" />
+  </picture>
 </p>
 
 <p align="center">
@@ -25,13 +29,16 @@
 
 ## 为什么要用它？你能直接获得的 5 个好处
 
-| 你正在被折磨的问题 | `asc-bot-forge` 怎么解决 | 用了之后带来的实际好处 |
-| :--- | :--- | :--- |
-| **1. 上游客户端满屏海外入口与杂项文案** | 声明 `bot-spec.json` 一键写入白标 `brand.json` 与 22 个全中文化 Overlay，自动屏蔽 AdPlug 等无关模块 | **界面克制专业、全站中文化**：零散改源码变成可复现的声明式生成，升级上游也能重新幂等接线 |
-| **2. 反复接国内大模型与第三方业务接口** | 内置「1 本地路由（Ollama/vLLM）+ 12 国内模型平台」与声明式 `native-api` 连接器（`0600` 凭据存储 + 实时脱敏） | **配置页与连通测试自动生成**：后端双源读取（UI 优先、环境变量回退），业务 MCP 即装即用 |
-| **3. Web 端与桌面端工具能力割裂** | 复用原生 Chrome CDP 内置浏览器（含人机接管登录/验证码）+ 双端一致受限 `stdio` MCP 与 `BOT_TENANT_ID` 会话隔离 | **一套代码通吃桌面与在线**：多人试用公网 Web Bot 互不串目录，桌面版也能平滑接管复杂网页 |
-| **4. 多技能打包进客户端后路径断裂或混入隐私** | `embed-asc.mjs` 支持 `link` / `vendor`（剔除 `.git/.local/.env*` 并记录 SHA-256 与 `exports/consumes`），调用时自动注入 `ASC_SUITE_MAP` | **裸机零前置契约寻址 + 零泄露门禁**：无 Git 客户机离线解析多套件 `asc.mjs resolve`，并扫描 `dist/` 与 `app.asar` |
-| **5. 每次升级内核或换宿主难以复用** | 本身即独立 ASC 2.0 v2.2 细胞仓，支持 `asc.mjs ensure` / `audit` / `contract` / `compact` 全套门禁 | **跨宿主同义锻造**：在 Codex、Antigravity 或 Claude Code 中走同一确定性 CLI 验收交付 |
+- **1. 上游客户端满屏海外入口与杂项文案 → 界面克制专业、全站中文化**
+  声明 `bot-spec.json` 一键写入白标 `brand.json` 与 22 个全中文化 Overlay，自动屏蔽 AdPlug 等无关模块，把零散改源码变成可复现的声明式生成，升级上游也能重新幂等接线。
+- **2. 反复接国内大模型与第三方业务接口 → 配置页与连通测试自动生成**
+  内置「1 本地路由（Ollama/vLLM）+ 12 国内模型平台」与声明式 `native-api` 连接器（`0600` 凭据存储 + 实时脱敏），后端按 UI 优先、环境变量回退双源读取，业务 MCP 即装即用。
+- **3. Web 端与桌面端工具能力割裂 → 一套代码通吃桌面与在线**
+  复用原生 Chrome CDP 内置浏览器（含人机接管登录/验证码）+ 双端一致受限 `stdio` MCP 与 `BOT_TENANT_ID` 会话隔离，多人试用公网 Web Bot 互不串目录，桌面版平滑接管复杂网页。
+- **4. 多技能打包进客户端后路径断裂或混入隐私 → 裸机零前置契约寻址 + 零泄露门禁**
+  `embed-asc.mjs` 支持 `link` / `vendor`（剔除 `.git/.local/.env*` 并记录 SHA-256 与 `exports/consumes`），调用时自动注入 `ASC_SUITE_MAP`，无 Git 客户机离线解析多套件 `asc.mjs resolve`，并扫描 `dist/` 与 `app.asar`。
+- **5. 每次升级内核或换宿主难以复用 → 跨宿主同义锻造**
+  本身即独立 ASC 2.0 v2.2 细胞仓，支持 `asc.mjs ensure` / `audit` / `contract` / `compact` 全套门禁，在 Codex、Antigravity 与 Claude Code 中走同一确定性 CLI 验收交付。
 
 ## AI-Native 一键接入（复制给任意 Coding Agent）
 
@@ -59,7 +66,11 @@
 ## 它是怎么运转的？（受限 MCP 与双端隔离蓝图）
 
 <p align="center">
-  <img alt="受限 stdio MCP 与在线多会话目录隔离架构图" src="assets/fig2-dual-mode-mcp-sandbox.svg" width="90%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/fig2-dual-mode-mcp-sandbox-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/fig2-dual-mode-mcp-sandbox.svg" />
+    <img alt="受限 stdio MCP 与在线多会话目录隔离架构图" src="assets/fig2-dual-mode-mcp-sandbox.svg" width="90%" />
+  </picture>
 </p>
 
 核心工作逻辑只有三句话：
@@ -94,13 +105,11 @@ node D:\ASC\suites\asc-bot-forge\domain\audit-bot.mjs --target D:\my-team-bot --
 
 ## 文档导航
 
-| 目录 / 文件 | 用途 |
-| :--- | :--- |
-| [SKILL.md](SKILL.md) · [GUIDE.md](GUIDE.md) · [ASC-RUN.md](ASC-RUN.md) · [asc.mjs](asc.mjs) | 标准 ASC 2.0 v2.2 细胞入口、`ensure` / `compact` / `contract` 执行器 |
-| [domain/guide.md](domain/guide.md) · [domain/references/](domain/references/) | `bot-spec.json` 契约、OpenMausBot 接线指南与发行手册 |
-| `domain/*.mjs` · `domain/lib/` | `init-spec` / `apply-overlay` / `embed-asc` / `wire-openmausbot` / `audit-bot` CLI 与核心库 |
-| [site/llms.txt](site/llms.txt) · [site/llms-full.txt](site/llms-full.txt) | 面向 Coding Agent 的机器可读完整接口文档 |
-| [assets/](assets/) | 架构纯矢量图（`fig1`、`fig2`） |
+- **[SKILL.md](SKILL.md)** · **[GUIDE.md](GUIDE.md)** · **[ASC-RUN.md](ASC-RUN.md)** · **[asc.mjs](asc.mjs)** — 标准 ASC 2.0 v2.2 细胞入口、`ensure` / `compact` / `contract` 执行器
+- **[domain/guide.md](domain/guide.md)** · **[domain/references/](domain/references/)** — `bot-spec.json` 契约、OpenMausBot 接线指南与发行手册
+- **`domain/*.mjs`** · **`domain/lib/`** — `init-spec` / `apply-overlay` / `embed-asc` / `wire-openmausbot` / `audit-bot` CLI 与核心库
+- **[site/llms.txt](site/llms.txt)** · **[site/llms-full.txt](site/llms-full.txt)** — 面向 Coding Agent 的机器可读完整接口文档
+- **[assets/](assets/)** — 明暗自适应纯矢量架构图（`fig1`、`fig2`）
 
 ## 开源协议与生态联动
 

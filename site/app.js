@@ -284,7 +284,9 @@
     cursor: { name: "Cursor", skillRoot: "~/.cursor/skills" }
   };
 
-  let lang = "zh";
+  const urlParams = new URLSearchParams(window.location.search);
+  let lang = urlParams.get("lang") === "en" ? "en" : "zh";
+  let theme = urlParams.get("theme") === "dark" ? "dark" : "light";
   let currentDay = "d1";
   let currentLab = "providers";
   let providerFilter = "all";
@@ -375,7 +377,8 @@ VERIFY:
 
   function renderBlueprint() {
     const is1 = currentFig === "fig1";
-    const src = is1 ? "./assets/fig1-asc-bot-forge-architecture.svg" : "./assets/fig2-dual-mode-mcp-sandbox.svg";
+    const suffix = theme === "dark" ? "-dark" : "";
+    const src = is1 ? `./assets/fig1-asc-bot-forge-architecture${suffix}.svg` : `./assets/fig2-dual-mode-mcp-sandbox${suffix}.svg`;
     document.getElementById("blueprintImg").src = src;
     document.getElementById("blueprintOpen").href = src;
     document.getElementById("blueprintCaption").textContent = is1
@@ -553,10 +556,10 @@ VERIFY:
   });
 
   document.getElementById("themeToggle").addEventListener("click", () => {
-    const html = document.documentElement;
-    const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    html.setAttribute("data-theme", next);
-    document.getElementById("themeToggle").textContent = next === "dark" ? "LIGHT" : "DARK";
+    theme = theme === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", theme);
+    document.getElementById("themeToggle").textContent = theme === "dark" ? "LIGHT" : "DARK";
+    renderBlueprint();
   });
 
   document.getElementById("heroCopyBtn").addEventListener("click", (e) => {
@@ -637,6 +640,8 @@ VERIFY:
   });
 
   // Initial render
+  document.documentElement.setAttribute("data-theme", theme);
+  document.getElementById("themeToggle").textContent = theme === "dark" ? "LIGHT" : "DARK";
   document.getElementById("heroSpecCode").textContent = SPEC_TABS.brand;
   applyI18n();
 })();
