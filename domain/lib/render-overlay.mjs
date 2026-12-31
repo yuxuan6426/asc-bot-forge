@@ -1466,9 +1466,9 @@ function loadAscSuites(baseRoot: string): EmbeddedSuiteEntry[] {
   }
 }
 
-function runSubprocess(cmd: string, args: string[], cwd: string, timeoutSec = 60): Promise<{ code: number; stdout: string; stderr: string }> {
+function runSubprocess(cmd: string, args: string[], cwd: string, timeoutSec = 60, extraEnv: Record<string, string> = {}): Promise<{ code: number; stdout: string; stderr: string }> {
   return new Promise((resolvePromise) => {
-    const child = spawn(cmd, args, { cwd, env: { ...process.env }, windowsHide: true });
+    const child = spawn(cmd, args, { cwd, env: { ...process.env, ...extraEnv }, windowsHide: true });
     let stdout = "";
     let stderr = "";
     const timer = setTimeout(() => { try { child.kill(); } catch {} }, Math.min(timeoutSec, 180) * 1000);
@@ -1586,16 +1586,22 @@ async function handleToolCall(name: string, args: Record<string, unknown>) {
     const suites = loadAscSuites(BASE.root);
     const entry = suites.find((s) => s.name === suiteName);
     if (!entry) throw new Error(\`ASC suite not registered in manifest: \${suiteName}\`);
-    const suiteDir = entry.mode === "vendor"
-      ? resolve(BASE.root, entry.relativeRoot || \`embedded-skills/\${entry.name}\`)
-      : resolve(entry.linkedPath || "");
+    const suiteMap: Record<string, string> = {};
+    for (const s of suites) {
+      suiteMap[s.name] = s.mode === "vendor"
+        ? resolve(BASE.root, s.relativeRoot || \`embedded-skills/\${s.name}\`)
+        : resolve(s.linkedPath || "");
+    }
+    const suiteDir = suiteMap[entry.name];
     const scriptAbs = resolve(suiteDir, entry.entrypoint);
     if (!existsSync(scriptAbs)) throw new Error(\`ASC entrypoint missing: \${scriptAbs}\`);
     const cliArgs = Array.isArray(args.args) ? args.args.map(String) : [];
     const timeoutSec = typeof args.timeoutSec === "number" ? args.timeoutSec : 60;
     const isPy = scriptAbs.endsWith(".py");
     const runner = isPy ? (process.env.BOT_PYTHON_EXE || "python") : process.execPath;
-    const res = await runSubprocess(runner, [scriptAbs, ...cliArgs], workRoot, timeoutSec);
+    const res = await runSubprocess(runner, [scriptAbs, ...cliArgs], workRoot, timeoutSec, {
+      ASC_SUITE_MAP: JSON.stringify(suiteMap),
+    });
     return { suite: suiteName, exitCode: res.code, stdout: res.stdout, stderr: res.stderr };
   }
 

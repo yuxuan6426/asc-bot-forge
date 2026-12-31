@@ -21,7 +21,7 @@
 
 每次基于上游客户端二次开发行业 Bot，同样的工程苦活总在循环：清理海外界面冗余文案、重写一套套国内大模型与业务 API 凭据卡、修复 Web 端与 Electron 桌面端 MCP 工具不一致，最后打包 `.exe` 还得提心吊胆怕把本机 `.env`、`.local` 或个人路径一起打进安装包。
 
-**`asc-bot-forge`（`v1.1.1` · 已升级至 ASC v2.2 内核）** 用纯 Node.js 24+ 零外部依赖，把基于 [`OpenMausBot`](https://github.com/milind-soni/OpenMausBot)（`v0.1.209`，Apache-2.0）锻造中文 Web Bot（本机 / 局域网 / 多会话在线）与独立 Windows 桌面客户端的全流程，收束为 **1 份声明式 `bot-spec.json` + 22 个 Overlay 模块 + 幂等自动接线器 + 发布前 6 项零泄露审计**。
+**`asc-bot-forge`（`v1.1.2` · 已升级至 ASC v2.2 契约内核）** 用纯 Node.js 24+ 零外部依赖，把基于 [`OpenMausBot`](https://github.com/milind-soni/OpenMausBot)（`v0.1.209`，Apache-2.0）锻造中文 Web Bot（本机 / 局域网 / 多会话在线）与独立 Windows 桌面客户端的全流程，收束为 **1 份声明式 `bot-spec.json` + 22 个 Overlay 模块 + 幂等自动接线器 + 发布前 6 项零泄露审计**。
 
 ## 为什么要用它？你能直接获得的 5 个好处
 
@@ -30,7 +30,7 @@
 | **1. 上游客户端满屏海外入口与杂项文案** | 声明 `bot-spec.json` 一键写入白标 `brand.json` 与 22 个全中文化 Overlay，自动屏蔽 AdPlug 等无关模块 | **界面克制专业、全站中文化**：零散改源码变成可复现的声明式生成，升级上游也能重新幂等接线 |
 | **2. 反复接国内大模型与第三方业务接口** | 内置「1 本地路由（Ollama/vLLM）+ 12 国内模型平台」与声明式 `native-api` 连接器（`0600` 凭据存储 + 实时脱敏） | **配置页与连通测试自动生成**：后端双源读取（UI 优先、环境变量回退），业务 MCP 即装即用 |
 | **3. Web 端与桌面端工具能力割裂** | 复用原生 Chrome CDP 内置浏览器（含人机接管登录/验证码）+ 双端一致受限 `stdio` MCP 与 `BOT_TENANT_ID` 会话隔离 | **一套代码通吃桌面与在线**：多人试用公网 Web Bot 互不串目录，桌面版也能平滑接管复杂网页 |
-| **4. 嵌入本地 ASC 技能后容易混入隐私** | `embed-asc.mjs` 支持开发期 `link` 与发版期 `vendor`（剔除 `.git/.local/.env*` 并记录 SHA-256），自带零泄露扫描器 | **打包零泄露硬门禁**：发布前自动扫描 `dist/`、`dist-server/` 与 `app.asar`，阻断密钥与个人路径 |
+| **4. 多技能打包进客户端后路径断裂或混入隐私** | `embed-asc.mjs` 支持 `link` / `vendor`（剔除 `.git/.local/.env*` 并记录 SHA-256 与 `exports/consumes`），调用时自动注入 `ASC_SUITE_MAP` | **裸机零前置契约寻址 + 零泄露门禁**：无 Git 客户机离线解析多套件 `asc.mjs resolve`，并扫描 `dist/` 与 `app.asar` |
 | **5. 每次升级内核或换宿主难以复用** | 本身即独立 ASC 2.0 v2.2 细胞仓，支持 `asc.mjs ensure` / `audit` / `contract` / `compact` 全套门禁 | **跨宿主同义锻造**：在 Codex、Antigravity 或 Claude Code 中走同一确定性 CLI 验收交付 |
 
 ## AI-Native 一键接入（复制给任意 Coding Agent）
@@ -64,7 +64,7 @@
 
 核心工作逻辑只有三句话：
 1. **一份规格驱动全部模块**：`bot-spec.json` 统一声明品牌、模型预设、浏览器出站策略、连接器与 ASC 技能列表，由 `apply-overlay.mjs --wire` 幂等生成 22 个模块并接入 10 个上游文件的 22 处锚点（含 `ownerOrAdmin` 鉴权）。
-2. **开发直连、发版净室封装**：`embed-asc.mjs` 在开发期用 `link` 实时联动本机 ASC 套件，发布期用 `vendor` 净室打包进 `embedded-skills/` 并逐文件写 SHA-256。
+2. **开发直连、发版净室封装与 `ASC_SUITE_MAP` 契约注入**：`embed-asc.mjs` 在开发期用 `link` 联动本机套件，发布期用 `vendor` 净室打包并提取 `exports / consumes` 契约；服务端运行技能时自动注入 `ASC_SUITE_MAP`，使多细胞 `asc.mjs resolve` 在客户裸机离线零前置生效。
 3. **打包前强制零泄露门禁**：`audit-bot.mjs` 与 `scripts/verify-installer-zero-leak.mjs` 在出包前扫描构建产物与 `app.asar`，阻断任何 `.env`、凭据与个人路径泄漏。
 
 ## 真实生产实践案例：量融智枢（LiangRong Nexus）

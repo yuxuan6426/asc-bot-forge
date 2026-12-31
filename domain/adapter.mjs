@@ -205,6 +205,7 @@ export async function test({ rules }) {
     const skillRes = JSON.parse(rRunSkill.result.content[0].text);
     assert.equal(skillRes.exitCode, 0);
     assert.ok(skillRes.stdout.includes('SAMPLE_ASC_SUITE_OK'));
+    assert.equal(JSON.parse(skillRes.stdout).hasSuiteMap, true, 'run_asc_skill must inject ASC_SUITE_MAP for v2.2 zero-prereq contract resolution');
 
     // 4. LIVE dual-source UI credential store test (proves UI-saved secret works in MCP & is scrubbed!)
     const uiDataDir = join(tempRoot, 'ui-data');

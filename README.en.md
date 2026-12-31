@@ -19,7 +19,7 @@
 >
 > **Packaging complex engineering or scientific agent skills into a polished app for non-technical users usually burns more time on UI localization, model/API panels, browser handoff, multi-tenant sandboxes, and leak-free Windows installers than on the core domain logic itself.**
 
-**`asc-bot-forge` (`v1.1.1` · upgraded to ASC v2.2 kernel)** uses zero-dependency Node.js 24+ standard libraries to turn [`OpenMausBot`](https://github.com/milind-soni/OpenMausBot) (`v0.1.209`, Apache-2.0) + your local ASC 2.0 cells into clean Chinese-localized Web Bots (local / LAN / multi-session online) and standalone Windows installers from **one declarative `bot-spec.json` + 22 Overlay modules + idempotent 22-anchor wiring + 6-gate zero-leak auditing**.
+**`asc-bot-forge` (`v1.1.2` · upgraded to ASC v2.2 contract kernel)** uses zero-dependency Node.js 24+ standard libraries to turn [`OpenMausBot`](https://github.com/milind-soni/OpenMausBot) (`v0.1.209`, Apache-2.0) + your local ASC 2.0 cells into clean Chinese-localized Web Bots (local / LAN / multi-session online) and standalone Windows installers from **one declarative `bot-spec.json` + 22 Overlay modules + idempotent 22-anchor wiring + 6-gate zero-leak auditing**.
 
 ## Why Use It? Five Concrete Benefits
 
@@ -28,7 +28,7 @@
 | **1. Upstream UI clutter & untranslated copy** | Generates `brand.json` and 22 localized overlay modules from `bot-spec.json`, stripping overseas promos automatically | **Clean branded product**: repeatable declarative customization that survives upstream rebases cleanly |
 | **2. Repeated LLM & third-party API plumbing** | Ships a 1+12 local & Chinese LLM matrix plus declarative `native-api` connectors (`0600` credential store + masked UI probes) | **Auto-generated settings & health checks**: UI credentials take priority with env fallback and automatic output scrubbing |
 | **3. Web vs. Desktop tool drift** | Reuses native Chrome CDP browser automation (with human login/CAPTCHA handoff) + unified confined `stdio` MCP & `BOT_TENANT_ID` sandboxing | **One stack for desktop & web**: public multi-user sessions stay strictly isolated per tenant directory |
-| **4. Accidental `.env` or personal path leaks in installers** | `embed-asc.mjs` separates dev `link` from release `vendor` (stripping `.git/.local/.env*` + SHA-256) and runs `verify-installer-zero-leak.mjs` | **Hard pre-release security gate**: scans `dist/`, `dist-server/`, and `app.asar` before shipping |
+| **4. Multi-skill path breakage or `.env` leaks in installers** | `embed-asc.mjs` records SHA-256 + `exports/consumes` in `link`/`vendor` modes, auto-injects `ASC_SUITE_MAP`, and scans bundles | **Zero-prereq contract resolution + zero-leak gate**: multi-cell `asc.mjs resolve` works offline on bare PCs while `app.asar` stays secret-free |
 | **5. Hard to verify or reuse across coding agents** | Itself a standalone ASC 2.0 v2.2 cell supporting `asc.mjs ensure`, `audit`, `contract`, and `compact` | **Zero-drift forging across harnesses**: identical deterministic CLI in Antigravity, Codex, and Claude Code |
 
 ## AI-Native One-Click Entry (Paste into Any Coding Agent)
@@ -61,7 +61,7 @@ Use asc-bot-forge (ASC 2.0 v2.2 cell) to forge a branded Web / Windows Desktop B
 </p>
 
 1. **Single Spec, 22 Wired Anchors**: `bot-spec.json` declares branding, model presets, browser egress policy, connectors, and ASC suites; `apply-overlay.mjs --wire` generates 22 modules and patches 22 marked anchors (including `ownerOrAdmin` guards) idempotently.
-2. **Dual-Mode ASC Embedding**: `embed-asc.mjs` links live local cells during development and clean-room vendors verified SHA-256 bundles into `embedded-skills/` for release.
+2. **Dual-Mode ASC Embedding & `ASC_SUITE_MAP` Injection**: `embed-asc.mjs` records SHA-256 digests and `exports / consumes` contracts across `link` and `vendor` modes, while `bot-workspace-mcp.ts` injects `ASC_SUITE_MAP` automatically for offline cross-cell `asc.mjs resolve`.
 3. **Zero-Leak Release Gate**: `audit-bot.mjs` and `scripts/verify-installer-zero-leak.mjs` scan compiled outputs and `app.asar` to block credentials or local paths before publishing.
 
 ## Real Production Case: LiangRong Nexus

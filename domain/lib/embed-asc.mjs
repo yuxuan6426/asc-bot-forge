@@ -73,7 +73,17 @@ export function embedAscSuites(spec, targetDir, { specDir = process.cwd(), maxVe
     const srcReal = realpathSync(srcAbs);
     const entryFile = join(srcReal, suite.entrypoint);
     const hasSkillMd = existsSync(join(srcReal, 'SKILL.md'));
-    const hasDomainSkill = existsSync(join(srcReal, 'domain', 'skill.json'));
+    const domainSkillFile = join(srcReal, 'domain', 'skill.json');
+    const hasDomainSkill = existsSync(domainSkillFile);
+    let exportsContracts = [];
+    let consumesContracts = [];
+    if (hasDomainSkill) {
+      try {
+        const parsedSkill = JSON.parse(readFileSync(domainSkillFile, 'utf8'));
+        if (Array.isArray(parsedSkill.exports)) exportsContracts = parsedSkill.exports.map(x => x.contract || x).filter(Boolean);
+        if (Array.isArray(parsedSkill.consumes)) consumesContracts = parsedSkill.consumes.map(x => x.contract || x).filter(Boolean);
+      } catch {}
+    }
     if (!existsSync(entryFile) && !hasSkillMd) {
       throw new Error(`ASC suite "${suite.name}" must contain ${suite.entrypoint} or SKILL.md at ${srcReal}`);
     }
@@ -109,6 +119,8 @@ export function embedAscSuites(spec, targetDir, { specDir = process.cwd(), maxVe
         hasAscCli: existsSync(join(srcReal, 'asc.mjs')),
         hasSkillMd,
         hasDomainSkill,
+        exports: exportsContracts,
+        consumes: consumesContracts,
         fileCount: fileList.length,
         files: fileList
       });
@@ -121,7 +133,9 @@ export function embedAscSuites(spec, targetDir, { specDir = process.cwd(), maxVe
         summary: suite.summary || suite.name,
         hasAscCli: existsSync(join(srcReal, 'asc.mjs')),
         hasSkillMd,
-        hasDomainSkill
+        hasDomainSkill,
+        exports: exportsContracts,
+        consumes: consumesContracts
       });
     }
   }
